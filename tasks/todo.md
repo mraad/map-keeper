@@ -52,8 +52,8 @@ https://claude.ai/artifact/Lrvw7wkvUj7uiJTHy4bYKV
 
 ## W5 (28 – 31 Dec): blog
 
-- [ ] Blogger draft on thunderheadxpler.blogspot.com (owner publishes)
-- [ ] Public GitHub repo `mraad/map-keeper` (MIT)
+- [x] Blogger draft on thunderheadxpler.blogspot.com (owner publishes)
+- [x] Public GitHub repo `mraad/map-keeper` (MIT)
 
 ## Out of scope
 
