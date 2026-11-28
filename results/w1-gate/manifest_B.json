@@ -1,0 +1,5636 @@
+{
+ "phase": "B",
+ "seed": 1102,
+ "model": "car-concept",
+ "altitudes_m": [
+  30,
+  45,
+  60,
+  90
+ ],
+ "link_drops": 0,
+ "sites": [
+  {
+   "lat": 48.855814775475174,
+   "lon": 2.348433833475938,
+   "bearing_deg": 200.815867676335,
+   "id": "B00",
+   "vehicles": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8559069657059,
+     "lon": 2.3485086086961644,
+     "heading_deg": 20.027718450653595
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85582476308188,
+     "lon": 2.3484173369419543,
+     "heading_deg": 198.33214195455056
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85571144944051,
+     "lon": 2.3483764295692895,
+     "heading_deg": 24.182039207614594
+    }
+   ]
+  },
+  {
+   "lat": 48.85127349680756,
+   "lon": 2.3405088726705823,
+   "bearing_deg": 317.1413643812634,
+   "id": "B01",
+   "vehicles": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85119418888099,
+     "lon": 2.340636778061597,
+     "heading_deg": 139.0001023802261
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.851272454053436,
+     "lon": 2.340515927221221,
+     "heading_deg": 313.20176864613836
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85135449652836,
+     "lon": 2.340418307879961,
+     "heading_deg": 139.80415596405157
+    }
+   ]
+  },
+  {
+   "lat": 48.85419613121183,
+   "lon": 2.3430842523854176,
+   "bearing_deg": 33.32543718268504,
+   "id": "B02",
+   "vehicles": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85410057955718,
+     "lon": 2.3429938835905157,
+     "heading_deg": 213.2435208704566
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85418396622023,
+     "lon": 2.343089331436515,
+     "heading_deg": 33.71974973302481
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85428676541764,
+     "lon": 2.343148422267495,
+     "heading_deg": 29.488805818100595
+    }
+   ]
+  },
+  {
+   "lat": 48.85315818980715,
+   "lon": 2.352118731791604,
+   "bearing_deg": 355.24855926440415,
+   "id": "B03",
+   "vehicles": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85305326130512,
+     "lon": 2.3521411666554832,
+     "heading_deg": 173.35595625098608
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85316272837588,
+     "lon": 2.3521306923756145,
+     "heading_deg": 351.7005038476766
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85325840000573,
+     "lon": 2.352118023438611,
+     "heading_deg": 177.97113529413173
+    }
+   ]
+  },
+  {
+   "lat": 48.85538871864356,
+   "lon": 2.342961328323566,
+   "bearing_deg": 142.51145111456285,
+   "id": "B04",
+   "vehicles": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.855482606083044,
+     "lon": 2.3428799201119936,
+     "heading_deg": 145.66652698905662
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85539330321245,
+     "lon": 2.3429708938832006,
+     "heading_deg": 138.85399688706934
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8553159545297,
+     "lon": 2.3430640482039813,
+     "heading_deg": 321.17616287864644
+    }
+   ]
+  },
+  {
+   "lat": 48.85774232988035,
+   "lon": 2.3452105647782027,
+   "bearing_deg": 112.09881951291409,
+   "id": "B05",
+   "vehicles": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85778692378421,
+     "lon": 2.3450759445928635,
+     "heading_deg": 290.51245562208766
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85774976049959,
+     "lon": 2.3452141153825985,
+     "heading_deg": 287.2241173775144
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8577112772458,
+     "lon": 2.34536628392066,
+     "heading_deg": 289.04752687026837
+    }
+   ]
+  },
+  {
+   "lat": 48.857667045488725,
+   "lon": 2.3509928314354975,
+   "bearing_deg": 295.51147723248283,
+   "id": "B06",
+   "vehicles": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85763684283445,
+     "lon": 2.351146856311039,
+     "heading_deg": 295.49680886256203
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.857653588053644,
+     "lon": 2.3509835670944383,
+     "heading_deg": 298.01789665991515
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.857697911413275,
+     "lon": 2.3508424500107648,
+     "heading_deg": 116.96969961118822
+    }
+   ]
+  },
+  {
+   "lat": 48.85632911892631,
+   "lon": 2.3406573758966456,
+   "bearing_deg": 212.71211588153147,
+   "id": "B07",
+   "vehicles": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85642285772128,
+     "lon": 2.3407234322419144,
+     "heading_deg": 208.05352656833816
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85631949336914,
+     "lon": 2.3406591118882143,
+     "heading_deg": 208.0624664613242
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8562478056831,
+     "lon": 2.3405599287918233,
+     "heading_deg": 215.5057840165691
+    }
+   ]
+  },
+  {
+   "lat": 48.85509667693186,
+   "lon": 2.341836522384263,
+   "bearing_deg": 315.8609220940888,
+   "id": "B08",
+   "vehicles": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.855011985651515,
+     "lon": 2.3419286388169716,
+     "heading_deg": 138.18991177226832
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85510142499025,
+     "lon": 2.3418621555078243,
+     "heading_deg": 320.2627724661975
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85517360424911,
+     "lon": 2.341727744027581,
+     "heading_deg": 313.42612615761396
+    }
+   ]
+  },
+  {
+   "lat": 48.856315991798496,
+   "lon": 2.3401024957802234,
+   "bearing_deg": 313.1914142362806,
+   "id": "B09",
+   "vehicles": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85624109564087,
+     "lon": 2.3402179412467983,
+     "heading_deg": 133.31785181694676
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.856323326928354,
+     "lon": 2.3401218030668423,
+     "heading_deg": 129.4454373667811
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85639736060413,
+     "lon": 2.3399762503755817,
+     "heading_deg": 132.199841374683
+    }
+   ]
+  },
+  {
+   "lat": 48.85465650070726,
+   "lon": 2.3510492350800773,
+   "bearing_deg": 313.64922400888696,
+   "id": "B10",
+   "vehicles": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85457202345351,
+     "lon": 2.3511616218922375,
+     "heading_deg": 310.9987929606999
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85464049147738,
+     "lon": 2.3510435497515534,
+     "heading_deg": 131.4764121017049
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85473218576651,
+     "lon": 2.3509417353803075,
+     "heading_deg": 310.86640513940364
+    }
+   ]
+  },
+  {
+   "lat": 48.85187163632137,
+   "lon": 2.3414758617556806,
+   "bearing_deg": 26.51859764914515,
+   "id": "B11",
+   "vehicles": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85177333657261,
+     "lon": 2.341402556882295,
+     "heading_deg": 205.48690294269807
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.851873193257376,
+     "lon": 2.341491557666921,
+     "heading_deg": 25.400711030449962
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.851957604087495,
+     "lon": 2.341567945216599,
+     "heading_deg": 26.397142549188928
+    }
+   ]
+  },
+  {
+   "lat": 48.852521408926634,
+   "lon": 2.3464748944847096,
+   "bearing_deg": 200.86359136255254,
+   "id": "B12",
+   "vehicles": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85262714040405,
+     "lon": 2.3465159943436285,
+     "heading_deg": 201.78338066193362
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.852521149831674,
+     "lon": 2.346467552451066,
+     "heading_deg": 19.02024780060782
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.852419607329594,
+     "lon": 2.3463978866470963,
+     "heading_deg": 17.931819675875147
+    }
+   ]
+  },
+  {
+   "lat": 48.858274022909,
+   "lon": 2.345120212770061,
+   "bearing_deg": 19.673090291411707,
+   "id": "B13",
+   "vehicles": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85817421364878,
+     "lon": 2.3450678764221564,
+     "heading_deg": 20.5876620409065
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85828207439614,
+     "lon": 2.345106923536857,
+     "heading_deg": 20.929198012582116
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.858383085357005,
+     "lon": 2.3451608744071133,
+     "heading_deg": 15.358676889241433
+    }
+   ]
+  },
+  {
+   "lat": 48.853595941343045,
+   "lon": 2.3449406025186668,
+   "bearing_deg": 292.25740005156894,
+   "id": "B14",
+   "vehicles": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85354250172587,
+     "lon": 2.345089233165671,
+     "heading_deg": 291.09377559710884
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85359981444128,
+     "lon": 2.3449387632160423,
+     "heading_deg": 116.40760446911895
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85365340080893,
+     "lon": 2.34478872042636,
+     "heading_deg": 287.62034309195855
+    }
+   ]
+  },
+  {
+   "lat": 48.85629342234376,
+   "lon": 2.3487104001005625,
+   "bearing_deg": 200.815867676335,
+   "id": "B15",
+   "vehicles": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.856392005561084,
+     "lon": 2.348747509192277,
+     "heading_deg": 201.9645187939827
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85629320813875,
+     "lon": 2.3486835555569314,
+     "heading_deg": 16.34930950177636
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8561868965458,
+     "lon": 2.3486423716623333,
+     "heading_deg": 197.19821630631327
+    }
+   ]
+  },
+  {
+   "lat": 48.8533955769508,
+   "lon": 2.3407708722437994,
+   "bearing_deg": 275.9288717995355,
+   "id": "B16",
+   "vehicles": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85337672343118,
+     "lon": 2.3409219508156784,
+     "heading_deg": 92.98339030557656
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85337870339015,
+     "lon": 2.340772271397456,
+     "heading_deg": 98.83262224350852
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85341664870077,
+     "lon": 2.3406203188144947,
+     "heading_deg": 276.64019764580956
+    }
+   ]
+  },
+  {
+   "lat": 48.85154275331731,
+   "lon": 2.3418860696459722,
+   "bearing_deg": 210.01110277068355,
+   "id": "B17",
+   "vehicles": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85162995021688,
+     "lon": 2.3419645160663767,
+     "heading_deg": 214.786377854412
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85155401649397,
+     "lon": 2.3418789951866503,
+     "heading_deg": 207.30013894140376
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8514476160652,
+     "lon": 2.3418339215316704,
+     "heading_deg": 205.26541033665904
+    }
+   ]
+  },
+  {
+   "lat": 48.854100309501334,
+   "lon": 2.345598389110313,
+   "bearing_deg": 117.86233273649337,
+   "id": "B18",
+   "vehicles": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85415839490119,
+     "lon": 2.3454673419050738,
+     "heading_deg": 122.51270408352526
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.854091378135955,
+     "lon": 2.3455973001960837,
+     "heading_deg": 295.34790580335647
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8540620129006,
+     "lon": 2.345758706259703,
+     "heading_deg": 300.93022190798587
+    }
+   ]
+  },
+  {
+   "lat": 48.8564637640026,
+   "lon": 2.346734224736459,
+   "bearing_deg": 22.27735767368074,
+   "id": "B19",
+   "vehicles": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85636523058661,
+     "lon": 2.3466726838484098,
+     "heading_deg": 24.264918397357917
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85646227402748,
+     "lon": 2.346723121998978,
+     "heading_deg": 19.161846653274846
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85656296468624,
+     "lon": 2.346775224713309,
+     "heading_deg": 205.68313858137338
+    }
+   ]
+  }
+ ],
+ "frames": [
+  {
+   "file": "B00_30m_empty.jpg",
+   "site": "B00",
+   "kind": "empty",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 30,
+   "ground_m_per_px": 0.04811252275159403,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 159.01,
+    "y": 30,
+    "z": -117.93
+   },
+   "objects": []
+  },
+  {
+   "file": "B00_45m_empty.jpg",
+   "site": "B00",
+   "kind": "empty",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 46.08,
+   "ground_m_per_px": 0.07390170889458887,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 159.87,
+    "y": 46.08,
+    "z": -117.72
+   },
+   "objects": []
+  },
+  {
+   "file": "B00_60m_empty.jpg",
+   "site": "B00",
+   "kind": "empty",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 61.11,
+   "ground_m_per_px": 0.09800405949675943,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 159.95,
+    "y": 61.11,
+    "z": -117.7
+   },
+   "objects": []
+  },
+  {
+   "file": "B00_90m_empty.jpg",
+   "site": "B00",
+   "kind": "empty",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 91.12,
+   "ground_m_per_px": 0.14613307789438565,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 159.96,
+    "y": 91.12,
+    "z": -117.7
+   },
+   "objects": []
+  },
+  {
+   "file": "B00_90m_vehicles.jpg",
+   "site": "B00",
+   "kind": "vehicles",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 90.32,
+   "ground_m_per_px": 0.14485096530437677,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 159.96,
+    "y": 90.32,
+    "z": -117.7
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8559069657059,
+     "lon": 2.3485086086961644,
+     "heading_deg": 20.027718450653595,
+     "id": "B00-0",
+     "x": 165.43,
+     "z": -127.89
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85582476308188,
+     "lon": 2.3484173369419543,
+     "heading_deg": 198.33214195455056,
+     "id": "B00-1",
+     "x": 158.75,
+     "z": -118.8
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85571144944051,
+     "lon": 2.3483764295692895,
+     "heading_deg": 24.182039207614594,
+     "id": "B00-2",
+     "x": 155.75,
+     "z": -106.28
+    }
+   ]
+  },
+  {
+   "file": "B00_60m_vehicles.jpg",
+   "site": "B00",
+   "kind": "vehicles",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 58.92,
+   "ground_m_per_px": 0.09448678136969477,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 159.96,
+    "y": 58.92,
+    "z": -117.7
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8559069657059,
+     "lon": 2.3485086086961644,
+     "heading_deg": 20.027718450653595,
+     "id": "B00-0",
+     "x": 165.43,
+     "z": -127.89
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85582476308188,
+     "lon": 2.3484173369419543,
+     "heading_deg": 198.33214195455056,
+     "id": "B00-1",
+     "x": 158.75,
+     "z": -118.8
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85571144944051,
+     "lon": 2.3483764295692895,
+     "heading_deg": 24.182039207614594,
+     "id": "B00-2",
+     "x": 155.75,
+     "z": -106.28
+    }
+   ]
+  },
+  {
+   "file": "B00_45m_vehicles.jpg",
+   "site": "B00",
+   "kind": "vehicles",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 43.91,
+   "ground_m_per_px": 0.07042525072398262,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 159.96,
+    "y": 43.91,
+    "z": -117.7
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8559069657059,
+     "lon": 2.3485086086961644,
+     "heading_deg": 20.027718450653595,
+     "id": "B00-0",
+     "x": 165.43,
+     "z": -127.89
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85582476308188,
+     "lon": 2.3484173369419543,
+     "heading_deg": 198.33214195455056,
+     "id": "B00-1",
+     "x": 158.75,
+     "z": -118.8
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85571144944051,
+     "lon": 2.3483764295692895,
+     "heading_deg": 24.182039207614594,
+     "id": "B00-2",
+     "x": 155.75,
+     "z": -106.28
+    }
+   ]
+  },
+  {
+   "file": "B00_30m_vehicles.jpg",
+   "site": "B00",
+   "kind": "vehicles",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 28.92,
+   "ground_m_per_px": 0.04638067576241664,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 159.96,
+    "y": 28.92,
+    "z": -117.7
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8559069657059,
+     "lon": 2.3485086086961644,
+     "heading_deg": 20.027718450653595,
+     "id": "B00-0",
+     "x": 165.43,
+     "z": -127.89
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85582476308188,
+     "lon": 2.3484173369419543,
+     "heading_deg": 198.33214195455056,
+     "id": "B00-1",
+     "x": 158.75,
+     "z": -118.8
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85571144944051,
+     "lon": 2.3483764295692895,
+     "heading_deg": 24.182039207614594,
+     "id": "B00-2",
+     "x": 155.75,
+     "z": -106.28
+    }
+   ]
+  },
+  {
+   "file": "B15_30m_empty.jpg",
+   "site": "B15",
+   "kind": "empty",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 30,
+   "ground_m_per_px": 0.04811687258880628,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 180.11,
+    "y": 30,
+    "z": -169.63
+   },
+   "objects": []
+  },
+  {
+   "file": "B15_45m_empty.jpg",
+   "site": "B15",
+   "kind": "empty",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 46.09,
+   "ground_m_per_px": 0.07391612010048423,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 180.3,
+    "y": 46.09,
+    "z": -170.54
+   },
+   "objects": []
+  },
+  {
+   "file": "B15_60m_empty.jpg",
+   "site": "B15",
+   "kind": "empty",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 61.08,
+   "ground_m_per_px": 0.0979648118965299,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 180.3,
+    "y": 61.08,
+    "z": -170.58
+   },
+   "objects": []
+  },
+  {
+   "file": "B15_90m_empty.jpg",
+   "site": "B15",
+   "kind": "empty",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 91.11,
+   "ground_m_per_px": 0.14611094856563786,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 180.3,
+    "y": 91.11,
+    "z": -170.58
+   },
+   "objects": []
+  },
+  {
+   "file": "B15_90m_vehicles.jpg",
+   "site": "B15",
+   "kind": "vehicles",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 90.32,
+   "ground_m_per_px": 0.14485060201817174,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 180.3,
+    "y": 90.32,
+    "z": -170.58
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.856392005561084,
+     "lon": 2.348747509192277,
+     "heading_deg": 201.9645187939827,
+     "id": "B15-0",
+     "x": 182.93,
+     "z": -181.51
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85629320813875,
+     "lon": 2.3486835555569314,
+     "heading_deg": 16.34930950177636,
+     "id": "B15-1",
+     "x": 178.25,
+     "z": -170.59
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8561868965458,
+     "lon": 2.3486423716623333,
+     "heading_deg": 197.19821630631327,
+     "id": "B15-2",
+     "x": 175.23,
+     "z": -158.83
+    }
+   ]
+  },
+  {
+   "file": "B15_60m_vehicles.jpg",
+   "site": "B15",
+   "kind": "vehicles",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 58.9,
+   "ground_m_per_px": 0.09446291412780732,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 180.3,
+    "y": 58.9,
+    "z": -170.58
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.856392005561084,
+     "lon": 2.348747509192277,
+     "heading_deg": 201.9645187939827,
+     "id": "B15-0",
+     "x": 182.93,
+     "z": -181.51
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85629320813875,
+     "lon": 2.3486835555569314,
+     "heading_deg": 16.34930950177636,
+     "id": "B15-1",
+     "x": 178.25,
+     "z": -170.59
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8561868965458,
+     "lon": 2.3486423716623333,
+     "heading_deg": 197.19821630631327,
+     "id": "B15-2",
+     "x": 175.23,
+     "z": -158.83
+    }
+   ]
+  },
+  {
+   "file": "B15_45m_vehicles.jpg",
+   "site": "B15",
+   "kind": "vehicles",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 43.9,
+   "ground_m_per_px": 0.07040149833952232,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 180.3,
+    "y": 43.9,
+    "z": -170.58
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.856392005561084,
+     "lon": 2.348747509192277,
+     "heading_deg": 201.9645187939827,
+     "id": "B15-0",
+     "x": 182.93,
+     "z": -181.51
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85629320813875,
+     "lon": 2.3486835555569314,
+     "heading_deg": 16.34930950177636,
+     "id": "B15-1",
+     "x": 178.25,
+     "z": -170.59
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8561868965458,
+     "lon": 2.3486423716623333,
+     "heading_deg": 197.19821630631327,
+     "id": "B15-2",
+     "x": 175.23,
+     "z": -158.83
+    }
+   ]
+  },
+  {
+   "file": "B15_30m_vehicles.jpg",
+   "site": "B15",
+   "kind": "vehicles",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 28.91,
+   "ground_m_per_px": 0.0463568199817301,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 180.3,
+    "y": 28.91,
+    "z": -170.58
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.856392005561084,
+     "lon": 2.348747509192277,
+     "heading_deg": 201.9645187939827,
+     "id": "B15-0",
+     "x": 182.93,
+     "z": -181.51
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85629320813875,
+     "lon": 2.3486835555569314,
+     "heading_deg": 16.34930950177636,
+     "id": "B15-1",
+     "x": 178.25,
+     "z": -170.59
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8561868965458,
+     "lon": 2.3486423716623333,
+     "heading_deg": 197.19821630631327,
+     "id": "B15-2",
+     "x": 175.23,
+     "z": -158.83
+    }
+   ]
+  },
+  {
+   "file": "B19_30m_empty.jpg",
+   "site": "B19",
+   "kind": "empty",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 30,
+   "ground_m_per_px": 0.048112878405083374,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 36.44,
+    "y": 30,
+    "z": -189.35
+   },
+   "objects": []
+  },
+  {
+   "file": "B19_45m_empty.jpg",
+   "site": "B19",
+   "kind": "empty",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 46.1,
+   "ground_m_per_px": 0.07393530756745502,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 35.55,
+    "y": 46.1,
+    "z": -189.44
+   },
+   "objects": []
+  },
+  {
+   "file": "B19_60m_empty.jpg",
+   "site": "B19",
+   "kind": "empty",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 61.1,
+   "ground_m_per_px": 0.09799295162029643,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 35.47,
+    "y": 61.1,
+    "z": -189.45
+   },
+   "objects": []
+  },
+  {
+   "file": "B19_90m_empty.jpg",
+   "site": "B19",
+   "kind": "empty",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 91.12,
+   "ground_m_per_px": 0.1461269123418052,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 35.47,
+    "y": 91.12,
+    "z": -189.45
+   },
+   "objects": []
+  },
+  {
+   "file": "B19_90m_vehicles.jpg",
+   "site": "B19",
+   "kind": "vehicles",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 90.32,
+   "ground_m_per_px": 0.14485098128552218,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 35.47,
+    "y": 90.32,
+    "z": -189.45
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85636523058661,
+     "lon": 2.3466726838484098,
+     "heading_deg": 24.264918397357917,
+     "id": "B19-0",
+     "x": 30.96,
+     "z": -178.55
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85646227402748,
+     "lon": 2.346723121998978,
+     "heading_deg": 19.161846653274846,
+     "id": "B19-1",
+     "x": 34.65,
+     "z": -189.27
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85656296468624,
+     "lon": 2.346775224713309,
+     "heading_deg": 205.68313858137338,
+     "id": "B19-2",
+     "x": 38.47,
+     "z": -200.41
+    }
+   ]
+  },
+  {
+   "file": "B19_60m_vehicles.jpg",
+   "site": "B19",
+   "kind": "vehicles",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 58.92,
+   "ground_m_per_px": 0.09449411601065744,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 35.47,
+    "y": 58.92,
+    "z": -189.45
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85636523058661,
+     "lon": 2.3466726838484098,
+     "heading_deg": 24.264918397357917,
+     "id": "B19-0",
+     "x": 30.96,
+     "z": -178.55
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85646227402748,
+     "lon": 2.346723121998978,
+     "heading_deg": 19.161846653274846,
+     "id": "B19-1",
+     "x": 34.65,
+     "z": -189.27
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85656296468624,
+     "lon": 2.346775224713309,
+     "heading_deg": 205.68313858137338,
+     "id": "B19-2",
+     "x": 38.47,
+     "z": -200.41
+    }
+   ]
+  },
+  {
+   "file": "B19_45m_vehicles.jpg",
+   "site": "B19",
+   "kind": "vehicles",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 43.91,
+   "ground_m_per_px": 0.07042504169634124,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 35.47,
+    "y": 43.91,
+    "z": -189.45
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85636523058661,
+     "lon": 2.3466726838484098,
+     "heading_deg": 24.264918397357917,
+     "id": "B19-0",
+     "x": 30.96,
+     "z": -178.55
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85646227402748,
+     "lon": 2.346723121998978,
+     "heading_deg": 19.161846653274846,
+     "id": "B19-1",
+     "x": 34.65,
+     "z": -189.27
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85656296468624,
+     "lon": 2.346775224713309,
+     "heading_deg": 205.68313858137338,
+     "id": "B19-2",
+     "x": 38.47,
+     "z": -200.41
+    }
+   ]
+  },
+  {
+   "file": "B19_30m_vehicles.jpg",
+   "site": "B19",
+   "kind": "vehicles",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 28.92,
+   "ground_m_per_px": 0.04637512747351757,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 35.47,
+    "y": 28.92,
+    "z": -189.45
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85636523058661,
+     "lon": 2.3466726838484098,
+     "heading_deg": 24.264918397357917,
+     "id": "B19-0",
+     "x": 30.96,
+     "z": -178.55
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85646227402748,
+     "lon": 2.346723121998978,
+     "heading_deg": 19.161846653274846,
+     "id": "B19-1",
+     "x": 34.65,
+     "z": -189.27
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85656296468624,
+     "lon": 2.346775224713309,
+     "heading_deg": 205.68313858137338,
+     "id": "B19-2",
+     "x": 38.47,
+     "z": -200.41
+    }
+   ]
+  },
+  {
+   "file": "B05_30m_empty.jpg",
+   "site": "B05",
+   "kind": "empty",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 30,
+   "ground_m_per_px": 0.048112845192106554,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -75.55,
+    "y": 30,
+    "z": -329.99
+   },
+   "objects": []
+  },
+  {
+   "file": "B05_45m_empty.jpg",
+   "site": "B05",
+   "kind": "empty",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 46.1,
+   "ground_m_per_px": 0.07392835416104598,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -76.09,
+    "y": 46.1,
+    "z": -330.7
+   },
+   "objects": []
+  },
+  {
+   "file": "B05_60m_empty.jpg",
+   "site": "B05",
+   "kind": "empty",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 61.11,
+   "ground_m_per_px": 0.098008304944705,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -76.13,
+    "y": 61.11,
+    "z": -330.76
+   },
+   "objects": []
+  },
+  {
+   "file": "B05_90m_empty.jpg",
+   "site": "B05",
+   "kind": "empty",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 91.1,
+   "ground_m_per_px": 0.14610845792016783,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -76.14,
+    "y": 91.1,
+    "z": -330.77
+   },
+   "objects": []
+  },
+  {
+   "file": "B05_90m_vehicles.jpg",
+   "site": "B05",
+   "kind": "vehicles",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 90.32,
+   "ground_m_per_px": 0.14484895921215596,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -76.14,
+    "y": 90.32,
+    "z": -330.77
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85778692378421,
+     "lon": 2.3450759445928635,
+     "heading_deg": 290.51245562208766,
+     "id": "B05-0",
+     "x": -85.99,
+     "z": -335.7
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85774976049959,
+     "lon": 2.3452141153825985,
+     "heading_deg": 287.2241173775144,
+     "id": "B05-1",
+     "x": -75.87,
+     "z": -331.59
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8577112772458,
+     "lon": 2.34536628392066,
+     "heading_deg": 289.04752687026837,
+     "id": "B05-2",
+     "x": -64.73,
+     "z": -327.34
+    }
+   ]
+  },
+  {
+   "file": "B05_60m_vehicles.jpg",
+   "site": "B05",
+   "kind": "vehicles",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 58.91,
+   "ground_m_per_px": 0.09447667622099816,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -76.14,
+    "y": 58.91,
+    "z": -330.77
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85778692378421,
+     "lon": 2.3450759445928635,
+     "heading_deg": 290.51245562208766,
+     "id": "B05-0",
+     "x": -85.99,
+     "z": -335.7
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85774976049959,
+     "lon": 2.3452141153825985,
+     "heading_deg": 287.2241173775144,
+     "id": "B05-1",
+     "x": -75.87,
+     "z": -331.59
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8577112772458,
+     "lon": 2.34536628392066,
+     "heading_deg": 289.04752687026837,
+     "id": "B05-2",
+     "x": -64.73,
+     "z": -327.34
+    }
+   ]
+  },
+  {
+   "file": "B05_45m_vehicles.jpg",
+   "site": "B05",
+   "kind": "vehicles",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 43.91,
+   "ground_m_per_px": 0.07041317580575895,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -76.14,
+    "y": 43.91,
+    "z": -330.77
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85778692378421,
+     "lon": 2.3450759445928635,
+     "heading_deg": 290.51245562208766,
+     "id": "B05-0",
+     "x": -85.99,
+     "z": -335.7
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85774976049959,
+     "lon": 2.3452141153825985,
+     "heading_deg": 287.2241173775144,
+     "id": "B05-1",
+     "x": -75.87,
+     "z": -331.59
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8577112772458,
+     "lon": 2.34536628392066,
+     "heading_deg": 289.04752687026837,
+     "id": "B05-2",
+     "x": -64.73,
+     "z": -327.34
+    }
+   ]
+  },
+  {
+   "file": "B05_30m_vehicles.jpg",
+   "site": "B05",
+   "kind": "vehicles",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 28.91,
+   "ground_m_per_px": 0.046371691705733104,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -76.14,
+    "y": 28.91,
+    "z": -330.77
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85778692378421,
+     "lon": 2.3450759445928635,
+     "heading_deg": 290.51245562208766,
+     "id": "B05-0",
+     "x": -85.99,
+     "z": -335.7
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85774976049959,
+     "lon": 2.3452141153825985,
+     "heading_deg": 287.2241173775144,
+     "id": "B05-1",
+     "x": -75.87,
+     "z": -331.59
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8577112772458,
+     "lon": 2.34536628392066,
+     "heading_deg": 289.04752687026837,
+     "id": "B05-2",
+     "x": -64.73,
+     "z": -327.34
+    }
+   ]
+  },
+  {
+   "file": "B13_30m_empty.jpg",
+   "site": "B13",
+   "kind": "empty",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 30,
+   "ground_m_per_px": 0.04811055825170448,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -83.11,
+    "y": 30,
+    "z": -388.63
+   },
+   "objects": []
+  },
+  {
+   "file": "B13_45m_empty.jpg",
+   "site": "B13",
+   "kind": "empty",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 46.08,
+   "ground_m_per_px": 0.07390051444764002,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -82.94,
+    "y": 46.08,
+    "z": -389.54
+   },
+   "objects": []
+  },
+  {
+   "file": "B13_60m_empty.jpg",
+   "site": "B13",
+   "kind": "empty",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 61.09,
+   "ground_m_per_px": 0.09797261818164549,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -82.93,
+    "y": 61.09,
+    "z": -389.57
+   },
+   "objects": []
+  },
+  {
+   "file": "B13_90m_empty.jpg",
+   "site": "B13",
+   "kind": "empty",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 91.11,
+   "ground_m_per_px": 0.14612505344866678,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -82.93,
+    "y": 91.11,
+    "z": -389.57
+   },
+   "objects": []
+  },
+  {
+   "file": "B13_90m_vehicles.jpg",
+   "site": "B13",
+   "kind": "vehicles",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 90.32,
+   "ground_m_per_px": 0.14484902395716592,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -82.93,
+    "y": 90.32,
+    "z": -389.57
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85817421364878,
+     "lon": 2.3450678764221564,
+     "heading_deg": 20.5876620409065,
+     "id": "B13-0",
+     "x": -86.58,
+     "z": -378.51
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85828207439614,
+     "lon": 2.345106923536857,
+     "heading_deg": 20.929198012582116,
+     "id": "B13-1",
+     "x": -83.72,
+     "z": -390.44
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.858383085357005,
+     "lon": 2.3451608744071133,
+     "heading_deg": 15.358676889241433,
+     "id": "B13-2",
+     "x": -79.77,
+     "z": -401.6
+    }
+   ]
+  },
+  {
+   "file": "B13_60m_vehicles.jpg",
+   "site": "B13",
+   "kind": "vehicles",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 58.92,
+   "ground_m_per_px": 0.09448578074622367,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -82.93,
+    "y": 58.92,
+    "z": -389.57
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85817421364878,
+     "lon": 2.3450678764221564,
+     "heading_deg": 20.5876620409065,
+     "id": "B13-0",
+     "x": -86.58,
+     "z": -378.51
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85828207439614,
+     "lon": 2.345106923536857,
+     "heading_deg": 20.929198012582116,
+     "id": "B13-1",
+     "x": -83.72,
+     "z": -390.44
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.858383085357005,
+     "lon": 2.3451608744071133,
+     "heading_deg": 15.358676889241433,
+     "id": "B13-2",
+     "x": -79.77,
+     "z": -401.6
+    }
+   ]
+  },
+  {
+   "file": "B13_45m_vehicles.jpg",
+   "site": "B13",
+   "kind": "vehicles",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 43.9,
+   "ground_m_per_px": 0.07040369272372282,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -82.93,
+    "y": 43.9,
+    "z": -389.57
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85817421364878,
+     "lon": 2.3450678764221564,
+     "heading_deg": 20.5876620409065,
+     "id": "B13-0",
+     "x": -86.58,
+     "z": -378.51
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85828207439614,
+     "lon": 2.345106923536857,
+     "heading_deg": 20.929198012582116,
+     "id": "B13-1",
+     "x": -83.72,
+     "z": -390.44
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.858383085357005,
+     "lon": 2.3451608744071133,
+     "heading_deg": 15.358676889241433,
+     "id": "B13-2",
+     "x": -79.77,
+     "z": -401.6
+    }
+   ]
+  },
+  {
+   "file": "B13_30m_vehicles.jpg",
+   "site": "B13",
+   "kind": "vehicles",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 28.9,
+   "ground_m_per_px": 0.0463557073888396,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -82.93,
+    "y": 28.9,
+    "z": -389.57
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85817421364878,
+     "lon": 2.3450678764221564,
+     "heading_deg": 20.5876620409065,
+     "id": "B13-0",
+     "x": -86.58,
+     "z": -378.51
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85828207439614,
+     "lon": 2.345106923536857,
+     "heading_deg": 20.929198012582116,
+     "id": "B13-1",
+     "x": -83.72,
+     "z": -390.44
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.858383085357005,
+     "lon": 2.3451608744071133,
+     "heading_deg": 15.358676889241433,
+     "id": "B13-2",
+     "x": -79.77,
+     "z": -401.6
+    }
+   ]
+  },
+  {
+   "file": "B04_30m_empty.jpg",
+   "site": "B04",
+   "kind": "empty",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 30,
+   "ground_m_per_px": 0.04811252279391351,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -240.45,
+    "y": 30,
+    "z": -71.48
+   },
+   "objects": []
+  },
+  {
+   "file": "B04_45m_empty.jpg",
+   "site": "B04",
+   "kind": "empty",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 46.08,
+   "ground_m_per_px": 0.07390263989396219,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -240.84,
+    "y": 46.08,
+    "z": -70.68
+   },
+   "objects": []
+  },
+  {
+   "file": "B04_60m_empty.jpg",
+   "site": "B04",
+   "kind": "empty",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 61.11,
+   "ground_m_per_px": 0.09800579272669827,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -240.88,
+    "y": 61.11,
+    "z": -70.61
+   },
+   "objects": []
+  },
+  {
+   "file": "B04_90m_empty.jpg",
+   "site": "B04",
+   "kind": "empty",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 91.11,
+   "ground_m_per_px": 0.14611044540184914,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -240.88,
+    "y": 91.11,
+    "z": -70.6
+   },
+   "objects": []
+  },
+  {
+   "file": "B04_90m_vehicles.jpg",
+   "site": "B04",
+   "kind": "vehicles",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 90.32,
+   "ground_m_per_px": 0.14485016852536692,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -240.88,
+    "y": 90.32,
+    "z": -70.6
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.855482606083044,
+     "lon": 2.3428799201119936,
+     "heading_deg": 145.66652698905662,
+     "id": "B04-0",
+     "x": -246.84,
+     "z": -80.98
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85539330321245,
+     "lon": 2.3429708938832006,
+     "heading_deg": 138.85399688706934,
+     "id": "B04-1",
+     "x": -240.18,
+     "z": -71.11
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8553159545297,
+     "lon": 2.3430640482039813,
+     "heading_deg": 321.17616287864644,
+     "id": "B04-2",
+     "x": -233.36,
+     "z": -62.56
+    }
+   ]
+  },
+  {
+   "file": "B04_60m_vehicles.jpg",
+   "site": "B04",
+   "kind": "vehicles",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 58.91,
+   "ground_m_per_px": 0.09448228594285185,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -240.88,
+    "y": 58.91,
+    "z": -70.6
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.855482606083044,
+     "lon": 2.3428799201119936,
+     "heading_deg": 145.66652698905662,
+     "id": "B04-0",
+     "x": -246.84,
+     "z": -80.98
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85539330321245,
+     "lon": 2.3429708938832006,
+     "heading_deg": 138.85399688706934,
+     "id": "B04-1",
+     "x": -240.18,
+     "z": -71.11
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8553159545297,
+     "lon": 2.3430640482039813,
+     "heading_deg": 321.17616287864644,
+     "id": "B04-2",
+     "x": -233.36,
+     "z": -62.56
+    }
+   ]
+  },
+  {
+   "file": "B04_45m_vehicles.jpg",
+   "site": "B04",
+   "kind": "vehicles",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 43.9,
+   "ground_m_per_px": 0.0704087201781871,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -240.88,
+    "y": 43.9,
+    "z": -70.6
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.855482606083044,
+     "lon": 2.3428799201119936,
+     "heading_deg": 145.66652698905662,
+     "id": "B04-0",
+     "x": -246.84,
+     "z": -80.98
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85539330321245,
+     "lon": 2.3429708938832006,
+     "heading_deg": 138.85399688706934,
+     "id": "B04-1",
+     "x": -240.18,
+     "z": -71.11
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8553159545297,
+     "lon": 2.3430640482039813,
+     "heading_deg": 321.17616287864644,
+     "id": "B04-2",
+     "x": -233.36,
+     "z": -62.56
+    }
+   ]
+  },
+  {
+   "file": "B04_30m_vehicles.jpg",
+   "site": "B04",
+   "kind": "vehicles",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 28.89,
+   "ground_m_per_px": 0.04632992759852304,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -240.88,
+    "y": 28.89,
+    "z": -70.6
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.855482606083044,
+     "lon": 2.3428799201119936,
+     "heading_deg": 145.66652698905662,
+     "id": "B04-0",
+     "x": -246.84,
+     "z": -80.98
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85539330321245,
+     "lon": 2.3429708938832006,
+     "heading_deg": 138.85399688706934,
+     "id": "B04-1",
+     "x": -240.18,
+     "z": -71.11
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8553159545297,
+     "lon": 2.3430640482039813,
+     "heading_deg": 321.17616287864644,
+     "id": "B04-2",
+     "x": -233.36,
+     "z": -62.56
+    }
+   ]
+  },
+  {
+   "file": "B08_30m_empty.jpg",
+   "site": "B08",
+   "kind": "empty",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 30,
+   "ground_m_per_px": 0.04811550224490385,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -322.31,
+    "y": 30,
+    "z": -38.51
+   },
+   "objects": []
+  },
+  {
+   "file": "B08_45m_empty.jpg",
+   "site": "B08",
+   "kind": "empty",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 46.09,
+   "ground_m_per_px": 0.07390989436763057,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -323.19,
+    "y": 46.09,
+    "z": -38.28
+   },
+   "objects": []
+  },
+  {
+   "file": "B08_60m_empty.jpg",
+   "site": "B08",
+   "kind": "empty",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 61.11,
+   "ground_m_per_px": 0.09801000856526967,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -323.23,
+    "y": 61.11,
+    "z": -38.27
+   },
+   "objects": []
+  },
+  {
+   "file": "B08_90m_empty.jpg",
+   "site": "B08",
+   "kind": "empty",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 91.11,
+   "ground_m_per_px": 0.14611202618147062,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -323.23,
+    "y": 91.11,
+    "z": -38.27
+   },
+   "objects": []
+  },
+  {
+   "file": "B08_90m_vehicles.jpg",
+   "site": "B08",
+   "kind": "vehicles",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 90.33,
+   "ground_m_per_px": 0.1448612860631981,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -323.23,
+    "y": 90.33,
+    "z": -38.27
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.855011985651515,
+     "lon": 2.3419286388169716,
+     "heading_deg": 138.18991177226832,
+     "id": "B08-0",
+     "x": -316.52,
+     "z": -28.96
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85510142499025,
+     "lon": 2.3418621555078243,
+     "heading_deg": 320.2627724661975,
+     "id": "B08-1",
+     "x": -321.39,
+     "z": -38.85
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85517360424911,
+     "lon": 2.341727744027581,
+     "heading_deg": 313.42612615761396,
+     "id": "B08-2",
+     "x": -331.23,
+     "z": -46.83
+    }
+   ]
+  },
+  {
+   "file": "B08_60m_vehicles.jpg",
+   "site": "B08",
+   "kind": "vehicles",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 58.91,
+   "ground_m_per_px": 0.09447523009008699,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -323.23,
+    "y": 58.91,
+    "z": -38.27
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.855011985651515,
+     "lon": 2.3419286388169716,
+     "heading_deg": 138.18991177226832,
+     "id": "B08-0",
+     "x": -316.52,
+     "z": -28.96
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85510142499025,
+     "lon": 2.3418621555078243,
+     "heading_deg": 320.2627724661975,
+     "id": "B08-1",
+     "x": -321.39,
+     "z": -38.85
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85517360424911,
+     "lon": 2.341727744027581,
+     "heading_deg": 313.42612615761396,
+     "id": "B08-2",
+     "x": -331.23,
+     "z": -46.83
+    }
+   ]
+  },
+  {
+   "file": "B08_45m_vehicles.jpg",
+   "site": "B08",
+   "kind": "vehicles",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 43.88,
+   "ground_m_per_px": 0.07037818335942926,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -323.23,
+    "y": 43.88,
+    "z": -38.27
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.855011985651515,
+     "lon": 2.3419286388169716,
+     "heading_deg": 138.18991177226832,
+     "id": "B08-0",
+     "x": -316.52,
+     "z": -28.96
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85510142499025,
+     "lon": 2.3418621555078243,
+     "heading_deg": 320.2627724661975,
+     "id": "B08-1",
+     "x": -321.39,
+     "z": -38.85
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85517360424911,
+     "lon": 2.341727744027581,
+     "heading_deg": 313.42612615761396,
+     "id": "B08-2",
+     "x": -331.23,
+     "z": -46.83
+    }
+   ]
+  },
+  {
+   "file": "B08_30m_vehicles.jpg",
+   "site": "B08",
+   "kind": "vehicles",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 28.91,
+   "ground_m_per_px": 0.046364340529515415,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -323.23,
+    "y": 28.91,
+    "z": -38.27
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.855011985651515,
+     "lon": 2.3419286388169716,
+     "heading_deg": 138.18991177226832,
+     "id": "B08-0",
+     "x": -316.52,
+     "z": -28.96
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85510142499025,
+     "lon": 2.3418621555078243,
+     "heading_deg": 320.2627724661975,
+     "id": "B08-1",
+     "x": -321.39,
+     "z": -38.85
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85517360424911,
+     "lon": 2.341727744027581,
+     "heading_deg": 313.42612615761396,
+     "id": "B08-2",
+     "x": -331.23,
+     "z": -46.83
+    }
+   ]
+  },
+  {
+   "file": "B02_30m_empty.jpg",
+   "site": "B02",
+   "kind": "empty",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 30,
+   "ground_m_per_px": 0.04811277118069837,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -232.57,
+    "y": 30,
+    "z": 60.54
+   },
+   "objects": []
+  },
+  {
+   "file": "B02_45m_empty.jpg",
+   "site": "B02",
+   "kind": "empty",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 46.08,
+   "ground_m_per_px": 0.07389599620957073,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -231.95,
+    "y": 46.08,
+    "z": 61.18
+   },
+   "objects": []
+  },
+  {
+   "file": "B02_60m_empty.jpg",
+   "site": "B02",
+   "kind": "empty",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 61.11,
+   "ground_m_per_px": 0.09800148568254816,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -231.89,
+    "y": 61.11,
+    "z": 61.23
+   },
+   "objects": []
+  },
+  {
+   "file": "B02_90m_empty.jpg",
+   "site": "B02",
+   "kind": "empty",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 91.12,
+   "ground_m_per_px": 0.1461342011052339,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -231.89,
+    "y": 91.12,
+    "z": 61.23
+   },
+   "objects": []
+  },
+  {
+   "file": "B02_90m_vehicles.jpg",
+   "site": "B02",
+   "kind": "vehicles",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 90.32,
+   "ground_m_per_px": 0.14485024905697008,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -231.89,
+    "y": 90.32,
+    "z": 61.23
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85410057955718,
+     "lon": 2.3429938835905157,
+     "heading_deg": 213.2435208704566,
+     "id": "B02-0",
+     "x": -238.5,
+     "z": 71.79
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85418396622023,
+     "lon": 2.343089331436515,
+     "heading_deg": 33.71974973302481,
+     "id": "B02-1",
+     "x": -231.5,
+     "z": 62.57
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85428676541764,
+     "lon": 2.343148422267495,
+     "heading_deg": 29.488805818100595,
+     "id": "B02-2",
+     "x": -227.18,
+     "z": 51.21
+    }
+   ]
+  },
+  {
+   "file": "B02_60m_vehicles.jpg",
+   "site": "B02",
+   "kind": "vehicles",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 58.89,
+   "ground_m_per_px": 0.09444456032495595,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -231.89,
+    "y": 58.89,
+    "z": 61.23
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85410057955718,
+     "lon": 2.3429938835905157,
+     "heading_deg": 213.2435208704566,
+     "id": "B02-0",
+     "x": -238.5,
+     "z": 71.79
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85418396622023,
+     "lon": 2.343089331436515,
+     "heading_deg": 33.71974973302481,
+     "id": "B02-1",
+     "x": -231.5,
+     "z": 62.57
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85428676541764,
+     "lon": 2.343148422267495,
+     "heading_deg": 29.488805818100595,
+     "id": "B02-2",
+     "x": -227.18,
+     "z": 51.21
+    }
+   ]
+  },
+  {
+   "file": "B02_45m_vehicles.jpg",
+   "site": "B02",
+   "kind": "vehicles",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 43.9,
+   "ground_m_per_px": 0.07039843403825226,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -231.89,
+    "y": 43.9,
+    "z": 61.23
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85410057955718,
+     "lon": 2.3429938835905157,
+     "heading_deg": 213.2435208704566,
+     "id": "B02-0",
+     "x": -238.5,
+     "z": 71.79
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85418396622023,
+     "lon": 2.343089331436515,
+     "heading_deg": 33.71974973302481,
+     "id": "B02-1",
+     "x": -231.5,
+     "z": 62.57
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85428676541764,
+     "lon": 2.343148422267495,
+     "heading_deg": 29.488805818100595,
+     "id": "B02-2",
+     "x": -227.18,
+     "z": 51.21
+    }
+   ]
+  },
+  {
+   "file": "B02_30m_vehicles.jpg",
+   "site": "B02",
+   "kind": "vehicles",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 28.9,
+   "ground_m_per_px": 0.04634889677399593,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -231.89,
+    "y": 28.9,
+    "z": 61.23
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85410057955718,
+     "lon": 2.3429938835905157,
+     "heading_deg": 213.2435208704566,
+     "id": "B02-0",
+     "x": -238.5,
+     "z": 71.79
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85418396622023,
+     "lon": 2.343089331436515,
+     "heading_deg": 33.71974973302481,
+     "id": "B02-1",
+     "x": -231.5,
+     "z": 62.57
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85428676541764,
+     "lon": 2.343148422267495,
+     "heading_deg": 29.488805818100595,
+     "id": "B02-2",
+     "x": -227.18,
+     "z": 51.21
+    }
+   ]
+  },
+  {
+   "file": "B14_30m_empty.jpg",
+   "site": "B14",
+   "kind": "empty",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 30,
+   "ground_m_per_px": 0.048112256350644374,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -96.81,
+    "y": 30,
+    "z": 127.19
+   },
+   "objects": []
+  },
+  {
+   "file": "B14_45m_empty.jpg",
+   "site": "B14",
+   "kind": "empty",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 46.1,
+   "ground_m_per_px": 0.07393398183610868,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -95.99,
+    "y": 46.1,
+    "z": 127.55
+   },
+   "objects": []
+  },
+  {
+   "file": "B14_60m_empty.jpg",
+   "site": "B14",
+   "kind": "empty",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 61.11,
+   "ground_m_per_px": 0.0980018591699412,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -95.92,
+    "y": 61.11,
+    "z": 127.58
+   },
+   "objects": []
+  },
+  {
+   "file": "B14_90m_empty.jpg",
+   "site": "B14",
+   "kind": "empty",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 91.1,
+   "ground_m_per_px": 0.14609573326631123,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -95.92,
+    "y": 91.1,
+    "z": 127.58
+   },
+   "objects": []
+  },
+  {
+   "file": "B14_90m_vehicles.jpg",
+   "site": "B14",
+   "kind": "vehicles",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 90.32,
+   "ground_m_per_px": 0.14485056463176463,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -95.92,
+    "y": 90.32,
+    "z": 127.58
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85354250172587,
+     "lon": 2.345089233165671,
+     "heading_deg": 291.09377559710884,
+     "id": "B14-0",
+     "x": -85.02,
+     "z": 133.48
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85359981444128,
+     "lon": 2.3449387632160423,
+     "heading_deg": 116.40760446911895,
+     "id": "B14-1",
+     "x": -96.04,
+     "z": 127.14
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85365340080893,
+     "lon": 2.34478872042636,
+     "heading_deg": 287.62034309195855,
+     "id": "B14-2",
+     "x": -107.03,
+     "z": 121.22
+    }
+   ]
+  },
+  {
+   "file": "B14_60m_vehicles.jpg",
+   "site": "B14",
+   "kind": "vehicles",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 58.92,
+   "ground_m_per_px": 0.0944853518328932,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -95.92,
+    "y": 58.92,
+    "z": 127.58
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85354250172587,
+     "lon": 2.345089233165671,
+     "heading_deg": 291.09377559710884,
+     "id": "B14-0",
+     "x": -85.02,
+     "z": 133.48
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85359981444128,
+     "lon": 2.3449387632160423,
+     "heading_deg": 116.40760446911895,
+     "id": "B14-1",
+     "x": -96.04,
+     "z": 127.14
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85365340080893,
+     "lon": 2.34478872042636,
+     "heading_deg": 287.62034309195855,
+     "id": "B14-2",
+     "x": -107.03,
+     "z": 121.22
+    }
+   ]
+  },
+  {
+   "file": "B14_45m_vehicles.jpg",
+   "site": "B14",
+   "kind": "vehicles",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 43.92,
+   "ground_m_per_px": 0.07042925899404644,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -95.92,
+    "y": 43.92,
+    "z": 127.58
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85354250172587,
+     "lon": 2.345089233165671,
+     "heading_deg": 291.09377559710884,
+     "id": "B14-0",
+     "x": -85.02,
+     "z": 133.48
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85359981444128,
+     "lon": 2.3449387632160423,
+     "heading_deg": 116.40760446911895,
+     "id": "B14-1",
+     "x": -96.04,
+     "z": 127.14
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85365340080893,
+     "lon": 2.34478872042636,
+     "heading_deg": 287.62034309195855,
+     "id": "B14-2",
+     "x": -107.03,
+     "z": 121.22
+    }
+   ]
+  },
+  {
+   "file": "B14_30m_vehicles.jpg",
+   "site": "B14",
+   "kind": "vehicles",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 28.91,
+   "ground_m_per_px": 0.04637142628097527,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -95.92,
+    "y": 28.91,
+    "z": 127.58
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85354250172587,
+     "lon": 2.345089233165671,
+     "heading_deg": 291.09377559710884,
+     "id": "B14-0",
+     "x": -85.02,
+     "z": 133.48
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85359981444128,
+     "lon": 2.3449387632160423,
+     "heading_deg": 116.40760446911895,
+     "id": "B14-1",
+     "x": -96.04,
+     "z": 127.14
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85365340080893,
+     "lon": 2.34478872042636,
+     "heading_deg": 287.62034309195855,
+     "id": "B14-2",
+     "x": -107.03,
+     "z": 121.22
+    }
+   ]
+  },
+  {
+   "file": "B18_30m_empty.jpg",
+   "site": "B18",
+   "kind": "empty",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 30,
+   "ground_m_per_px": 0.04811708889737649,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -48.23,
+    "y": 30,
+    "z": 72.66
+   },
+   "objects": []
+  },
+  {
+   "file": "B18_45m_empty.jpg",
+   "site": "B18",
+   "kind": "empty",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 46.09,
+   "ground_m_per_px": 0.07391867888328602,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -47.71,
+    "y": 46.09,
+    "z": 71.91
+   },
+   "objects": []
+  },
+  {
+   "file": "B18_60m_empty.jpg",
+   "site": "B18",
+   "kind": "empty",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 61.12,
+   "ground_m_per_px": 0.09801480126244463,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -47.69,
+    "y": 61.12,
+    "z": 71.87
+   },
+   "objects": []
+  },
+  {
+   "file": "B18_90m_empty.jpg",
+   "site": "B18",
+   "kind": "empty",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 91.11,
+   "ground_m_per_px": 0.1461158187901265,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -47.69,
+    "y": 91.11,
+    "z": 71.87
+   },
+   "objects": []
+  },
+  {
+   "file": "B18_90m_vehicles.jpg",
+   "site": "B18",
+   "kind": "vehicles",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 90.32,
+   "ground_m_per_px": 0.1448519753986211,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -47.69,
+    "y": 90.32,
+    "z": 71.87
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85415839490119,
+     "lon": 2.3454673419050738,
+     "heading_deg": 122.51270408352526,
+     "id": "B18-0",
+     "x": -57.33,
+     "z": 65.4
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.854091378135955,
+     "lon": 2.3455973001960837,
+     "heading_deg": 295.34790580335647,
+     "id": "B18-1",
+     "x": -47.81,
+     "z": 72.8
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8540620129006,
+     "lon": 2.345758706259703,
+     "heading_deg": 300.93022190798587,
+     "id": "B18-2",
+     "x": -35.98,
+     "z": 76.05
+    }
+   ]
+  },
+  {
+   "file": "B18_60m_vehicles.jpg",
+   "site": "B18",
+   "kind": "vehicles",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 58.91,
+   "ground_m_per_px": 0.09448131334615457,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -47.69,
+    "y": 58.91,
+    "z": 71.87
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85415839490119,
+     "lon": 2.3454673419050738,
+     "heading_deg": 122.51270408352526,
+     "id": "B18-0",
+     "x": -57.33,
+     "z": 65.4
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.854091378135955,
+     "lon": 2.3455973001960837,
+     "heading_deg": 295.34790580335647,
+     "id": "B18-1",
+     "x": -47.81,
+     "z": 72.8
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8540620129006,
+     "lon": 2.345758706259703,
+     "heading_deg": 300.93022190798587,
+     "id": "B18-2",
+     "x": -35.98,
+     "z": 76.05
+    }
+   ]
+  },
+  {
+   "file": "B18_45m_vehicles.jpg",
+   "site": "B18",
+   "kind": "vehicles",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 43.88,
+   "ground_m_per_px": 0.07037932290974652,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -47.69,
+    "y": 43.88,
+    "z": 71.87
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85415839490119,
+     "lon": 2.3454673419050738,
+     "heading_deg": 122.51270408352526,
+     "id": "B18-0",
+     "x": -57.33,
+     "z": 65.4
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.854091378135955,
+     "lon": 2.3455973001960837,
+     "heading_deg": 295.34790580335647,
+     "id": "B18-1",
+     "x": -47.81,
+     "z": 72.8
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8540620129006,
+     "lon": 2.345758706259703,
+     "heading_deg": 300.93022190798587,
+     "id": "B18-2",
+     "x": -35.98,
+     "z": 76.05
+    }
+   ]
+  },
+  {
+   "file": "B18_30m_vehicles.jpg",
+   "site": "B18",
+   "kind": "vehicles",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 28.91,
+   "ground_m_per_px": 0.04636377774002412,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -47.69,
+    "y": 28.91,
+    "z": 71.87
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85415839490119,
+     "lon": 2.3454673419050738,
+     "heading_deg": 122.51270408352526,
+     "id": "B18-0",
+     "x": -57.33,
+     "z": 65.4
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.854091378135955,
+     "lon": 2.3455973001960837,
+     "heading_deg": 295.34790580335647,
+     "id": "B18-1",
+     "x": -47.81,
+     "z": 72.8
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8540620129006,
+     "lon": 2.345758706259703,
+     "heading_deg": 300.93022190798587,
+     "id": "B18-2",
+     "x": -35.98,
+     "z": 76.05
+    }
+   ]
+  },
+  {
+   "file": "B12_30m_empty.jpg",
+   "site": "B12",
+   "kind": "empty",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 30,
+   "ground_m_per_px": 0.04811242099359007,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 16.15,
+    "y": 30,
+    "z": 245.42
+   },
+   "objects": []
+  },
+  {
+   "file": "B12_45m_empty.jpg",
+   "site": "B12",
+   "kind": "empty",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 46.09,
+   "ground_m_per_px": 0.07391208018606436,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 16.45,
+    "y": 46.09,
+    "z": 246.27
+   },
+   "objects": []
+  },
+  {
+   "file": "B12_60m_empty.jpg",
+   "site": "B12",
+   "kind": "empty",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 61.11,
+   "ground_m_per_px": 0.09799752613877488,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 16.47,
+    "y": 61.11,
+    "z": 246.34
+   },
+   "objects": []
+  },
+  {
+   "file": "B12_90m_empty.jpg",
+   "site": "B12",
+   "kind": "empty",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 91.12,
+   "ground_m_per_px": 0.1461275551380965,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 16.48,
+    "y": 91.12,
+    "z": 246.35
+   },
+   "objects": []
+  },
+  {
+   "file": "B12_90m_vehicles.jpg",
+   "site": "B12",
+   "kind": "vehicles",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 90.32,
+   "ground_m_per_px": 0.14485387450685508,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 16.48,
+    "y": 90.32,
+    "z": 246.35
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85262714040405,
+     "lon": 2.3465159943436285,
+     "heading_deg": 201.78338066193362,
+     "id": "B12-0",
+     "x": 19.48,
+     "z": 234.66
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.852521149831674,
+     "lon": 2.346467552451066,
+     "heading_deg": 19.02024780060782,
+     "id": "B12-1",
+     "x": 15.93,
+     "z": 246.38
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.852419607329594,
+     "lon": 2.3463978866470963,
+     "heading_deg": 17.931819675875147,
+     "id": "B12-2",
+     "x": 10.83,
+     "z": 257.6
+    }
+   ]
+  },
+  {
+   "file": "B12_60m_vehicles.jpg",
+   "site": "B12",
+   "kind": "vehicles",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 58.92,
+   "ground_m_per_px": 0.09449416485088466,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 16.48,
+    "y": 58.92,
+    "z": 246.35
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85262714040405,
+     "lon": 2.3465159943436285,
+     "heading_deg": 201.78338066193362,
+     "id": "B12-0",
+     "x": 19.48,
+     "z": 234.66
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.852521149831674,
+     "lon": 2.346467552451066,
+     "heading_deg": 19.02024780060782,
+     "id": "B12-1",
+     "x": 15.93,
+     "z": 246.38
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.852419607329594,
+     "lon": 2.3463978866470963,
+     "heading_deg": 17.931819675875147,
+     "id": "B12-2",
+     "x": 10.83,
+     "z": 257.6
+    }
+   ]
+  },
+  {
+   "file": "B12_45m_vehicles.jpg",
+   "site": "B12",
+   "kind": "vehicles",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 43.9,
+   "ground_m_per_px": 0.0704103807197543,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 16.48,
+    "y": 43.9,
+    "z": 246.35
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85262714040405,
+     "lon": 2.3465159943436285,
+     "heading_deg": 201.78338066193362,
+     "id": "B12-0",
+     "x": 19.48,
+     "z": 234.66
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.852521149831674,
+     "lon": 2.346467552451066,
+     "heading_deg": 19.02024780060782,
+     "id": "B12-1",
+     "x": 15.93,
+     "z": 246.38
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.852419607329594,
+     "lon": 2.3463978866470963,
+     "heading_deg": 17.931819675875147,
+     "id": "B12-2",
+     "x": 10.83,
+     "z": 257.6
+    }
+   ]
+  },
+  {
+   "file": "B12_30m_vehicles.jpg",
+   "site": "B12",
+   "kind": "vehicles",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 28.91,
+   "ground_m_per_px": 0.04636132678814862,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 16.48,
+    "y": 28.91,
+    "z": 246.35
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85262714040405,
+     "lon": 2.3465159943436285,
+     "heading_deg": 201.78338066193362,
+     "id": "B12-0",
+     "x": 19.48,
+     "z": 234.66
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.852521149831674,
+     "lon": 2.346467552451066,
+     "heading_deg": 19.02024780060782,
+     "id": "B12-1",
+     "x": 15.93,
+     "z": 246.38
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.852419607329594,
+     "lon": 2.3463978866470963,
+     "heading_deg": 17.931819675875147,
+     "id": "B12-2",
+     "x": 10.83,
+     "z": 257.6
+    }
+   ]
+  },
+  {
+   "file": "B17_30m_empty.jpg",
+   "site": "B17",
+   "kind": "empty",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 30,
+   "ground_m_per_px": 0.04811252527256091,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -318.71,
+    "y": 30,
+    "z": 354.23
+   },
+   "objects": []
+  },
+  {
+   "file": "B17_45m_empty.jpg",
+   "site": "B17",
+   "kind": "empty",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 46.07,
+   "ground_m_per_px": 0.07388826107746073,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -319.56,
+    "y": 46.07,
+    "z": 354.5
+   },
+   "objects": []
+  },
+  {
+   "file": "B17_60m_empty.jpg",
+   "site": "B17",
+   "kind": "empty",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 61.09,
+   "ground_m_per_px": 0.09797500345610152,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -319.63,
+    "y": 61.09,
+    "z": 354.53
+   },
+   "objects": []
+  },
+  {
+   "file": "B17_90m_empty.jpg",
+   "site": "B17",
+   "kind": "empty",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 91.1,
+   "ground_m_per_px": 0.146101524839198,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -319.64,
+    "y": 91.1,
+    "z": 354.53
+   },
+   "objects": []
+  },
+  {
+   "file": "B17_90m_vehicles.jpg",
+   "site": "B17",
+   "kind": "vehicles",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 90.33,
+   "ground_m_per_px": 0.14486385689405046,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -319.64,
+    "y": 90.33,
+    "z": 354.53
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85162995021688,
+     "lon": 2.3419645160663767,
+     "heading_deg": 214.786377854412,
+     "id": "B17-0",
+     "x": -313.89,
+     "z": 344.89
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85155401649397,
+     "lon": 2.3418789951866503,
+     "heading_deg": 207.30013894140376,
+     "id": "B17-1",
+     "x": -320.16,
+     "z": 353.28
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8514476160652,
+     "lon": 2.3418339215316704,
+     "heading_deg": 205.26541033665904,
+     "id": "B17-2",
+     "x": -323.46,
+     "z": 365.05
+    }
+   ]
+  },
+  {
+   "file": "B17_60m_vehicles.jpg",
+   "site": "B17",
+   "kind": "vehicles",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 58.92,
+   "ground_m_per_px": 0.09449055540005051,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -319.64,
+    "y": 58.92,
+    "z": 354.53
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85162995021688,
+     "lon": 2.3419645160663767,
+     "heading_deg": 214.786377854412,
+     "id": "B17-0",
+     "x": -313.89,
+     "z": 344.89
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85155401649397,
+     "lon": 2.3418789951866503,
+     "heading_deg": 207.30013894140376,
+     "id": "B17-1",
+     "x": -320.16,
+     "z": 353.28
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8514476160652,
+     "lon": 2.3418339215316704,
+     "heading_deg": 205.26541033665904,
+     "id": "B17-2",
+     "x": -323.46,
+     "z": 365.05
+    }
+   ]
+  },
+  {
+   "file": "B17_45m_vehicles.jpg",
+   "site": "B17",
+   "kind": "vehicles",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 43.91,
+   "ground_m_per_px": 0.07041299522932547,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -319.64,
+    "y": 43.91,
+    "z": 354.53
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85162995021688,
+     "lon": 2.3419645160663767,
+     "heading_deg": 214.786377854412,
+     "id": "B17-0",
+     "x": -313.89,
+     "z": 344.89
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85155401649397,
+     "lon": 2.3418789951866503,
+     "heading_deg": 207.30013894140376,
+     "id": "B17-1",
+     "x": -320.16,
+     "z": 353.28
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8514476160652,
+     "lon": 2.3418339215316704,
+     "heading_deg": 205.26541033665904,
+     "id": "B17-2",
+     "x": -323.46,
+     "z": 365.05
+    }
+   ]
+  },
+  {
+   "file": "B17_30m_vehicles.jpg",
+   "site": "B17",
+   "kind": "vehicles",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 28.9,
+   "ground_m_per_px": 0.04635522308917595,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -319.64,
+    "y": 28.9,
+    "z": 354.53
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85162995021688,
+     "lon": 2.3419645160663767,
+     "heading_deg": 214.786377854412,
+     "id": "B17-0",
+     "x": -313.89,
+     "z": 344.89
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85155401649397,
+     "lon": 2.3418789951866503,
+     "heading_deg": 207.30013894140376,
+     "id": "B17-1",
+     "x": -320.16,
+     "z": 353.28
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8514476160652,
+     "lon": 2.3418339215316704,
+     "heading_deg": 205.26541033665904,
+     "id": "B17-2",
+     "x": -323.46,
+     "z": 365.05
+    }
+   ]
+  },
+  {
+   "file": "B11_30m_empty.jpg",
+   "site": "B11",
+   "kind": "empty",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 30,
+   "ground_m_per_px": 0.048107346566546194,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -349.31,
+    "y": 30,
+    "z": 319.09
+   },
+   "objects": []
+  },
+  {
+   "file": "B11_45m_empty.jpg",
+   "site": "B11",
+   "kind": "empty",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 46.09,
+   "ground_m_per_px": 0.07391099249408353,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -349.77,
+    "y": 46.09,
+    "z": 318.27
+   },
+   "objects": []
+  },
+  {
+   "file": "B11_60m_empty.jpg",
+   "site": "B11",
+   "kind": "empty",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 61.09,
+   "ground_m_per_px": 0.09797801562289835,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -349.78,
+    "y": 61.09,
+    "z": 318.24
+   },
+   "objects": []
+  },
+  {
+   "file": "B11_90m_empty.jpg",
+   "site": "B11",
+   "kind": "empty",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 91.13,
+   "ground_m_per_px": 0.1461418901173389,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -349.78,
+    "y": 91.13,
+    "z": 318.24
+   },
+   "objects": []
+  },
+  {
+   "file": "B11_90m_vehicles.jpg",
+   "site": "B11",
+   "kind": "vehicles",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 90.32,
+   "ground_m_per_px": 0.14485128360957936,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -349.78,
+    "y": 90.32,
+    "z": 318.24
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85177333657261,
+     "lon": 2.341402556882295,
+     "heading_deg": 205.48690294269807,
+     "id": "B11-0",
+     "x": -355.05,
+     "z": 329.04
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.851873193257376,
+     "lon": 2.341491557666921,
+     "heading_deg": 25.400711030449962,
+     "id": "B11-1",
+     "x": -348.53,
+     "z": 318
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.851957604087495,
+     "lon": 2.341567945216599,
+     "heading_deg": 26.397142549188928,
+     "id": "B11-2",
+     "x": -342.94,
+     "z": 308.67
+    }
+   ]
+  },
+  {
+   "file": "B11_60m_vehicles.jpg",
+   "site": "B11",
+   "kind": "vehicles",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 58.9,
+   "ground_m_per_px": 0.0944636514911481,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -349.78,
+    "y": 58.9,
+    "z": 318.24
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85177333657261,
+     "lon": 2.341402556882295,
+     "heading_deg": 205.48690294269807,
+     "id": "B11-0",
+     "x": -355.05,
+     "z": 329.04
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.851873193257376,
+     "lon": 2.341491557666921,
+     "heading_deg": 25.400711030449962,
+     "id": "B11-1",
+     "x": -348.53,
+     "z": 318
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.851957604087495,
+     "lon": 2.341567945216599,
+     "heading_deg": 26.397142549188928,
+     "id": "B11-2",
+     "x": -342.94,
+     "z": 308.67
+    }
+   ]
+  },
+  {
+   "file": "B11_45m_vehicles.jpg",
+   "site": "B11",
+   "kind": "vehicles",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 43.91,
+   "ground_m_per_px": 0.07041540235617808,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -349.78,
+    "y": 43.91,
+    "z": 318.24
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85177333657261,
+     "lon": 2.341402556882295,
+     "heading_deg": 205.48690294269807,
+     "id": "B11-0",
+     "x": -355.05,
+     "z": 329.04
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.851873193257376,
+     "lon": 2.341491557666921,
+     "heading_deg": 25.400711030449962,
+     "id": "B11-1",
+     "x": -348.53,
+     "z": 318
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.851957604087495,
+     "lon": 2.341567945216599,
+     "heading_deg": 26.397142549188928,
+     "id": "B11-2",
+     "x": -342.94,
+     "z": 308.67
+    }
+   ]
+  },
+  {
+   "file": "B11_30m_vehicles.jpg",
+   "site": "B11",
+   "kind": "vehicles",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 28.9,
+   "ground_m_per_px": 0.046344591461909466,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -349.78,
+    "y": 28.9,
+    "z": 318.24
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85177333657261,
+     "lon": 2.341402556882295,
+     "heading_deg": 205.48690294269807,
+     "id": "B11-0",
+     "x": -355.05,
+     "z": 329.04
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.851873193257376,
+     "lon": 2.341491557666921,
+     "heading_deg": 25.400711030449962,
+     "id": "B11-1",
+     "x": -348.53,
+     "z": 318
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.851957604087495,
+     "lon": 2.341567945216599,
+     "heading_deg": 26.397142549188928,
+     "id": "B11-2",
+     "x": -342.94,
+     "z": 308.67
+    }
+   ]
+  },
+  {
+   "file": "B01_30m_empty.jpg",
+   "site": "B01",
+   "kind": "empty",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 30,
+   "ground_m_per_px": 0.048111076011836555,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -419.88,
+    "y": 30,
+    "z": 383.54
+   },
+   "objects": []
+  },
+  {
+   "file": "B01_45m_empty.jpg",
+   "site": "B01",
+   "kind": "empty",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 46.1,
+   "ground_m_per_px": 0.0739377456795163,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -420.49,
+    "y": 46.1,
+    "z": 384.21
+   },
+   "objects": []
+  },
+  {
+   "file": "B01_60m_empty.jpg",
+   "site": "B01",
+   "kind": "empty",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 61.12,
+   "ground_m_per_px": 0.09802210746170978,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -420.54,
+    "y": 61.12,
+    "z": 384.26
+   },
+   "objects": []
+  },
+  {
+   "file": "B01_90m_empty.jpg",
+   "site": "B01",
+   "kind": "empty",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 91.06,
+   "ground_m_per_px": 0.1460437630092234,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -420.54,
+    "y": 91.06,
+    "z": 384.26
+   },
+   "objects": []
+  },
+  {
+   "file": "B01_90m_vehicles.jpg",
+   "site": "B01",
+   "kind": "vehicles",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 90.35,
+   "ground_m_per_px": 0.144896315794002,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -420.54,
+    "y": 90.35,
+    "z": 384.26
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85119418888099,
+     "lon": 2.340636778061597,
+     "heading_deg": 139.0001023802261,
+     "id": "B01-0",
+     "x": -411.14,
+     "z": 393.06
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.851272454053436,
+     "lon": 2.340515927221221,
+     "heading_deg": 313.20176864613836,
+     "id": "B01-1",
+     "x": -419.99,
+     "z": 384.41
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85135449652836,
+     "lon": 2.340418307879961,
+     "heading_deg": 139.80415596405157,
+     "id": "B01-2",
+     "x": -427.14,
+     "z": 375.34
+    }
+   ]
+  },
+  {
+   "file": "B01_60m_vehicles.jpg",
+   "site": "B01",
+   "kind": "vehicles",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 58.9,
+   "ground_m_per_px": 0.09446695792096763,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -420.54,
+    "y": 58.9,
+    "z": 384.26
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85119418888099,
+     "lon": 2.340636778061597,
+     "heading_deg": 139.0001023802261,
+     "id": "B01-0",
+     "x": -411.14,
+     "z": 393.06
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.851272454053436,
+     "lon": 2.340515927221221,
+     "heading_deg": 313.20176864613836,
+     "id": "B01-1",
+     "x": -419.99,
+     "z": 384.41
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85135449652836,
+     "lon": 2.340418307879961,
+     "heading_deg": 139.80415596405157,
+     "id": "B01-2",
+     "x": -427.14,
+     "z": 375.34
+    }
+   ]
+  },
+  {
+   "file": "B01_45m_vehicles.jpg",
+   "site": "B01",
+   "kind": "vehicles",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 43.89,
+   "ground_m_per_px": 0.0703940731798116,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -420.54,
+    "y": 43.89,
+    "z": 384.26
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85119418888099,
+     "lon": 2.340636778061597,
+     "heading_deg": 139.0001023802261,
+     "id": "B01-0",
+     "x": -411.14,
+     "z": 393.06
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.851272454053436,
+     "lon": 2.340515927221221,
+     "heading_deg": 313.20176864613836,
+     "id": "B01-1",
+     "x": -419.99,
+     "z": 384.41
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85135449652836,
+     "lon": 2.340418307879961,
+     "heading_deg": 139.80415596405157,
+     "id": "B01-2",
+     "x": -427.14,
+     "z": 375.34
+    }
+   ]
+  },
+  {
+   "file": "B01_30m_vehicles.jpg",
+   "site": "B01",
+   "kind": "vehicles",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 28.91,
+   "ground_m_per_px": 0.0463704912380073,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -420.54,
+    "y": 28.91,
+    "z": 384.26
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85119418888099,
+     "lon": 2.340636778061597,
+     "heading_deg": 139.0001023802261,
+     "id": "B01-0",
+     "x": -411.14,
+     "z": 393.06
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.851272454053436,
+     "lon": 2.340515927221221,
+     "heading_deg": 313.20176864613836,
+     "id": "B01-1",
+     "x": -419.99,
+     "z": 384.41
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85135449652836,
+     "lon": 2.340418307879961,
+     "heading_deg": 139.80415596405157,
+     "id": "B01-2",
+     "x": -427.14,
+     "z": 375.34
+    }
+   ]
+  },
+  {
+   "file": "B16_30m_empty.jpg",
+   "site": "B16",
+   "kind": "empty",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 30,
+   "ground_m_per_px": 0.04811255706836042,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -401.41,
+    "y": 30,
+    "z": 150.69
+   },
+   "objects": []
+  },
+  {
+   "file": "B16_45m_empty.jpg",
+   "site": "B16",
+   "kind": "empty",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 46.1,
+   "ground_m_per_px": 0.07393684081487314,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -401.33,
+    "y": 46.1,
+    "z": 149.8
+   },
+   "objects": []
+  },
+  {
+   "file": "B16_60m_empty.jpg",
+   "site": "B16",
+   "kind": "empty",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 61.11,
+   "ground_m_per_px": 0.09800308205750788,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -401.32,
+    "y": 61.11,
+    "z": 149.73
+   },
+   "objects": []
+  },
+  {
+   "file": "B16_90m_empty.jpg",
+   "site": "B16",
+   "kind": "empty",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 91.1,
+   "ground_m_per_px": 0.14610561004814906,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -401.32,
+    "y": 91.1,
+    "z": 149.72
+   },
+   "objects": []
+  },
+  {
+   "file": "B16_90m_vehicles.jpg",
+   "site": "B16",
+   "kind": "vehicles",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 90.32,
+   "ground_m_per_px": 0.14484935361827603,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -401.32,
+    "y": 90.32,
+    "z": 149.72
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85337672343118,
+     "lon": 2.3409219508156784,
+     "heading_deg": 92.98339030557656,
+     "id": "B16-0",
+     "x": -390.25,
+     "z": 151.8
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85337870339015,
+     "lon": 2.340772271397456,
+     "heading_deg": 98.83262224350852,
+     "id": "B16-1",
+     "x": -401.22,
+     "z": 151.58
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85341664870077,
+     "lon": 2.3406203188144947,
+     "heading_deg": 276.64019764580956,
+     "id": "B16-2",
+     "x": -412.35,
+     "z": 147.39
+    }
+   ]
+  },
+  {
+   "file": "B16_60m_vehicles.jpg",
+   "site": "B16",
+   "kind": "vehicles",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 58.89,
+   "ground_m_per_px": 0.09445147375623593,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -401.32,
+    "y": 58.89,
+    "z": 149.72
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85337672343118,
+     "lon": 2.3409219508156784,
+     "heading_deg": 92.98339030557656,
+     "id": "B16-0",
+     "x": -390.25,
+     "z": 151.8
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85337870339015,
+     "lon": 2.340772271397456,
+     "heading_deg": 98.83262224350852,
+     "id": "B16-1",
+     "x": -401.22,
+     "z": 151.58
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85341664870077,
+     "lon": 2.3406203188144947,
+     "heading_deg": 276.64019764580956,
+     "id": "B16-2",
+     "x": -412.35,
+     "z": 147.39
+    }
+   ]
+  },
+  {
+   "file": "B16_45m_vehicles.jpg",
+   "site": "B16",
+   "kind": "vehicles",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 43.9,
+   "ground_m_per_px": 0.07039862758603983,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -401.32,
+    "y": 43.9,
+    "z": 149.72
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85337672343118,
+     "lon": 2.3409219508156784,
+     "heading_deg": 92.98339030557656,
+     "id": "B16-0",
+     "x": -390.25,
+     "z": 151.8
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85337870339015,
+     "lon": 2.340772271397456,
+     "heading_deg": 98.83262224350852,
+     "id": "B16-1",
+     "x": -401.22,
+     "z": 151.58
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85341664870077,
+     "lon": 2.3406203188144947,
+     "heading_deg": 276.64019764580956,
+     "id": "B16-2",
+     "x": -412.35,
+     "z": 147.39
+    }
+   ]
+  },
+  {
+   "file": "B16_30m_vehicles.jpg",
+   "site": "B16",
+   "kind": "vehicles",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 28.91,
+   "ground_m_per_px": 0.0463584885128416,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -401.32,
+    "y": 28.91,
+    "z": 149.72
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85337672343118,
+     "lon": 2.3409219508156784,
+     "heading_deg": 92.98339030557656,
+     "id": "B16-0",
+     "x": -390.25,
+     "z": 151.8
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85337870339015,
+     "lon": 2.340772271397456,
+     "heading_deg": 98.83262224350852,
+     "id": "B16-1",
+     "x": -401.22,
+     "z": 151.58
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85341664870077,
+     "lon": 2.3406203188144947,
+     "heading_deg": 276.64019764580956,
+     "id": "B16-2",
+     "x": -412.35,
+     "z": 147.39
+    }
+   ]
+  },
+  {
+   "file": "B07_30m_empty.jpg",
+   "site": "B07",
+   "kind": "empty",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 30,
+   "ground_m_per_px": 0.04811251243606992,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -409.61,
+    "y": 30,
+    "z": -173.57
+   },
+   "objects": []
+  },
+  {
+   "file": "B07_45m_empty.jpg",
+   "site": "B07",
+   "kind": "empty",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 46.09,
+   "ground_m_per_px": 0.07391429577203733,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -409.63,
+    "y": 46.09,
+    "z": -174.47
+   },
+   "objects": []
+  },
+  {
+   "file": "B07_60m_empty.jpg",
+   "site": "B07",
+   "kind": "empty",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 61.11,
+   "ground_m_per_px": 0.09800467629766246,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -409.63,
+    "y": 61.11,
+    "z": -174.55
+   },
+   "objects": []
+  },
+  {
+   "file": "B07_90m_empty.jpg",
+   "site": "B07",
+   "kind": "empty",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 91.11,
+   "ground_m_per_px": 0.14611642737647654,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -409.63,
+    "y": 91.11,
+    "z": -174.56
+   },
+   "objects": []
+  },
+  {
+   "file": "B07_90m_vehicles.jpg",
+   "site": "B07",
+   "kind": "vehicles",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 90.32,
+   "ground_m_per_px": 0.14485033408894898,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -409.63,
+    "y": 90.32,
+    "z": -174.56
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85642285772128,
+     "lon": 2.3407234322419144,
+     "heading_deg": 208.05352656833816,
+     "id": "B07-0",
+     "x": -404.79,
+     "z": -184.92
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85631949336914,
+     "lon": 2.3406591118882143,
+     "heading_deg": 208.0624664613242,
+     "id": "B07-1",
+     "x": -409.51,
+     "z": -173.49
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8562478056831,
+     "lon": 2.3405599287918233,
+     "heading_deg": 215.5057840165691,
+     "id": "B07-2",
+     "x": -416.77,
+     "z": -165.57
+    }
+   ]
+  },
+  {
+   "file": "B07_60m_vehicles.jpg",
+   "site": "B07",
+   "kind": "vehicles",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 58.91,
+   "ground_m_per_px": 0.09447384534482128,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -409.63,
+    "y": 58.91,
+    "z": -174.56
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85642285772128,
+     "lon": 2.3407234322419144,
+     "heading_deg": 208.05352656833816,
+     "id": "B07-0",
+     "x": -404.79,
+     "z": -184.92
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85631949336914,
+     "lon": 2.3406591118882143,
+     "heading_deg": 208.0624664613242,
+     "id": "B07-1",
+     "x": -409.51,
+     "z": -173.49
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8562478056831,
+     "lon": 2.3405599287918233,
+     "heading_deg": 215.5057840165691,
+     "id": "B07-2",
+     "x": -416.77,
+     "z": -165.57
+    }
+   ]
+  },
+  {
+   "file": "B07_45m_vehicles.jpg",
+   "site": "B07",
+   "kind": "vehicles",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 43.9,
+   "ground_m_per_px": 0.07039950255055816,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -409.63,
+    "y": 43.9,
+    "z": -174.56
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85642285772128,
+     "lon": 2.3407234322419144,
+     "heading_deg": 208.05352656833816,
+     "id": "B07-0",
+     "x": -404.79,
+     "z": -184.92
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85631949336914,
+     "lon": 2.3406591118882143,
+     "heading_deg": 208.0624664613242,
+     "id": "B07-1",
+     "x": -409.51,
+     "z": -173.49
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8562478056831,
+     "lon": 2.3405599287918233,
+     "heading_deg": 215.5057840165691,
+     "id": "B07-2",
+     "x": -416.77,
+     "z": -165.57
+    }
+   ]
+  },
+  {
+   "file": "B07_30m_vehicles.jpg",
+   "site": "B07",
+   "kind": "vehicles",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 28.91,
+   "ground_m_per_px": 0.04637201599753448,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -409.63,
+    "y": 28.91,
+    "z": -174.56
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85642285772128,
+     "lon": 2.3407234322419144,
+     "heading_deg": 208.05352656833816,
+     "id": "B07-0",
+     "x": -404.79,
+     "z": -184.92
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85631949336914,
+     "lon": 2.3406591118882143,
+     "heading_deg": 208.0624664613242,
+     "id": "B07-1",
+     "x": -409.51,
+     "z": -173.49
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.8562478056831,
+     "lon": 2.3405599287918233,
+     "heading_deg": 215.5057840165691,
+     "id": "B07-2",
+     "x": -416.77,
+     "z": -165.57
+    }
+   ]
+  },
+  {
+   "file": "B09_30m_empty.jpg",
+   "site": "B09",
+   "kind": "empty",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 29.99,
+   "ground_m_per_px": 0.04810447768403619,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -449.37,
+    "y": 29.99,
+    "z": -173.47
+   },
+   "objects": []
+  },
+  {
+   "file": "B09_45m_empty.jpg",
+   "site": "B09",
+   "kind": "empty",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 46.1,
+   "ground_m_per_px": 0.07392587600922243,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -450.27,
+    "y": 46.1,
+    "z": -173.25
+   },
+   "objects": []
+  },
+  {
+   "file": "B09_60m_empty.jpg",
+   "site": "B09",
+   "kind": "empty",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 61.09,
+   "ground_m_per_px": 0.09797237851552265,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -450.29,
+    "y": 61.09,
+    "z": -173.24
+   },
+   "objects": []
+  },
+  {
+   "file": "B09_90m_empty.jpg",
+   "site": "B09",
+   "kind": "empty",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 91.11,
+   "ground_m_per_px": 0.1461179002251235,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -450.3,
+    "y": 91.11,
+    "z": -173.24
+   },
+   "objects": []
+  },
+  {
+   "file": "B09_90m_vehicles.jpg",
+   "site": "B09",
+   "kind": "vehicles",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 90.32,
+   "ground_m_per_px": 0.14485011419054775,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -450.3,
+    "y": 90.32,
+    "z": -173.24
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85624109564087,
+     "lon": 2.3402179412467983,
+     "heading_deg": 133.31785181694676,
+     "id": "B09-0",
+     "x": -441.82,
+     "z": -164.83
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.856323326928354,
+     "lon": 2.3401218030668423,
+     "heading_deg": 129.4454373667811,
+     "id": "B09-1",
+     "x": -448.86,
+     "z": -173.92
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85639736060413,
+     "lon": 2.3399762503755817,
+     "heading_deg": 132.199841374683,
+     "id": "B09-2",
+     "x": -459.52,
+     "z": -182.1
+    }
+   ]
+  },
+  {
+   "file": "B09_60m_vehicles.jpg",
+   "site": "B09",
+   "kind": "vehicles",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 58.9,
+   "ground_m_per_px": 0.09446284214810355,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -450.3,
+    "y": 58.9,
+    "z": -173.24
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85624109564087,
+     "lon": 2.3402179412467983,
+     "heading_deg": 133.31785181694676,
+     "id": "B09-0",
+     "x": -441.82,
+     "z": -164.83
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.856323326928354,
+     "lon": 2.3401218030668423,
+     "heading_deg": 129.4454373667811,
+     "id": "B09-1",
+     "x": -448.86,
+     "z": -173.92
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85639736060413,
+     "lon": 2.3399762503755817,
+     "heading_deg": 132.199841374683,
+     "id": "B09-2",
+     "x": -459.52,
+     "z": -182.1
+    }
+   ]
+  },
+  {
+   "file": "B09_45m_vehicles.jpg",
+   "site": "B09",
+   "kind": "vehicles",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 43.89,
+   "ground_m_per_px": 0.07039367538043463,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -450.3,
+    "y": 43.89,
+    "z": -173.24
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85624109564087,
+     "lon": 2.3402179412467983,
+     "heading_deg": 133.31785181694676,
+     "id": "B09-0",
+     "x": -441.82,
+     "z": -164.83
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.856323326928354,
+     "lon": 2.3401218030668423,
+     "heading_deg": 129.4454373667811,
+     "id": "B09-1",
+     "x": -448.86,
+     "z": -173.92
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85639736060413,
+     "lon": 2.3399762503755817,
+     "heading_deg": 132.199841374683,
+     "id": "B09-2",
+     "x": -459.52,
+     "z": -182.1
+    }
+   ]
+  },
+  {
+   "file": "B09_30m_vehicles.jpg",
+   "site": "B09",
+   "kind": "vehicles",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 28.9,
+   "ground_m_per_px": 0.0463460058270652,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -450.3,
+    "y": 28.9,
+    "z": -173.24
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85624109564087,
+     "lon": 2.3402179412467983,
+     "heading_deg": 133.31785181694676,
+     "id": "B09-0",
+     "x": -441.82,
+     "z": -164.83
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.856323326928354,
+     "lon": 2.3401218030668423,
+     "heading_deg": 129.4454373667811,
+     "id": "B09-1",
+     "x": -448.86,
+     "z": -173.92
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85639736060413,
+     "lon": 2.3399762503755817,
+     "heading_deg": 132.199841374683,
+     "id": "B09-2",
+     "x": -459.52,
+     "z": -182.1
+    }
+   ]
+  },
+  {
+   "file": "B06_30m_empty.jpg",
+   "site": "B06",
+   "kind": "empty",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 30,
+   "ground_m_per_px": 0.048112522432478766,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 346.43,
+    "y": 30,
+    "z": -322.27
+   },
+   "objects": []
+  },
+  {
+   "file": "B06_45m_empty.jpg",
+   "site": "B06",
+   "kind": "empty",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 46.08,
+   "ground_m_per_px": 0.07390355053595407,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 347.31,
+    "y": 46.08,
+    "z": -322.43
+   },
+   "objects": []
+  },
+  {
+   "file": "B06_60m_empty.jpg",
+   "site": "B06",
+   "kind": "empty",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 61.1,
+   "ground_m_per_px": 0.09798209772333293,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 347.38,
+    "y": 61.1,
+    "z": -322.45
+   },
+   "objects": []
+  },
+  {
+   "file": "B06_90m_empty.jpg",
+   "site": "B06",
+   "kind": "empty",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 91.11,
+   "ground_m_per_px": 0.14611560452544758,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 347.39,
+    "y": 91.11,
+    "z": -322.45
+   },
+   "objects": []
+  },
+  {
+   "file": "B06_90m_vehicles.jpg",
+   "site": "B06",
+   "kind": "vehicles",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 90.31,
+   "ground_m_per_px": 0.14484239906807364,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 347.39,
+    "y": 90.31,
+    "z": -322.45
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85763684283445,
+     "lon": 2.351146856311039,
+     "heading_deg": 295.49680886256203,
+     "id": "B06-0",
+     "x": 358.67,
+     "z": -319.11
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.857653588053644,
+     "lon": 2.3509835670944383,
+     "heading_deg": 298.01789665991515,
+     "id": "B06-1",
+     "x": 346.71,
+     "z": -320.96
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.857697911413275,
+     "lon": 2.3508424500107648,
+     "heading_deg": 116.96969961118822,
+     "id": "B06-2",
+     "x": 336.38,
+     "z": -325.86
+    }
+   ]
+  },
+  {
+   "file": "B06_60m_vehicles.jpg",
+   "site": "B06",
+   "kind": "vehicles",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 58.9,
+   "ground_m_per_px": 0.09446849839294234,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 347.39,
+    "y": 58.9,
+    "z": -322.45
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85763684283445,
+     "lon": 2.351146856311039,
+     "heading_deg": 295.49680886256203,
+     "id": "B06-0",
+     "x": 358.67,
+     "z": -319.11
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.857653588053644,
+     "lon": 2.3509835670944383,
+     "heading_deg": 298.01789665991515,
+     "id": "B06-1",
+     "x": 346.71,
+     "z": -320.96
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.857697911413275,
+     "lon": 2.3508424500107648,
+     "heading_deg": 116.96969961118822,
+     "id": "B06-2",
+     "x": 336.38,
+     "z": -325.86
+    }
+   ]
+  },
+  {
+   "file": "B06_45m_vehicles.jpg",
+   "site": "B06",
+   "kind": "vehicles",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 43.91,
+   "ground_m_per_px": 0.0704184239788397,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 347.39,
+    "y": 43.91,
+    "z": -322.45
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85763684283445,
+     "lon": 2.351146856311039,
+     "heading_deg": 295.49680886256203,
+     "id": "B06-0",
+     "x": 358.67,
+     "z": -319.11
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.857653588053644,
+     "lon": 2.3509835670944383,
+     "heading_deg": 298.01789665991515,
+     "id": "B06-1",
+     "x": 346.71,
+     "z": -320.96
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.857697911413275,
+     "lon": 2.3508424500107648,
+     "heading_deg": 116.96969961118822,
+     "id": "B06-2",
+     "x": 336.38,
+     "z": -325.86
+    }
+   ]
+  },
+  {
+   "file": "B06_30m_vehicles.jpg",
+   "site": "B06",
+   "kind": "vehicles",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 28.89,
+   "ground_m_per_px": 0.04633604064217254,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 347.39,
+    "y": 28.89,
+    "z": -322.45
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85763684283445,
+     "lon": 2.351146856311039,
+     "heading_deg": 295.49680886256203,
+     "id": "B06-0",
+     "x": 358.67,
+     "z": -319.11
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.857653588053644,
+     "lon": 2.3509835670944383,
+     "heading_deg": 298.01789665991515,
+     "id": "B06-1",
+     "x": 346.71,
+     "z": -320.96
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.857697911413275,
+     "lon": 2.3508424500107648,
+     "heading_deg": 116.96969961118822,
+     "id": "B06-2",
+     "x": 336.38,
+     "z": -325.86
+    }
+   ]
+  },
+  {
+   "file": "B10_30m_empty.jpg",
+   "site": "B10",
+   "kind": "empty",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 30,
+   "ground_m_per_px": 0.048112523611585585,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 351.51,
+    "y": 30,
+    "z": 9.36
+   },
+   "objects": []
+  },
+  {
+   "file": "B10_45m_empty.jpg",
+   "site": "B10",
+   "kind": "empty",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 46.08,
+   "ground_m_per_px": 0.07389492741435257,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 351.52,
+    "y": 46.08,
+    "z": 10.25
+   },
+   "objects": []
+  },
+  {
+   "file": "B10_60m_empty.jpg",
+   "site": "B10",
+   "kind": "empty",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 61.09,
+   "ground_m_per_px": 0.09797854646881357,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 351.52,
+    "y": 61.09,
+    "z": 10.33
+   },
+   "objects": []
+  },
+  {
+   "file": "B10_90m_empty.jpg",
+   "site": "B10",
+   "kind": "empty",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 91.12,
+   "ground_m_per_px": 0.14613435398536467,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 351.52,
+    "y": 91.12,
+    "z": 10.34
+   },
+   "objects": []
+  },
+  {
+   "file": "B10_90m_vehicles.jpg",
+   "site": "B10",
+   "kind": "vehicles",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 90.32,
+   "ground_m_per_px": 0.14485055673507174,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 351.52,
+    "y": 90.32,
+    "z": 10.34
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85457202345351,
+     "lon": 2.3511616218922375,
+     "heading_deg": 310.9987929606999,
+     "id": "B10-0",
+     "x": 359.75,
+     "z": 19.67
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85464049147738,
+     "lon": 2.3510435497515534,
+     "heading_deg": 131.4764121017049,
+     "id": "B10-1",
+     "x": 351.1,
+     "z": 12.11
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85473218576651,
+     "lon": 2.3509417353803075,
+     "heading_deg": 310.86640513940364,
+     "id": "B10-2",
+     "x": 343.65,
+     "z": 1.97
+    }
+   ]
+  },
+  {
+   "file": "B10_60m_vehicles.jpg",
+   "site": "B10",
+   "kind": "vehicles",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 58.92,
+   "ground_m_per_px": 0.09448574227288804,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 351.52,
+    "y": 58.92,
+    "z": 10.34
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85457202345351,
+     "lon": 2.3511616218922375,
+     "heading_deg": 310.9987929606999,
+     "id": "B10-0",
+     "x": 359.75,
+     "z": 19.67
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85464049147738,
+     "lon": 2.3510435497515534,
+     "heading_deg": 131.4764121017049,
+     "id": "B10-1",
+     "x": 351.1,
+     "z": 12.11
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85473218576651,
+     "lon": 2.3509417353803075,
+     "heading_deg": 310.86640513940364,
+     "id": "B10-2",
+     "x": 343.65,
+     "z": 1.97
+    }
+   ]
+  },
+  {
+   "file": "B10_45m_vehicles.jpg",
+   "site": "B10",
+   "kind": "vehicles",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 43.92,
+   "ground_m_per_px": 0.07043396301118916,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 351.52,
+    "y": 43.92,
+    "z": 10.34
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85457202345351,
+     "lon": 2.3511616218922375,
+     "heading_deg": 310.9987929606999,
+     "id": "B10-0",
+     "x": 359.75,
+     "z": 19.67
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85464049147738,
+     "lon": 2.3510435497515534,
+     "heading_deg": 131.4764121017049,
+     "id": "B10-1",
+     "x": 351.1,
+     "z": 12.11
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85473218576651,
+     "lon": 2.3509417353803075,
+     "heading_deg": 310.86640513940364,
+     "id": "B10-2",
+     "x": 343.65,
+     "z": 1.97
+    }
+   ]
+  },
+  {
+   "file": "B10_30m_vehicles.jpg",
+   "site": "B10",
+   "kind": "vehicles",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 28.93,
+   "ground_m_per_px": 0.04638858502717289,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 351.52,
+    "y": 28.93,
+    "z": 10.34
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85457202345351,
+     "lon": 2.3511616218922375,
+     "heading_deg": 310.9987929606999,
+     "id": "B10-0",
+     "x": 359.75,
+     "z": 19.67
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85464049147738,
+     "lon": 2.3510435497515534,
+     "heading_deg": 131.4764121017049,
+     "id": "B10-1",
+     "x": 351.1,
+     "z": 12.11
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85473218576651,
+     "lon": 2.3509417353803075,
+     "heading_deg": 310.86640513940364,
+     "id": "B10-2",
+     "x": 343.65,
+     "z": 1.97
+    }
+   ]
+  },
+  {
+   "file": "B03_30m_empty.jpg",
+   "site": "B03",
+   "kind": "empty",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 30,
+   "ground_m_per_px": 0.04811288912535508,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 429.41,
+    "y": 30,
+    "z": 175.09
+   },
+   "objects": []
+  },
+  {
+   "file": "B03_45m_empty.jpg",
+   "site": "B03",
+   "kind": "empty",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 46.12,
+   "ground_m_per_px": 0.0739706464773245,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 429.81,
+    "y": 46.12,
+    "z": 175.89
+   },
+   "objects": []
+  },
+  {
+   "file": "B03_60m_empty.jpg",
+   "site": "B03",
+   "kind": "empty",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 61.1,
+   "ground_m_per_px": 0.0979949649834405,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 429.85,
+    "y": 61.1,
+    "z": 175.96
+   },
+   "objects": []
+  },
+  {
+   "file": "B03_90m_empty.jpg",
+   "site": "B03",
+   "kind": "empty",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 91.11,
+   "ground_m_per_px": 0.14612516960093636,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 429.85,
+    "y": 91.11,
+    "z": 175.96
+   },
+   "objects": []
+  },
+  {
+   "file": "B03_90m_vehicles.jpg",
+   "site": "B03",
+   "kind": "vehicles",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 90.33,
+   "ground_m_per_px": 0.14486154853845243,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 429.85,
+    "y": 90.33,
+    "z": 175.96
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85305326130512,
+     "lon": 2.3521411666554832,
+     "heading_deg": 173.35595625098608,
+     "id": "B03-0",
+     "x": 431.5,
+     "z": 187.56
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85316272837588,
+     "lon": 2.3521306923756145,
+     "heading_deg": 351.7005038476766,
+     "id": "B03-1",
+     "x": 430.73,
+     "z": 175.46
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85325840000573,
+     "lon": 2.352118023438611,
+     "heading_deg": 177.97113529413173,
+     "id": "B03-2",
+     "x": 429.8,
+     "z": 164.88
+    }
+   ]
+  },
+  {
+   "file": "B03_60m_vehicles.jpg",
+   "site": "B03",
+   "kind": "vehicles",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 58.91,
+   "ground_m_per_px": 0.09447090718115579,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 429.85,
+    "y": 58.91,
+    "z": 175.96
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85305326130512,
+     "lon": 2.3521411666554832,
+     "heading_deg": 173.35595625098608,
+     "id": "B03-0",
+     "x": 431.5,
+     "z": 187.56
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85316272837588,
+     "lon": 2.3521306923756145,
+     "heading_deg": 351.7005038476766,
+     "id": "B03-1",
+     "x": 430.73,
+     "z": 175.46
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85325840000573,
+     "lon": 2.352118023438611,
+     "heading_deg": 177.97113529413173,
+     "id": "B03-2",
+     "x": 429.8,
+     "z": 164.88
+    }
+   ]
+  },
+  {
+   "file": "B03_45m_vehicles.jpg",
+   "site": "B03",
+   "kind": "vehicles",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 43.91,
+   "ground_m_per_px": 0.07042467900570368,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 429.85,
+    "y": 43.91,
+    "z": 175.96
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85305326130512,
+     "lon": 2.3521411666554832,
+     "heading_deg": 173.35595625098608,
+     "id": "B03-0",
+     "x": 431.5,
+     "z": 187.56
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85316272837588,
+     "lon": 2.3521306923756145,
+     "heading_deg": 351.7005038476766,
+     "id": "B03-1",
+     "x": 430.73,
+     "z": 175.46
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85325840000573,
+     "lon": 2.352118023438611,
+     "heading_deg": 177.97113529413173,
+     "id": "B03-2",
+     "x": 429.8,
+     "z": 164.88
+    }
+   ]
+  },
+  {
+   "file": "B03_30m_vehicles.jpg",
+   "site": "B03",
+   "kind": "vehicles",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 28.9,
+   "ground_m_per_px": 0.046348292732924415,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 429.85,
+    "y": 28.9,
+    "z": 175.96
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85305326130512,
+     "lon": 2.3521411666554832,
+     "heading_deg": 173.35595625098608,
+     "id": "B03-0",
+     "x": 431.5,
+     "z": 187.56
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85316272837588,
+     "lon": 2.3521306923756145,
+     "heading_deg": 351.7005038476766,
+     "id": "B03-1",
+     "x": 430.73,
+     "z": 175.46
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85325840000573,
+     "lon": 2.352118023438611,
+     "heading_deg": 177.97113529413173,
+     "id": "B03-2",
+     "x": 429.8,
+     "z": 164.88
+    }
+   ]
+  }
+ ]
+}

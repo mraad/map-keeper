@@ -1,0 +1,145 @@
+{
+ "phase": "A",
+ "model": null,
+ "conf": 0.25,
+ "imgsz": 1280,
+ "weights": "yolo26m.pt",
+ "by_altitude_m": {
+  "30": {
+   "placed": 36,
+   "detected": 0,
+   "by_model": {
+    "kenney-truck-red": [
+     0,
+     9
+    ],
+    "kenney-truck-yellow": [
+     0,
+     9
+    ],
+    "car-concept": [
+     0,
+     9
+    ],
+    "milk-truck": [
+     0,
+     9
+    ]
+   },
+   "empty_frames": 12,
+   "empty_fp": 0,
+   "empty_frames_with_fp": 0,
+   "vehicle_frames": 12,
+   "vehicle_fp": 0,
+   "recall": 0.0,
+   "recall_ci95": [
+    0.0,
+    0.0964
+   ],
+   "empty_fp_per_frame": 0.0,
+   "vehicle_fp_per_frame": 0.0
+  },
+  "45": {
+   "placed": 36,
+   "detected": 0,
+   "by_model": {
+    "kenney-truck-red": [
+     0,
+     9
+    ],
+    "kenney-truck-yellow": [
+     0,
+     9
+    ],
+    "car-concept": [
+     0,
+     9
+    ],
+    "milk-truck": [
+     0,
+     9
+    ]
+   },
+   "empty_frames": 12,
+   "empty_fp": 0,
+   "empty_frames_with_fp": 0,
+   "vehicle_frames": 12,
+   "vehicle_fp": 0,
+   "recall": 0.0,
+   "recall_ci95": [
+    0.0,
+    0.0964
+   ],
+   "empty_fp_per_frame": 0.0,
+   "vehicle_fp_per_frame": 0.0
+  },
+  "60": {
+   "placed": 36,
+   "detected": 4,
+   "by_model": {
+    "kenney-truck-red": [
+     0,
+     9
+    ],
+    "kenney-truck-yellow": [
+     0,
+     9
+    ],
+    "car-concept": [
+     4,
+     9
+    ],
+    "milk-truck": [
+     0,
+     9
+    ]
+   },
+   "empty_frames": 12,
+   "empty_fp": 0,
+   "empty_frames_with_fp": 0,
+   "vehicle_frames": 12,
+   "vehicle_fp": 1,
+   "recall": 0.1111,
+   "recall_ci95": [
+    0.0441,
+    0.2532
+   ],
+   "empty_fp_per_frame": 0.0,
+   "vehicle_fp_per_frame": 0.0833
+  },
+  "90": {
+   "placed": 36,
+   "detected": 3,
+   "by_model": {
+    "kenney-truck-red": [
+     0,
+     9
+    ],
+    "kenney-truck-yellow": [
+     0,
+     9
+    ],
+    "car-concept": [
+     3,
+     9
+    ],
+    "milk-truck": [
+     0,
+     9
+    ]
+   },
+   "empty_frames": 12,
+   "empty_fp": 0,
+   "empty_frames_with_fp": 0,
+   "vehicle_frames": 12,
+   "vehicle_fp": 1,
+   "recall": 0.0833,
+   "recall_ci95": [
+    0.0287,
+    0.2183
+   ],
+   "empty_fp_per_frame": 0.0,
+   "vehicle_fp_per_frame": 0.0833
+  }
+ }
+}

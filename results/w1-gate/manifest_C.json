@@ -1,0 +1,3388 @@
+{
+ "phase": "C",
+ "seed": 1103,
+ "model": null,
+ "altitudes_m": [
+  30,
+  45,
+  60,
+  90
+ ],
+ "link_drops": 0,
+ "sites": [
+  {
+   "lat": 48.85429621438031,
+   "lon": 2.345035109676624,
+   "bearing_deg": 117.61472361364758,
+   "id": "C00",
+   "vehicles": [
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.85434480678126,
+     "lon": 2.3448942851429777,
+     "heading_deg": 119.89473373543294
+    },
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.85428294954718,
+     "lon": 2.3450297863644805,
+     "heading_deg": 119.14400124514982
+    },
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85425259513218,
+     "lon": 2.3452000285911785,
+     "heading_deg": 116.7056816210837
+    }
+   ]
+  },
+  {
+   "lat": 48.8528531274593,
+   "lon": 2.3472117566405033,
+   "bearing_deg": 307.50093721849447,
+   "id": "C01",
+   "vehicles": [
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85279924803587,
+     "lon": 2.347362425455293,
+     "heading_deg": 305.2819726168327
+    },
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.852864233285004,
+     "lon": 2.347216485704522,
+     "heading_deg": 304.3742305766962
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85290548273575,
+     "lon": 2.3470734731997767,
+     "heading_deg": 127.3548638389459
+    }
+   ]
+  },
+  {
+   "lat": 48.853884246092186,
+   "lon": 2.3403662082249785,
+   "bearing_deg": 196.02338374748223,
+   "id": "C02",
+   "vehicles": [
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.85398530550293,
+     "lon": 2.340427485859151,
+     "heading_deg": 199.0871169743595
+    },
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.85387757683811,
+     "lon": 2.340356708975439,
+     "heading_deg": 198.25072483676263
+    },
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85377509330131,
+     "lon": 2.3403043830485433,
+     "heading_deg": 11.687860863232743
+    }
+   ]
+  },
+  {
+   "lat": 48.8530404965558,
+   "lon": 2.343967922583649,
+   "bearing_deg": 18.82059589335874,
+   "id": "C03",
+   "vehicles": [
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.85294123451884,
+     "lon": 2.3439004871121796,
+     "heading_deg": 14.790174856045732
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85304489881304,
+     "lon": 2.343959290534385,
+     "heading_deg": 20.303170739107237
+    },
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85314107204676,
+     "lon": 2.3440009716689834,
+     "heading_deg": 22.423616635929783
+    }
+   ]
+  },
+  {
+   "lat": 48.85481346115614,
+   "lon": 2.350068640499038,
+   "bearing_deg": 25.87856910906798,
+   "id": "C04",
+   "vehicles": [
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85471523155521,
+     "lon": 2.3499818299563358,
+     "heading_deg": 210.77255788623984
+    },
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.854814653219584,
+     "lon": 2.350073016834335,
+     "heading_deg": 209.78149706736977
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85491060087006,
+     "lon": 2.350123208778326,
+     "heading_deg": 208.07504779970898
+    }
+   ]
+  },
+  {
+   "lat": 48.85736520505018,
+   "lon": 2.3524336286192145,
+   "bearing_deg": 212.07283233793495,
+   "id": "C05",
+   "vehicles": [
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85745285222426,
+     "lon": 2.3525291294039277,
+     "heading_deg": 35.77796544137561
+    },
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.85735897417821,
+     "lon": 2.3524259432647323,
+     "heading_deg": 34.076167779788875
+    },
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.85728138967122,
+     "lon": 2.352340633679998,
+     "heading_deg": 34.04459647197558
+    }
+   ]
+  },
+  {
+   "lat": 48.8576736227272,
+   "lon": 2.3418069910746167,
+   "bearing_deg": 207.9229778501697,
+   "id": "C06",
+   "vehicles": [
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.857776252415725,
+     "lon": 2.341885708643761,
+     "heading_deg": 24.805264309598385
+    },
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.857679784601174,
+     "lon": 2.341787761256452,
+     "heading_deg": 32.87458912132075
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85757321979035,
+     "lon": 2.341751691971541,
+     "heading_deg": 30.393523326416243
+    }
+   ]
+  },
+  {
+   "lat": 48.85789873186335,
+   "lon": 2.3502028791636183,
+   "bearing_deg": 18.443116507573603,
+   "id": "C07",
+   "vehicles": [
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.85779594558046,
+     "lon": 2.3501617558696344,
+     "heading_deg": 198.94325753731124
+    },
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85789528475829,
+     "lon": 2.350225125452788,
+     "heading_deg": 202.8789863580044
+    },
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.858002609343245,
+     "lon": 2.3502693290247993,
+     "heading_deg": 23.099854102801437
+    }
+   ]
+  },
+  {
+   "lat": 48.853419429534675,
+   "lon": 2.3441425765862,
+   "bearing_deg": 16.036189880043683,
+   "id": "C08",
+   "vehicles": [
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.85331433881417,
+     "lon": 2.344094315856743,
+     "heading_deg": 14.451756557352804
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85341356209095,
+     "lon": 2.3441396544303523,
+     "heading_deg": 200.21290583916624
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85352751952566,
+     "lon": 2.3442128458994196,
+     "heading_deg": 17.581452141238916
+    }
+   ]
+  },
+  {
+   "lat": 48.85160930039463,
+   "lon": 2.3475250987367633,
+   "bearing_deg": 56.00608790298673,
+   "id": "C09",
+   "vehicles": [
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.85154554137274,
+     "lon": 2.347383764702158,
+     "heading_deg": 232.2317507045496
+    },
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.85162004449098,
+     "lon": 2.347528660870284,
+     "heading_deg": 56.40978031774604
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85167592198679,
+     "lon": 2.3476403012963836,
+     "heading_deg": 232.12727516555404
+    }
+   ]
+  },
+  {
+   "lat": 48.85391252866517,
+   "lon": 2.3518395450979543,
+   "bearing_deg": 341.06174395254243,
+   "id": "C10",
+   "vehicles": [
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.853821226645614,
+     "lon": 2.3519148447534124,
+     "heading_deg": 337.3057247054886
+    },
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.85390772849676,
+     "lon": 2.351847372427989,
+     "heading_deg": 159.21692415610073
+    },
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.854017647131265,
+     "lon": 2.3517793916262306,
+     "heading_deg": 342.65204847740955
+    }
+   ]
+  },
+  {
+   "lat": 48.85157150453266,
+   "lon": 2.343765331723347,
+   "bearing_deg": 213.93114995079958,
+   "id": "C11",
+   "vehicles": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.851661076895496,
+     "lon": 2.3438536116009128,
+     "heading_deg": 210.33536405176392
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.851564752120005,
+     "lon": 2.3437749125658156,
+     "heading_deg": 217.5894918418339
+    },
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85147775551963,
+     "lon": 2.3436866337125153,
+     "heading_deg": 38.79362063583221
+    }
+   ]
+  }
+ ],
+ "frames": [
+  {
+   "file": "C00_30m_empty.jpg",
+   "site": "C00",
+   "kind": "empty",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 30,
+   "ground_m_per_px": 0.048117018849282794,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -88.06,
+    "y": 30,
+    "z": 50.48
+   },
+   "objects": []
+  },
+  {
+   "file": "C00_45m_empty.jpg",
+   "site": "C00",
+   "kind": "empty",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 46.09,
+   "ground_m_per_px": 0.07391292535642942,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -88.91,
+    "y": 46.09,
+    "z": 50.2
+   },
+   "objects": []
+  },
+  {
+   "file": "C00_60m_empty.jpg",
+   "site": "C00",
+   "kind": "empty",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 61.09,
+   "ground_m_per_px": 0.09797936167040106,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -88.98,
+    "y": 61.09,
+    "z": 50.17
+   },
+   "objects": []
+  },
+  {
+   "file": "C00_90m_empty.jpg",
+   "site": "C00",
+   "kind": "empty",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 91.1,
+   "ground_m_per_px": 0.1460969645988101,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -88.99,
+    "y": 91.1,
+    "z": 50.17
+   },
+   "objects": []
+  },
+  {
+   "file": "C00_90m_vehicles.jpg",
+   "site": "C00",
+   "kind": "vehicles",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 90.32,
+   "ground_m_per_px": 0.14485021719511657,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -88.99,
+    "y": 90.32,
+    "z": 50.17
+   },
+   "objects": [
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.85434480678126,
+     "lon": 2.3448942851429777,
+     "heading_deg": 119.89473373543294,
+     "id": "C00-0",
+     "x": -99.3,
+     "z": 44.79
+    },
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.85428294954718,
+     "lon": 2.3450297863644805,
+     "heading_deg": 119.14400124514982,
+     "id": "C00-1",
+     "x": -89.37,
+     "z": 51.63
+    },
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85425259513218,
+     "lon": 2.3452000285911785,
+     "heading_deg": 116.7056816210837,
+     "id": "C00-2",
+     "x": -76.91,
+     "z": 54.98
+    }
+   ]
+  },
+  {
+   "file": "C00_60m_vehicles.jpg",
+   "site": "C00",
+   "kind": "vehicles",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 58.9,
+   "ground_m_per_px": 0.09446648442835003,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -88.99,
+    "y": 58.9,
+    "z": 50.17
+   },
+   "objects": [
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.85434480678126,
+     "lon": 2.3448942851429777,
+     "heading_deg": 119.89473373543294,
+     "id": "C00-0",
+     "x": -99.3,
+     "z": 44.79
+    },
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.85428294954718,
+     "lon": 2.3450297863644805,
+     "heading_deg": 119.14400124514982,
+     "id": "C00-1",
+     "x": -89.37,
+     "z": 51.63
+    },
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85425259513218,
+     "lon": 2.3452000285911785,
+     "heading_deg": 116.7056816210837,
+     "id": "C00-2",
+     "x": -76.91,
+     "z": 54.98
+    }
+   ]
+  },
+  {
+   "file": "C00_45m_vehicles.jpg",
+   "site": "C00",
+   "kind": "vehicles",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 43.9,
+   "ground_m_per_px": 0.07040518921590568,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -88.99,
+    "y": 43.9,
+    "z": 50.17
+   },
+   "objects": [
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.85434480678126,
+     "lon": 2.3448942851429777,
+     "heading_deg": 119.89473373543294,
+     "id": "C00-0",
+     "x": -99.3,
+     "z": 44.79
+    },
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.85428294954718,
+     "lon": 2.3450297863644805,
+     "heading_deg": 119.14400124514982,
+     "id": "C00-1",
+     "x": -89.37,
+     "z": 51.63
+    },
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85425259513218,
+     "lon": 2.3452000285911785,
+     "heading_deg": 116.7056816210837,
+     "id": "C00-2",
+     "x": -76.91,
+     "z": 54.98
+    }
+   ]
+  },
+  {
+   "file": "C00_30m_vehicles.jpg",
+   "site": "C00",
+   "kind": "vehicles",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 28.9,
+   "ground_m_per_px": 0.046347840924247444,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -88.99,
+    "y": 28.9,
+    "z": 50.17
+   },
+   "objects": [
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.85434480678126,
+     "lon": 2.3448942851429777,
+     "heading_deg": 119.89473373543294,
+     "id": "C00-0",
+     "x": -99.3,
+     "z": 44.79
+    },
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.85428294954718,
+     "lon": 2.3450297863644805,
+     "heading_deg": 119.14400124514982,
+     "id": "C00-1",
+     "x": -89.37,
+     "z": 51.63
+    },
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85425259513218,
+     "lon": 2.3452000285911785,
+     "heading_deg": 116.7056816210837,
+     "id": "C00-2",
+     "x": -76.91,
+     "z": 54.98
+    }
+   ]
+  },
+  {
+   "file": "C08_30m_empty.jpg",
+   "site": "C08",
+   "kind": "empty",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 30,
+   "ground_m_per_px": 0.048111068041458774,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -153.87,
+    "y": 30,
+    "z": 146.23
+   },
+   "objects": []
+  },
+  {
+   "file": "C08_45m_empty.jpg",
+   "site": "C08",
+   "kind": "empty",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 46.1,
+   "ground_m_per_px": 0.07394092522997851,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -154.34,
+    "y": 46.1,
+    "z": 147
+   },
+   "objects": []
+  },
+  {
+   "file": "C08_60m_empty.jpg",
+   "site": "C08",
+   "kind": "empty",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 61.11,
+   "ground_m_per_px": 0.09800827351151221,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -154.38,
+    "y": 61.11,
+    "z": 147.06
+   },
+   "objects": []
+  },
+  {
+   "file": "C08_90m_empty.jpg",
+   "site": "C08",
+   "kind": "empty",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 91.11,
+   "ground_m_per_px": 0.1461130616811008,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -154.38,
+    "y": 91.11,
+    "z": 147.07
+   },
+   "objects": []
+  },
+  {
+   "file": "C08_90m_vehicles.jpg",
+   "site": "C08",
+   "kind": "vehicles",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 90.31,
+   "ground_m_per_px": 0.14482841876390865,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -154.38,
+    "y": 90.31,
+    "z": 147.07
+   },
+   "objects": [
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.85331433881417,
+     "lon": 2.344094315856743,
+     "heading_deg": 14.451756557352804,
+     "id": "C08-0",
+     "x": -157.89,
+     "z": 158.7
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85341356209095,
+     "lon": 2.3441396544303523,
+     "heading_deg": 200.21290583916624,
+     "id": "C08-1",
+     "x": -154.57,
+     "z": 147.73
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85352751952566,
+     "lon": 2.3442128458994196,
+     "heading_deg": 17.581452141238916,
+     "id": "C08-2",
+     "x": -149.21,
+     "z": 135.13
+    }
+   ]
+  },
+  {
+   "file": "C08_60m_vehicles.jpg",
+   "site": "C08",
+   "kind": "vehicles",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 58.89,
+   "ground_m_per_px": 0.09444968873717952,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -154.38,
+    "y": 58.89,
+    "z": 147.07
+   },
+   "objects": [
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.85331433881417,
+     "lon": 2.344094315856743,
+     "heading_deg": 14.451756557352804,
+     "id": "C08-0",
+     "x": -157.89,
+     "z": 158.7
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85341356209095,
+     "lon": 2.3441396544303523,
+     "heading_deg": 200.21290583916624,
+     "id": "C08-1",
+     "x": -154.57,
+     "z": 147.73
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85352751952566,
+     "lon": 2.3442128458994196,
+     "heading_deg": 17.581452141238916,
+     "id": "C08-2",
+     "x": -149.21,
+     "z": 135.13
+    }
+   ]
+  },
+  {
+   "file": "C08_45m_vehicles.jpg",
+   "site": "C08",
+   "kind": "vehicles",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 43.93,
+   "ground_m_per_px": 0.07044877164189692,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -154.38,
+    "y": 43.93,
+    "z": 147.07
+   },
+   "objects": [
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.85331433881417,
+     "lon": 2.344094315856743,
+     "heading_deg": 14.451756557352804,
+     "id": "C08-0",
+     "x": -157.89,
+     "z": 158.7
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85341356209095,
+     "lon": 2.3441396544303523,
+     "heading_deg": 200.21290583916624,
+     "id": "C08-1",
+     "x": -154.57,
+     "z": 147.73
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85352751952566,
+     "lon": 2.3442128458994196,
+     "heading_deg": 17.581452141238916,
+     "id": "C08-2",
+     "x": -149.21,
+     "z": 135.13
+    }
+   ]
+  },
+  {
+   "file": "C08_30m_vehicles.jpg",
+   "site": "C08",
+   "kind": "vehicles",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 28.91,
+   "ground_m_per_px": 0.04636024255192895,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -154.38,
+    "y": 28.91,
+    "z": 147.07
+   },
+   "objects": [
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.85331433881417,
+     "lon": 2.344094315856743,
+     "heading_deg": 14.451756557352804,
+     "id": "C08-0",
+     "x": -157.89,
+     "z": 158.7
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85341356209095,
+     "lon": 2.3441396544303523,
+     "heading_deg": 200.21290583916624,
+     "id": "C08-1",
+     "x": -154.57,
+     "z": 147.73
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85352751952566,
+     "lon": 2.3442128458994196,
+     "heading_deg": 17.581452141238916,
+     "id": "C08-2",
+     "x": -149.21,
+     "z": 135.13
+    }
+   ]
+  },
+  {
+   "file": "C03_30m_empty.jpg",
+   "site": "C03",
+   "kind": "empty",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 29.99,
+   "ground_m_per_px": 0.04809411955884281,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -167.19,
+    "y": 29.99,
+    "z": 187.98
+   },
+   "objects": []
+  },
+  {
+   "file": "C03_45m_empty.jpg",
+   "site": "C03",
+   "kind": "empty",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 46.1,
+   "ground_m_per_px": 0.0739301962894005,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -167.28,
+    "y": 46.1,
+    "z": 188.91
+   },
+   "objects": []
+  },
+  {
+   "file": "C03_60m_empty.jpg",
+   "site": "C03",
+   "kind": "empty",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 61.11,
+   "ground_m_per_px": 0.09799972160940972,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -167.28,
+    "y": 61.11,
+    "z": 188.94
+   },
+   "objects": []
+  },
+  {
+   "file": "C03_90m_empty.jpg",
+   "site": "C03",
+   "kind": "empty",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 91.08,
+   "ground_m_per_px": 0.14606342830332703,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -167.28,
+    "y": 91.08,
+    "z": 188.94
+   },
+   "objects": []
+  },
+  {
+   "file": "C03_90m_vehicles.jpg",
+   "site": "C03",
+   "kind": "vehicles",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 90.35,
+   "ground_m_per_px": 0.14490220064699022,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -167.28,
+    "y": 90.35,
+    "z": 188.94
+   },
+   "objects": [
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.85294123451884,
+     "lon": 2.3439004871121796,
+     "heading_deg": 14.790174856045732,
+     "id": "C03-0",
+     "x": -172.09,
+     "z": 199.94
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85304489881304,
+     "lon": 2.343959290534385,
+     "heading_deg": 20.303170739107237,
+     "id": "C03-1",
+     "x": -167.78,
+     "z": 188.48
+    },
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85314107204676,
+     "lon": 2.3440009716689834,
+     "heading_deg": 22.423616635929783,
+     "id": "C03-2",
+     "x": -164.73,
+     "z": 177.85
+    }
+   ]
+  },
+  {
+   "file": "C03_60m_vehicles.jpg",
+   "site": "C03",
+   "kind": "vehicles",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 58.89,
+   "ground_m_per_px": 0.09444571818367058,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -167.28,
+    "y": 58.89,
+    "z": 188.94
+   },
+   "objects": [
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.85294123451884,
+     "lon": 2.3439004871121796,
+     "heading_deg": 14.790174856045732,
+     "id": "C03-0",
+     "x": -172.09,
+     "z": 199.94
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85304489881304,
+     "lon": 2.343959290534385,
+     "heading_deg": 20.303170739107237,
+     "id": "C03-1",
+     "x": -167.78,
+     "z": 188.48
+    },
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85314107204676,
+     "lon": 2.3440009716689834,
+     "heading_deg": 22.423616635929783,
+     "id": "C03-2",
+     "x": -164.73,
+     "z": 177.85
+    }
+   ]
+  },
+  {
+   "file": "C03_45m_vehicles.jpg",
+   "site": "C03",
+   "kind": "vehicles",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 43.89,
+   "ground_m_per_px": 0.07038813874311879,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -167.28,
+    "y": 43.89,
+    "z": 188.94
+   },
+   "objects": [
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.85294123451884,
+     "lon": 2.3439004871121796,
+     "heading_deg": 14.790174856045732,
+     "id": "C03-0",
+     "x": -172.09,
+     "z": 199.94
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85304489881304,
+     "lon": 2.343959290534385,
+     "heading_deg": 20.303170739107237,
+     "id": "C03-1",
+     "x": -167.78,
+     "z": 188.48
+    },
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85314107204676,
+     "lon": 2.3440009716689834,
+     "heading_deg": 22.423616635929783,
+     "id": "C03-2",
+     "x": -164.73,
+     "z": 177.85
+    }
+   ]
+  },
+  {
+   "file": "C03_30m_vehicles.jpg",
+   "site": "C03",
+   "kind": "vehicles",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 28.89,
+   "ground_m_per_px": 0.046335071169005294,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -167.28,
+    "y": 28.89,
+    "z": 188.94
+   },
+   "objects": [
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.85294123451884,
+     "lon": 2.3439004871121796,
+     "heading_deg": 14.790174856045732,
+     "id": "C03-0",
+     "x": -172.09,
+     "z": 199.94
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85304489881304,
+     "lon": 2.343959290534385,
+     "heading_deg": 20.303170739107237,
+     "id": "C03-1",
+     "x": -167.78,
+     "z": 188.48
+    },
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85314107204676,
+     "lon": 2.3440009716689834,
+     "heading_deg": 22.423616635929783,
+     "id": "C03-2",
+     "x": -164.73,
+     "z": 177.85
+    }
+   ]
+  },
+  {
+   "file": "C11_30m_empty.jpg",
+   "site": "C11",
+   "kind": "empty",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 30,
+   "ground_m_per_px": 0.048112798617706266,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -181.9,
+    "y": 30,
+    "z": 350.38
+   },
+   "objects": []
+  },
+  {
+   "file": "C11_45m_empty.jpg",
+   "site": "C11",
+   "kind": "empty",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 46.09,
+   "ground_m_per_px": 0.07391026715786345,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -181.98,
+    "y": 46.09,
+    "z": 351.27
+   },
+   "objects": []
+  },
+  {
+   "file": "C11_60m_empty.jpg",
+   "site": "C11",
+   "kind": "empty",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 61.1,
+   "ground_m_per_px": 0.09798496966149982,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -181.99,
+    "y": 61.1,
+    "z": 351.34
+   },
+   "objects": []
+  },
+  {
+   "file": "C11_90m_empty.jpg",
+   "site": "C11",
+   "kind": "empty",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 91.11,
+   "ground_m_per_px": 0.14612189842503354,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -181.99,
+    "y": 91.11,
+    "z": 351.35
+   },
+   "objects": []
+  },
+  {
+   "file": "C11_90m_vehicles.jpg",
+   "site": "C11",
+   "kind": "vehicles",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 90.32,
+   "ground_m_per_px": 0.1448520938715091,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -181.99,
+    "y": 90.32,
+    "z": 351.35
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.851661076895496,
+     "lon": 2.3438536116009128,
+     "heading_deg": 210.33536405176392,
+     "id": "C11-0",
+     "x": -175.52,
+     "z": 341.45
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.851564752120005,
+     "lon": 2.3437749125658156,
+     "heading_deg": 217.5894918418339,
+     "id": "C11-1",
+     "x": -181.29,
+     "z": 352.1
+    },
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85147775551963,
+     "lon": 2.3436866337125153,
+     "heading_deg": 38.79362063583221,
+     "id": "C11-2",
+     "x": -187.75,
+     "z": 361.71
+    }
+   ]
+  },
+  {
+   "file": "C11_60m_vehicles.jpg",
+   "site": "C11",
+   "kind": "vehicles",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 58.9,
+   "ground_m_per_px": 0.09446192764112275,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -181.99,
+    "y": 58.9,
+    "z": 351.35
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.851661076895496,
+     "lon": 2.3438536116009128,
+     "heading_deg": 210.33536405176392,
+     "id": "C11-0",
+     "x": -175.52,
+     "z": 341.45
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.851564752120005,
+     "lon": 2.3437749125658156,
+     "heading_deg": 217.5894918418339,
+     "id": "C11-1",
+     "x": -181.29,
+     "z": 352.1
+    },
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85147775551963,
+     "lon": 2.3436866337125153,
+     "heading_deg": 38.79362063583221,
+     "id": "C11-2",
+     "x": -187.75,
+     "z": 361.71
+    }
+   ]
+  },
+  {
+   "file": "C11_45m_vehicles.jpg",
+   "site": "C11",
+   "kind": "vehicles",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 43.9,
+   "ground_m_per_px": 0.07040315545067515,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -181.99,
+    "y": 43.9,
+    "z": 351.35
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.851661076895496,
+     "lon": 2.3438536116009128,
+     "heading_deg": 210.33536405176392,
+     "id": "C11-0",
+     "x": -175.52,
+     "z": 341.45
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.851564752120005,
+     "lon": 2.3437749125658156,
+     "heading_deg": 217.5894918418339,
+     "id": "C11-1",
+     "x": -181.29,
+     "z": 352.1
+    },
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85147775551963,
+     "lon": 2.3436866337125153,
+     "heading_deg": 38.79362063583221,
+     "id": "C11-2",
+     "x": -187.75,
+     "z": 361.71
+    }
+   ]
+  },
+  {
+   "file": "C11_30m_vehicles.jpg",
+   "site": "C11",
+   "kind": "vehicles",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 28.9,
+   "ground_m_per_px": 0.046343706048367274,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -181.99,
+    "y": 28.9,
+    "z": 351.35
+   },
+   "objects": [
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.851661076895496,
+     "lon": 2.3438536116009128,
+     "heading_deg": 210.33536405176392,
+     "id": "C11-0",
+     "x": -175.52,
+     "z": 341.45
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.851564752120005,
+     "lon": 2.3437749125658156,
+     "heading_deg": 217.5894918418339,
+     "id": "C11-1",
+     "x": -181.29,
+     "z": 352.1
+    },
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85147775551963,
+     "lon": 2.3436866337125153,
+     "heading_deg": 38.79362063583221,
+     "id": "C11-2",
+     "x": -187.75,
+     "z": 361.71
+    }
+   ]
+  },
+  {
+   "file": "C01_30m_empty.jpg",
+   "site": "C01",
+   "kind": "empty",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 30,
+   "ground_m_per_px": 0.04811251231402701,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 69.59,
+    "y": 30,
+    "z": 210.16
+   },
+   "objects": []
+  },
+  {
+   "file": "C01_45m_empty.jpg",
+   "site": "C01",
+   "kind": "empty",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 46.08,
+   "ground_m_per_px": 0.07390554082222525,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 70.37,
+    "y": 46.08,
+    "z": 209.72
+   },
+   "objects": []
+  },
+  {
+   "file": "C01_60m_empty.jpg",
+   "site": "C01",
+   "kind": "empty",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 61.09,
+   "ground_m_per_px": 0.09797806968671266,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 70.44,
+    "y": 61.09,
+    "z": 209.68
+   },
+   "objects": []
+  },
+  {
+   "file": "C01_90m_empty.jpg",
+   "site": "C01",
+   "kind": "empty",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 91.11,
+   "ground_m_per_px": 0.14611384622503482,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 70.44,
+    "y": 91.11,
+    "z": 209.68
+   },
+   "objects": []
+  },
+  {
+   "file": "C01_90m_vehicles.jpg",
+   "site": "C01",
+   "kind": "vehicles",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 90.32,
+   "ground_m_per_px": 0.14484864505723763,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 70.44,
+    "y": 90.32,
+    "z": 209.68
+   },
+   "objects": [
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85279924803587,
+     "lon": 2.347362425455293,
+     "heading_deg": 305.2819726168327,
+     "id": "C01-0",
+     "x": 81.48,
+     "z": 215.64
+    },
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.852864233285004,
+     "lon": 2.347216485704522,
+     "heading_deg": 304.3742305766962,
+     "id": "C01-1",
+     "x": 70.79,
+     "z": 208.45
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85290548273575,
+     "lon": 2.3470734731997767,
+     "heading_deg": 127.3548638389459,
+     "id": "C01-2",
+     "x": 60.32,
+     "z": 203.89
+    }
+   ]
+  },
+  {
+   "file": "C01_60m_vehicles.jpg",
+   "site": "C01",
+   "kind": "vehicles",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 58.91,
+   "ground_m_per_px": 0.09448316723993211,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 70.44,
+    "y": 58.91,
+    "z": 209.68
+   },
+   "objects": [
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85279924803587,
+     "lon": 2.347362425455293,
+     "heading_deg": 305.2819726168327,
+     "id": "C01-0",
+     "x": 81.48,
+     "z": 215.64
+    },
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.852864233285004,
+     "lon": 2.347216485704522,
+     "heading_deg": 304.3742305766962,
+     "id": "C01-1",
+     "x": 70.79,
+     "z": 208.45
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85290548273575,
+     "lon": 2.3470734731997767,
+     "heading_deg": 127.3548638389459,
+     "id": "C01-2",
+     "x": 60.32,
+     "z": 203.89
+    }
+   ]
+  },
+  {
+   "file": "C01_45m_vehicles.jpg",
+   "site": "C01",
+   "kind": "vehicles",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 43.9,
+   "ground_m_per_px": 0.07040715836431771,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 70.44,
+    "y": 43.9,
+    "z": 209.68
+   },
+   "objects": [
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85279924803587,
+     "lon": 2.347362425455293,
+     "heading_deg": 305.2819726168327,
+     "id": "C01-0",
+     "x": 81.48,
+     "z": 215.64
+    },
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.852864233285004,
+     "lon": 2.347216485704522,
+     "heading_deg": 304.3742305766962,
+     "id": "C01-1",
+     "x": 70.79,
+     "z": 208.45
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85290548273575,
+     "lon": 2.3470734731997767,
+     "heading_deg": 127.3548638389459,
+     "id": "C01-2",
+     "x": 60.32,
+     "z": 203.89
+    }
+   ]
+  },
+  {
+   "file": "C01_30m_vehicles.jpg",
+   "site": "C01",
+   "kind": "vehicles",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 28.91,
+   "ground_m_per_px": 0.04636558268618585,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 70.44,
+    "y": 28.91,
+    "z": 209.68
+   },
+   "objects": [
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85279924803587,
+     "lon": 2.347362425455293,
+     "heading_deg": 305.2819726168327,
+     "id": "C01-0",
+     "x": 81.48,
+     "z": 215.64
+    },
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.852864233285004,
+     "lon": 2.347216485704522,
+     "heading_deg": 304.3742305766962,
+     "id": "C01-1",
+     "x": 70.79,
+     "z": 208.45
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85290548273575,
+     "lon": 2.3470734731997767,
+     "heading_deg": 127.3548638389459,
+     "id": "C01-2",
+     "x": 60.32,
+     "z": 203.89
+    }
+   ]
+  },
+  {
+   "file": "C09_30m_empty.jpg",
+   "site": "C09",
+   "kind": "empty",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 30,
+   "ground_m_per_px": 0.04811282512498646,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 93.28,
+    "y": 30,
+    "z": 346.2
+   },
+   "objects": []
+  },
+  {
+   "file": "C09_45m_empty.jpg",
+   "site": "C09",
+   "kind": "empty",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 46.09,
+   "ground_m_per_px": 0.0739130067950449,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 93.4,
+    "y": 46.09,
+    "z": 347.09
+   },
+   "objects": []
+  },
+  {
+   "file": "C09_60m_empty.jpg",
+   "site": "C09",
+   "kind": "empty",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 61.1,
+   "ground_m_per_px": 0.09799178863316772,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 93.41,
+    "y": 61.1,
+    "z": 347.17
+   },
+   "objects": []
+  },
+  {
+   "file": "C09_90m_empty.jpg",
+   "site": "C09",
+   "kind": "empty",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 91.11,
+   "ground_m_per_px": 0.1461158480542592,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 93.41,
+    "y": 91.11,
+    "z": 347.17
+   },
+   "objects": []
+  },
+  {
+   "file": "C09_90m_vehicles.jpg",
+   "site": "C09",
+   "kind": "vehicles",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 90.32,
+   "ground_m_per_px": 0.14485012221411206,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 93.41,
+    "y": 90.32,
+    "z": 347.17
+   },
+   "objects": [
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.85154554137274,
+     "lon": 2.347383764702158,
+     "heading_deg": 232.2317507045496,
+     "id": "C09-0",
+     "x": 83.04,
+     "z": 354.22
+    },
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.85162004449098,
+     "lon": 2.347528660870284,
+     "heading_deg": 56.40978031774604,
+     "id": "C09-1",
+     "x": 93.66,
+     "z": 345.99
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85167592198679,
+     "lon": 2.3476403012963836,
+     "heading_deg": 232.12727516555404,
+     "id": "C09-2",
+     "x": 101.83,
+     "z": 339.81
+    }
+   ]
+  },
+  {
+   "file": "C09_60m_vehicles.jpg",
+   "site": "C09",
+   "kind": "vehicles",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 58.9,
+   "ground_m_per_px": 0.09446556108000785,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 93.41,
+    "y": 58.9,
+    "z": 347.17
+   },
+   "objects": [
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.85154554137274,
+     "lon": 2.347383764702158,
+     "heading_deg": 232.2317507045496,
+     "id": "C09-0",
+     "x": 83.04,
+     "z": 354.22
+    },
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.85162004449098,
+     "lon": 2.347528660870284,
+     "heading_deg": 56.40978031774604,
+     "id": "C09-1",
+     "x": 93.66,
+     "z": 345.99
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85167592198679,
+     "lon": 2.3476403012963836,
+     "heading_deg": 232.12727516555404,
+     "id": "C09-2",
+     "x": 101.83,
+     "z": 339.81
+    }
+   ]
+  },
+  {
+   "file": "C09_45m_vehicles.jpg",
+   "site": "C09",
+   "kind": "vehicles",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 43.91,
+   "ground_m_per_px": 0.07041829074013813,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 93.41,
+    "y": 43.91,
+    "z": 347.17
+   },
+   "objects": [
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.85154554137274,
+     "lon": 2.347383764702158,
+     "heading_deg": 232.2317507045496,
+     "id": "C09-0",
+     "x": 83.04,
+     "z": 354.22
+    },
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.85162004449098,
+     "lon": 2.347528660870284,
+     "heading_deg": 56.40978031774604,
+     "id": "C09-1",
+     "x": 93.66,
+     "z": 345.99
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85167592198679,
+     "lon": 2.3476403012963836,
+     "heading_deg": 232.12727516555404,
+     "id": "C09-2",
+     "x": 101.83,
+     "z": 339.81
+    }
+   ]
+  },
+  {
+   "file": "C09_30m_vehicles.jpg",
+   "site": "C09",
+   "kind": "vehicles",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 28.9,
+   "ground_m_per_px": 0.04634630467370414,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 93.41,
+    "y": 28.9,
+    "z": 347.17
+   },
+   "objects": [
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.85154554137274,
+     "lon": 2.347383764702158,
+     "heading_deg": 232.2317507045496,
+     "id": "C09-0",
+     "x": 83.04,
+     "z": 354.22
+    },
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.85162004449098,
+     "lon": 2.347528660870284,
+     "heading_deg": 56.40978031774604,
+     "id": "C09-1",
+     "x": 93.66,
+     "z": 345.99
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85167592198679,
+     "lon": 2.3476403012963836,
+     "heading_deg": 232.12727516555404,
+     "id": "C09-2",
+     "x": 101.83,
+     "z": 339.81
+    }
+   ]
+  },
+  {
+   "file": "C04_30m_empty.jpg",
+   "site": "C04",
+   "kind": "empty",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 30,
+   "ground_m_per_px": 0.0481125219748468,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 279.25,
+    "y": 30,
+    "z": -6.15
+   },
+   "objects": []
+  },
+  {
+   "file": "C04_45m_empty.jpg",
+   "site": "C04",
+   "kind": "empty",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 46.08,
+   "ground_m_per_px": 0.07390798424768152,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 279.66,
+    "y": 46.08,
+    "z": -6.94
+   },
+   "objects": []
+  },
+  {
+   "file": "C04_60m_empty.jpg",
+   "site": "C04",
+   "kind": "empty",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 61.1,
+   "ground_m_per_px": 0.09798683138521756,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 279.69,
+    "y": 61.1,
+    "z": -7.01
+   },
+   "objects": []
+  },
+  {
+   "file": "C04_90m_empty.jpg",
+   "site": "C04",
+   "kind": "empty",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 91.11,
+   "ground_m_per_px": 0.1461156027684954,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 279.7,
+    "y": 91.11,
+    "z": -7.01
+   },
+   "objects": []
+  },
+  {
+   "file": "C04_90m_vehicles.jpg",
+   "site": "C04",
+   "kind": "vehicles",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 90.33,
+   "ground_m_per_px": 0.14486152964422355,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 279.7,
+    "y": 90.33,
+    "z": -7.01
+   },
+   "objects": [
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85471523155521,
+     "lon": 2.3499818299563358,
+     "heading_deg": 210.77255788623984,
+     "id": "C04-0",
+     "x": 273.34,
+     "z": 3.84
+    },
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.854814653219584,
+     "lon": 2.350073016834335,
+     "heading_deg": 209.78149706736977,
+     "id": "C04-1",
+     "x": 280.02,
+     "z": -7.15
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85491060087006,
+     "lon": 2.350123208778326,
+     "heading_deg": 208.07504779970898,
+     "id": "C04-2",
+     "x": 283.69,
+     "z": -17.75
+    }
+   ]
+  },
+  {
+   "file": "C04_60m_vehicles.jpg",
+   "site": "C04",
+   "kind": "vehicles",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 58.92,
+   "ground_m_per_px": 0.09449502392773221,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 279.7,
+    "y": 58.92,
+    "z": -7.01
+   },
+   "objects": [
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85471523155521,
+     "lon": 2.3499818299563358,
+     "heading_deg": 210.77255788623984,
+     "id": "C04-0",
+     "x": 273.34,
+     "z": 3.84
+    },
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.854814653219584,
+     "lon": 2.350073016834335,
+     "heading_deg": 209.78149706736977,
+     "id": "C04-1",
+     "x": 280.02,
+     "z": -7.15
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85491060087006,
+     "lon": 2.350123208778326,
+     "heading_deg": 208.07504779970898,
+     "id": "C04-2",
+     "x": 283.69,
+     "z": -17.75
+    }
+   ]
+  },
+  {
+   "file": "C04_45m_vehicles.jpg",
+   "site": "C04",
+   "kind": "vehicles",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 43.9,
+   "ground_m_per_px": 0.07040997713102845,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 279.7,
+    "y": 43.9,
+    "z": -7.01
+   },
+   "objects": [
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85471523155521,
+     "lon": 2.3499818299563358,
+     "heading_deg": 210.77255788623984,
+     "id": "C04-0",
+     "x": 273.34,
+     "z": 3.84
+    },
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.854814653219584,
+     "lon": 2.350073016834335,
+     "heading_deg": 209.78149706736977,
+     "id": "C04-1",
+     "x": 280.02,
+     "z": -7.15
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85491060087006,
+     "lon": 2.350123208778326,
+     "heading_deg": 208.07504779970898,
+     "id": "C04-2",
+     "x": 283.69,
+     "z": -17.75
+    }
+   ]
+  },
+  {
+   "file": "C04_30m_vehicles.jpg",
+   "site": "C04",
+   "kind": "vehicles",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 28.9,
+   "ground_m_per_px": 0.046342163400593495,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 279.7,
+    "y": 28.9,
+    "z": -7.01
+   },
+   "objects": [
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85471523155521,
+     "lon": 2.3499818299563358,
+     "heading_deg": 210.77255788623984,
+     "id": "C04-0",
+     "x": 273.34,
+     "z": 3.84
+    },
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.854814653219584,
+     "lon": 2.350073016834335,
+     "heading_deg": 209.78149706736977,
+     "id": "C04-1",
+     "x": 280.02,
+     "z": -7.15
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85491060087006,
+     "lon": 2.350123208778326,
+     "heading_deg": 208.07504779970898,
+     "id": "C04-2",
+     "x": 283.69,
+     "z": -17.75
+    }
+   ]
+  },
+  {
+   "file": "C10_30m_empty.jpg",
+   "site": "C10",
+   "kind": "empty",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 30,
+   "ground_m_per_px": 0.04811287561188601,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 408.65,
+    "y": 30,
+    "z": 91.95
+   },
+   "objects": []
+  },
+  {
+   "file": "C10_45m_empty.jpg",
+   "site": "C10",
+   "kind": "empty",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 46.11,
+   "ground_m_per_px": 0.07394841709521655,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 409.35,
+    "y": 46.11,
+    "z": 92.52
+   },
+   "objects": []
+  },
+  {
+   "file": "C10_60m_empty.jpg",
+   "site": "C10",
+   "kind": "empty",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 61.09,
+   "ground_m_per_px": 0.09797139174645769,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 409.41,
+    "y": 61.09,
+    "z": 92.56
+   },
+   "objects": []
+  },
+  {
+   "file": "C10_90m_empty.jpg",
+   "site": "C10",
+   "kind": "empty",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 91.09,
+   "ground_m_per_px": 0.14609079163590957,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 409.41,
+    "y": 91.09,
+    "z": 92.57
+   },
+   "objects": []
+  },
+  {
+   "file": "C10_90m_vehicles.jpg",
+   "site": "C10",
+   "kind": "vehicles",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 90.36,
+   "ground_m_per_px": 0.14490969175908086,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 409.41,
+    "y": 90.36,
+    "z": 92.57
+   },
+   "objects": [
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.853821226645614,
+     "lon": 2.3519148447534124,
+     "heading_deg": 337.3057247054886,
+     "id": "C10-0",
+     "x": 414.92,
+     "z": 102.67
+    },
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.85390772849676,
+     "lon": 2.351847372427989,
+     "heading_deg": 159.21692415610073,
+     "id": "C10-1",
+     "x": 409.98,
+     "z": 93.1
+    },
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.854017647131265,
+     "lon": 2.3517793916262306,
+     "heading_deg": 342.65204847740955,
+     "id": "C10-2",
+     "x": 405,
+     "z": 80.95
+    }
+   ]
+  },
+  {
+   "file": "C10_60m_vehicles.jpg",
+   "site": "C10",
+   "kind": "vehicles",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 58.89,
+   "ground_m_per_px": 0.09444838666513938,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 409.41,
+    "y": 58.89,
+    "z": 92.57
+   },
+   "objects": [
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.853821226645614,
+     "lon": 2.3519148447534124,
+     "heading_deg": 337.3057247054886,
+     "id": "C10-0",
+     "x": 414.92,
+     "z": 102.67
+    },
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.85390772849676,
+     "lon": 2.351847372427989,
+     "heading_deg": 159.21692415610073,
+     "id": "C10-1",
+     "x": 409.98,
+     "z": 93.1
+    },
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.854017647131265,
+     "lon": 2.3517793916262306,
+     "heading_deg": 342.65204847740955,
+     "id": "C10-2",
+     "x": 405,
+     "z": 80.95
+    }
+   ]
+  },
+  {
+   "file": "C10_45m_vehicles.jpg",
+   "site": "C10",
+   "kind": "vehicles",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 43.93,
+   "ground_m_per_px": 0.07045158175327565,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 409.41,
+    "y": 43.93,
+    "z": 92.57
+   },
+   "objects": [
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.853821226645614,
+     "lon": 2.3519148447534124,
+     "heading_deg": 337.3057247054886,
+     "id": "C10-0",
+     "x": 414.92,
+     "z": 102.67
+    },
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.85390772849676,
+     "lon": 2.351847372427989,
+     "heading_deg": 159.21692415610073,
+     "id": "C10-1",
+     "x": 409.98,
+     "z": 93.1
+    },
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.854017647131265,
+     "lon": 2.3517793916262306,
+     "heading_deg": 342.65204847740955,
+     "id": "C10-2",
+     "x": 405,
+     "z": 80.95
+    }
+   ]
+  },
+  {
+   "file": "C10_30m_vehicles.jpg",
+   "site": "C10",
+   "kind": "vehicles",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 28.91,
+   "ground_m_per_px": 0.04636048821047636,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 409.41,
+    "y": 28.91,
+    "z": 92.57
+   },
+   "objects": [
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.853821226645614,
+     "lon": 2.3519148447534124,
+     "heading_deg": 337.3057247054886,
+     "id": "C10-0",
+     "x": 414.92,
+     "z": 102.67
+    },
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.85390772849676,
+     "lon": 2.351847372427989,
+     "heading_deg": 159.21692415610073,
+     "id": "C10-1",
+     "x": 409.98,
+     "z": 93.1
+    },
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.854017647131265,
+     "lon": 2.3517793916262306,
+     "heading_deg": 342.65204847740955,
+     "id": "C10-2",
+     "x": 405,
+     "z": 80.95
+    }
+   ]
+  },
+  {
+   "file": "C05_30m_empty.jpg",
+   "site": "C05",
+   "kind": "empty",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 30,
+   "ground_m_per_px": 0.04811252168659492,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 452.81,
+    "y": 30,
+    "z": -288.11
+   },
+   "objects": []
+  },
+  {
+   "file": "C05_45m_empty.jpg",
+   "site": "C05",
+   "kind": "empty",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 46.11,
+   "ground_m_per_px": 0.07394319701344015,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 452.91,
+    "y": 46.11,
+    "z": -289
+   },
+   "objects": []
+  },
+  {
+   "file": "C05_60m_empty.jpg",
+   "site": "C05",
+   "kind": "empty",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 61.11,
+   "ground_m_per_px": 0.0980044577451436,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 452.92,
+    "y": 61.11,
+    "z": -289.08
+   },
+   "objects": []
+  },
+  {
+   "file": "C05_90m_empty.jpg",
+   "site": "C05",
+   "kind": "empty",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 91.11,
+   "ground_m_per_px": 0.14612557961462064,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 452.92,
+    "y": 91.11,
+    "z": -289.08
+   },
+   "objects": []
+  },
+  {
+   "file": "C05_90m_vehicles.jpg",
+   "site": "C05",
+   "kind": "vehicles",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 90.32,
+   "ground_m_per_px": 0.14485537344940472,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 452.92,
+    "y": 90.32,
+    "z": -289.08
+   },
+   "objects": [
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85745285222426,
+     "lon": 2.3525291294039277,
+     "heading_deg": 35.77796544137561,
+     "id": "C05-0",
+     "x": 459.92,
+     "z": -298.77
+    },
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.85735897417821,
+     "lon": 2.3524259432647323,
+     "heading_deg": 34.076167779788875,
+     "id": "C05-1",
+     "x": 452.36,
+     "z": -288.4
+    },
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.85728138967122,
+     "lon": 2.352340633679998,
+     "heading_deg": 34.04459647197558,
+     "id": "C05-2",
+     "x": 446.11,
+     "z": -279.82
+    }
+   ]
+  },
+  {
+   "file": "C05_60m_vehicles.jpg",
+   "site": "C05",
+   "kind": "vehicles",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 58.91,
+   "ground_m_per_px": 0.09447341009999236,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 452.92,
+    "y": 58.91,
+    "z": -289.08
+   },
+   "objects": [
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85745285222426,
+     "lon": 2.3525291294039277,
+     "heading_deg": 35.77796544137561,
+     "id": "C05-0",
+     "x": 459.92,
+     "z": -298.77
+    },
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.85735897417821,
+     "lon": 2.3524259432647323,
+     "heading_deg": 34.076167779788875,
+     "id": "C05-1",
+     "x": 452.36,
+     "z": -288.4
+    },
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.85728138967122,
+     "lon": 2.352340633679998,
+     "heading_deg": 34.04459647197558,
+     "id": "C05-2",
+     "x": 446.11,
+     "z": -279.82
+    }
+   ]
+  },
+  {
+   "file": "C05_45m_vehicles.jpg",
+   "site": "C05",
+   "kind": "vehicles",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 43.89,
+   "ground_m_per_px": 0.07039635901773182,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 452.92,
+    "y": 43.89,
+    "z": -289.08
+   },
+   "objects": [
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85745285222426,
+     "lon": 2.3525291294039277,
+     "heading_deg": 35.77796544137561,
+     "id": "C05-0",
+     "x": 459.92,
+     "z": -298.77
+    },
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.85735897417821,
+     "lon": 2.3524259432647323,
+     "heading_deg": 34.076167779788875,
+     "id": "C05-1",
+     "x": 452.36,
+     "z": -288.4
+    },
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.85728138967122,
+     "lon": 2.352340633679998,
+     "heading_deg": 34.04459647197558,
+     "id": "C05-2",
+     "x": 446.11,
+     "z": -279.82
+    }
+   ]
+  },
+  {
+   "file": "C05_30m_vehicles.jpg",
+   "site": "C05",
+   "kind": "vehicles",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 28.9,
+   "ground_m_per_px": 0.04634221344797768,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 452.92,
+    "y": 28.9,
+    "z": -289.08
+   },
+   "objects": [
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85745285222426,
+     "lon": 2.3525291294039277,
+     "heading_deg": 35.77796544137561,
+     "id": "C05-0",
+     "x": 459.92,
+     "z": -298.77
+    },
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.85735897417821,
+     "lon": 2.3524259432647323,
+     "heading_deg": 34.076167779788875,
+     "id": "C05-1",
+     "x": 452.36,
+     "z": -288.4
+    },
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.85728138967122,
+     "lon": 2.352340633679998,
+     "heading_deg": 34.04459647197558,
+     "id": "C05-2",
+     "x": 446.11,
+     "z": -279.82
+    }
+   ]
+  },
+  {
+   "file": "C07_30m_empty.jpg",
+   "site": "C07",
+   "kind": "empty",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 30,
+   "ground_m_per_px": 0.048112812013791285,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 290.46,
+    "y": 30,
+    "z": -347.75
+   },
+   "objects": []
+  },
+  {
+   "file": "C07_45m_empty.jpg",
+   "site": "C07",
+   "kind": "empty",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 46.09,
+   "ground_m_per_px": 0.0739155330791071,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 289.61,
+    "y": 46.09,
+    "z": -348.04
+   },
+   "objects": []
+  },
+  {
+   "file": "C07_60m_empty.jpg",
+   "site": "C07",
+   "kind": "empty",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 61.1,
+   "ground_m_per_px": 0.09799272866265527,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 289.54,
+    "y": 61.1,
+    "z": -348.06
+   },
+   "objects": []
+  },
+  {
+   "file": "C07_90m_empty.jpg",
+   "site": "C07",
+   "kind": "empty",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 91.13,
+   "ground_m_per_px": 0.14614432808612451,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 289.53,
+    "y": 91.13,
+    "z": -348.07
+   },
+   "objects": []
+  },
+  {
+   "file": "C07_90m_vehicles.jpg",
+   "site": "C07",
+   "kind": "vehicles",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 90.31,
+   "ground_m_per_px": 0.14484147674491327,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 289.53,
+    "y": 90.31,
+    "z": -348.07
+   },
+   "objects": [
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.85779594558046,
+     "lon": 2.3501617558696344,
+     "heading_deg": 198.94325753731124,
+     "id": "C07-0",
+     "x": 286.52,
+     "z": -336.7
+    },
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85789528475829,
+     "lon": 2.350225125452788,
+     "heading_deg": 202.8789863580044,
+     "id": "C07-1",
+     "x": 291.16,
+     "z": -347.68
+    },
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.858002609343245,
+     "lon": 2.3502693290247993,
+     "heading_deg": 23.099854102801437,
+     "id": "C07-2",
+     "x": 294.4,
+     "z": -359.54
+    }
+   ]
+  },
+  {
+   "file": "C07_60m_vehicles.jpg",
+   "site": "C07",
+   "kind": "vehicles",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 58.9,
+   "ground_m_per_px": 0.09446576690810567,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 289.53,
+    "y": 58.9,
+    "z": -348.07
+   },
+   "objects": [
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.85779594558046,
+     "lon": 2.3501617558696344,
+     "heading_deg": 198.94325753731124,
+     "id": "C07-0",
+     "x": 286.52,
+     "z": -336.7
+    },
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85789528475829,
+     "lon": 2.350225125452788,
+     "heading_deg": 202.8789863580044,
+     "id": "C07-1",
+     "x": 291.16,
+     "z": -347.68
+    },
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.858002609343245,
+     "lon": 2.3502693290247993,
+     "heading_deg": 23.099854102801437,
+     "id": "C07-2",
+     "x": 294.4,
+     "z": -359.54
+    }
+   ]
+  },
+  {
+   "file": "C07_45m_vehicles.jpg",
+   "site": "C07",
+   "kind": "vehicles",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 43.91,
+   "ground_m_per_px": 0.07042027738084979,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 289.53,
+    "y": 43.91,
+    "z": -348.07
+   },
+   "objects": [
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.85779594558046,
+     "lon": 2.3501617558696344,
+     "heading_deg": 198.94325753731124,
+     "id": "C07-0",
+     "x": 286.52,
+     "z": -336.7
+    },
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85789528475829,
+     "lon": 2.350225125452788,
+     "heading_deg": 202.8789863580044,
+     "id": "C07-1",
+     "x": 291.16,
+     "z": -347.68
+    },
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.858002609343245,
+     "lon": 2.3502693290247993,
+     "heading_deg": 23.099854102801437,
+     "id": "C07-2",
+     "x": 294.4,
+     "z": -359.54
+    }
+   ]
+  },
+  {
+   "file": "C07_30m_vehicles.jpg",
+   "site": "C07",
+   "kind": "vehicles",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 28.91,
+   "ground_m_per_px": 0.04636477869009204,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": 289.53,
+    "y": 28.91,
+    "z": -348.07
+   },
+   "objects": [
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.85779594558046,
+     "lon": 2.3501617558696344,
+     "heading_deg": 198.94325753731124,
+     "id": "C07-0",
+     "x": 286.52,
+     "z": -336.7
+    },
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85789528475829,
+     "lon": 2.350225125452788,
+     "heading_deg": 202.8789863580044,
+     "id": "C07-1",
+     "x": 291.16,
+     "z": -347.68
+    },
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.858002609343245,
+     "lon": 2.3502693290247993,
+     "heading_deg": 23.099854102801437,
+     "id": "C07-2",
+     "x": 294.4,
+     "z": -359.54
+    }
+   ]
+  },
+  {
+   "file": "C06_30m_empty.jpg",
+   "site": "C06",
+   "kind": "empty",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 30,
+   "ground_m_per_px": 0.048112522427211146,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -324.45,
+    "y": 30,
+    "z": -323.22
+   },
+   "objects": []
+  },
+  {
+   "file": "C06_45m_empty.jpg",
+   "site": "C06",
+   "kind": "empty",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 46.09,
+   "ground_m_per_px": 0.07391036536996225,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -325.34,
+    "y": 46.09,
+    "z": -323.18
+   },
+   "objects": []
+  },
+  {
+   "file": "C06_60m_empty.jpg",
+   "site": "C06",
+   "kind": "empty",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 61.11,
+   "ground_m_per_px": 0.0980108684026665,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -325.42,
+    "y": 61.11,
+    "z": -323.18
+   },
+   "objects": []
+  },
+  {
+   "file": "C06_90m_empty.jpg",
+   "site": "C06",
+   "kind": "empty",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 91.11,
+   "ground_m_per_px": 0.14611990890197446,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -325.43,
+    "y": 91.11,
+    "z": -323.18
+   },
+   "objects": []
+  },
+  {
+   "file": "C06_90m_vehicles.jpg",
+   "site": "C06",
+   "kind": "vehicles",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 90.32,
+   "ground_m_per_px": 0.1448430685665514,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -325.43,
+    "y": 90.32,
+    "z": -323.18
+   },
+   "objects": [
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.857776252415725,
+     "lon": 2.341885708643761,
+     "heading_deg": 24.805264309598385,
+     "id": "C06-0",
+     "x": -319.66,
+     "z": -334.52
+    },
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.857679784601174,
+     "lon": 2.341787761256452,
+     "heading_deg": 32.87458912132075,
+     "id": "C06-1",
+     "x": -326.84,
+     "z": -323.86
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85757321979035,
+     "lon": 2.341751691971541,
+     "heading_deg": 30.393523326416243,
+     "id": "C06-2",
+     "x": -329.48,
+     "z": -312.08
+    }
+   ]
+  },
+  {
+   "file": "C06_60m_vehicles.jpg",
+   "site": "C06",
+   "kind": "vehicles",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 58.92,
+   "ground_m_per_px": 0.09449724509715707,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -325.43,
+    "y": 58.92,
+    "z": -323.18
+   },
+   "objects": [
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.857776252415725,
+     "lon": 2.341885708643761,
+     "heading_deg": 24.805264309598385,
+     "id": "C06-0",
+     "x": -319.66,
+     "z": -334.52
+    },
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.857679784601174,
+     "lon": 2.341787761256452,
+     "heading_deg": 32.87458912132075,
+     "id": "C06-1",
+     "x": -326.84,
+     "z": -323.86
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85757321979035,
+     "lon": 2.341751691971541,
+     "heading_deg": 30.393523326416243,
+     "id": "C06-2",
+     "x": -329.48,
+     "z": -312.08
+    }
+   ]
+  },
+  {
+   "file": "C06_45m_vehicles.jpg",
+   "site": "C06",
+   "kind": "vehicles",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 43.92,
+   "ground_m_per_px": 0.07043079840767053,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -325.43,
+    "y": 43.92,
+    "z": -323.18
+   },
+   "objects": [
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.857776252415725,
+     "lon": 2.341885708643761,
+     "heading_deg": 24.805264309598385,
+     "id": "C06-0",
+     "x": -319.66,
+     "z": -334.52
+    },
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.857679784601174,
+     "lon": 2.341787761256452,
+     "heading_deg": 32.87458912132075,
+     "id": "C06-1",
+     "x": -326.84,
+     "z": -323.86
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85757321979035,
+     "lon": 2.341751691971541,
+     "heading_deg": 30.393523326416243,
+     "id": "C06-2",
+     "x": -329.48,
+     "z": -312.08
+    }
+   ]
+  },
+  {
+   "file": "C06_30m_vehicles.jpg",
+   "site": "C06",
+   "kind": "vehicles",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 28.92,
+   "ground_m_per_px": 0.04637405168239004,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -325.43,
+    "y": 28.92,
+    "z": -323.18
+   },
+   "objects": [
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.857776252415725,
+     "lon": 2.341885708643761,
+     "heading_deg": 24.805264309598385,
+     "id": "C06-0",
+     "x": -319.66,
+     "z": -334.52
+    },
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.857679784601174,
+     "lon": 2.341787761256452,
+     "heading_deg": 32.87458912132075,
+     "id": "C06-1",
+     "x": -326.84,
+     "z": -323.86
+    },
+    {
+     "model": "car-concept",
+     "length_m": 4.5,
+     "lat": 48.85757321979035,
+     "lon": 2.341751691971541,
+     "heading_deg": 30.393523326416243,
+     "id": "C06-2",
+     "x": -329.48,
+     "z": -312.08
+    }
+   ]
+  },
+  {
+   "file": "C02_30m_empty.jpg",
+   "site": "C02",
+   "kind": "empty",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 30,
+   "ground_m_per_px": 0.04811252238830843,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -430.72,
+    "y": 30,
+    "z": 94.75
+   },
+   "objects": []
+  },
+  {
+   "file": "C02_45m_empty.jpg",
+   "site": "C02",
+   "kind": "empty",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 46.09,
+   "ground_m_per_px": 0.07391316121402486,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -430.94,
+    "y": 46.09,
+    "z": 95.62
+   },
+   "objects": []
+  },
+  {
+   "file": "C02_60m_empty.jpg",
+   "site": "C02",
+   "kind": "empty",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 61.1,
+   "ground_m_per_px": 0.09798582713273653,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -430.96,
+    "y": 61.1,
+    "z": 95.69
+   },
+   "objects": []
+  },
+  {
+   "file": "C02_90m_empty.jpg",
+   "site": "C02",
+   "kind": "empty",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 91.1,
+   "ground_m_per_px": 0.14610821724345605,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -430.96,
+    "y": 91.1,
+    "z": 95.7
+   },
+   "objects": []
+  },
+  {
+   "file": "C02_90m_vehicles.jpg",
+   "site": "C02",
+   "kind": "vehicles",
+   "altitude_nominal_m": 90,
+   "altitude_agl_m": 90.32,
+   "ground_m_per_px": 0.14485036823523126,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -430.96,
+    "y": 90.32,
+    "z": 95.7
+   },
+   "objects": [
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.85398530550293,
+     "lon": 2.340427485859151,
+     "heading_deg": 199.0871169743595,
+     "id": "C02-0",
+     "x": -426.47,
+     "z": 84.53
+    },
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.85387757683811,
+     "lon": 2.340356708975439,
+     "heading_deg": 198.25072483676263,
+     "id": "C02-1",
+     "x": -431.66,
+     "z": 96.44
+    },
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85377509330131,
+     "lon": 2.3403043830485433,
+     "heading_deg": 11.687860863232743,
+     "id": "C02-2",
+     "x": -435.49,
+     "z": 107.77
+    }
+   ]
+  },
+  {
+   "file": "C02_60m_vehicles.jpg",
+   "site": "C02",
+   "kind": "vehicles",
+   "altitude_nominal_m": 60,
+   "altitude_agl_m": 58.9,
+   "ground_m_per_px": 0.09446564624088523,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -430.96,
+    "y": 58.9,
+    "z": 95.7
+   },
+   "objects": [
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.85398530550293,
+     "lon": 2.340427485859151,
+     "heading_deg": 199.0871169743595,
+     "id": "C02-0",
+     "x": -426.47,
+     "z": 84.53
+    },
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.85387757683811,
+     "lon": 2.340356708975439,
+     "heading_deg": 198.25072483676263,
+     "id": "C02-1",
+     "x": -431.66,
+     "z": 96.44
+    },
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85377509330131,
+     "lon": 2.3403043830485433,
+     "heading_deg": 11.687860863232743,
+     "id": "C02-2",
+     "x": -435.49,
+     "z": 107.77
+    }
+   ]
+  },
+  {
+   "file": "C02_45m_vehicles.jpg",
+   "site": "C02",
+   "kind": "vehicles",
+   "altitude_nominal_m": 45,
+   "altitude_agl_m": 43.9,
+   "ground_m_per_px": 0.07040298737856589,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -430.96,
+    "y": 43.9,
+    "z": 95.7
+   },
+   "objects": [
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.85398530550293,
+     "lon": 2.340427485859151,
+     "heading_deg": 199.0871169743595,
+     "id": "C02-0",
+     "x": -426.47,
+     "z": 84.53
+    },
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.85387757683811,
+     "lon": 2.340356708975439,
+     "heading_deg": 198.25072483676263,
+     "id": "C02-1",
+     "x": -431.66,
+     "z": 96.44
+    },
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85377509330131,
+     "lon": 2.3403043830485433,
+     "heading_deg": 11.687860863232743,
+     "id": "C02-2",
+     "x": -435.49,
+     "z": 107.77
+    }
+   ]
+  },
+  {
+   "file": "C02_30m_vehicles.jpg",
+   "site": "C02",
+   "kind": "vehicles",
+   "altitude_nominal_m": 30,
+   "altitude_agl_m": 28.89,
+   "ground_m_per_px": 0.04633945437967528,
+   "width": 1280,
+   "height": 720,
+   "pos": {
+    "x": -430.96,
+    "y": 28.89,
+    "z": 95.7
+   },
+   "objects": [
+    {
+     "model": "kenney-truck-yellow",
+     "length_m": 5.0,
+     "lat": 48.85398530550293,
+     "lon": 2.340427485859151,
+     "heading_deg": 199.0871169743595,
+     "id": "C02-0",
+     "x": -426.47,
+     "z": 84.53
+    },
+    {
+     "model": "kenney-truck-red",
+     "length_m": 5.0,
+     "lat": 48.85387757683811,
+     "lon": 2.340356708975439,
+     "heading_deg": 198.25072483676263,
+     "id": "C02-1",
+     "x": -431.66,
+     "z": 96.44
+    },
+    {
+     "model": "milk-truck",
+     "length_m": 6.0,
+     "lat": 48.85377509330131,
+     "lon": 2.3403043830485433,
+     "heading_deg": 11.687860863232743,
+     "id": "C02-2",
+     "x": -435.49,
+     "z": 107.77
+    }
+   ]
+  }
+ ]
+}

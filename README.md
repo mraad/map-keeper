@@ -1,0 +1,68 @@
+# map-keeper
+
+**Can a drone keep a map true?** A drone that selects street segments by decision value per flight metre
+should keep a route decision correct at a lower total cost than full coverage. This project tests that
+claim in a simulator, on real streets with planted vehicles.
+
+Status (2026-11-28): week 1 of 5 done. The detection gate passed on the second attempt: an aerial-trained
+detector (`yolo26m-obb.pt`, DOTAv1) finds 57 of 60 planted cars at 45 m (`docs/GATE2_W1_RESULTS.md`).
+The first attempt, with COCO weights, failed (`docs/GATE_W1_RESULTS.md`). The main experiment has not
+run. Plan and progress: `tasks/todo.md`.
+
+## What is here
+
+| Path | Function |
+|---|---|
+| `scripts/build_scene.py` | Builds `data/cite_ortho.tif`: IGN BD ORTHO 20 cm over Ile de la Cite, Paris |
+| `scripts/fetch_models.py` | Downloads the vehicle models into `models/` and checks their SHA-256 |
+| `scripts/check_models.py` | Places each model in the simulator and saves nadir frames |
+| `MODELS.md` | Model sources, authors and licences |
+| `results/w1-models/` | Frames and report from the model check |
+| `scripts/gate_capture.py`, `scripts/gate_score.py` | Week 1 detection gates: capture frames, run the detector, score |
+| `docs/GATE_W1.md`, `docs/GATE2_W1.md` | Gate protocols, written before scoring |
+| `docs/GATE_W1_RESULTS.md`, `docs/GATE2_W1_RESULTS.md` | Gate results |
+| `results/w1-gate/` | Gate manifests, raw detections and summaries (frames not in Git) |
+| `data/osm_roads.json` | OSM streets of the scene, downloaded 2026-11-28 (in Git, so the gate sites reproduce) |
+
+`data/cite_ortho.tif`, `models/` and the detector weights are not in Git. The scripts rebuild or download them.
+
+## Run the sim
+
+map-keeper drives [drone-sim](https://github.com/mraad/drone-sim) through its MCP endpoint. It needs the
+`capture_frame`, `place_object` and `remove_object` tools (drone-sim pull request 21).
+
+```bash
+./scripts/build_scene.py
+python3 scripts/fetch_models.py
+
+# in the drone-sim folder
+DRONE_SIM_BASEMAP=/path/to/map-keeper/data/cite_ortho.tif \
+DRONE_SIM_ASSETS=/path/to/map-keeper/models \
+uv run uvicorn server.app:app --port 9017
+```
+
+Open one browser tab on `http://127.0.0.1:9017/`. Then:
+
+```bash
+./scripts/check_models.py
+```
+
+The scene is flat (orthophoto only, no elevation model). Central Paris is almost flat, and a flat ground
+makes `ground_m_per_px` exact.
+
+## Scene
+
+- Bounds (west, south, east, north): 2.3385, 48.8505, 2.3540, 48.8590. About 1,135 m by 946 m.
+- Source: IGN Geoplateforme WMS, layer `HR.ORTHOIMAGERY.ORTHOPHOTOS`, 5677 by 4731 pixels at 0.2 m.
+- drone-sim loads a texture of at most 4096 pixels on the long side, so the ground shows at about
+  0.28 m per pixel.
+- IGN pixelates one block near the centre of the island (a protected site). The streets around it are clear.
+- The photograph shows Notre-Dame during its reconstruction.
+
+## Credits
+
+- Orthophoto: IGN BD ORTHO, Licence Ouverte 2.0.
+- Streets: © OpenStreetMap contributors, ODbL 1.0.
+- Detector weights: Ultralytics YOLO26 (`yolo26m.pt`, `yolo26m-obb.pt`), AGPL-3.0, downloaded at run time.
+- Vehicle models: see `MODELS.md`. Car Concept by Eric Chadwick (Darmstadt Graphics Group GmbH) and
+  Cesium Milk Truck by Cesium are CC-BY-4.0.

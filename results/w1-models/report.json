@@ -1,0 +1,80 @@
+[
+  {
+    "id": "kenney-red",
+    "status": "completed",
+    "detail": "",
+    "object": {
+      "id": "kenney-red",
+      "x": 146.8,
+      "y": 0,
+      "z": 149.23,
+      "length_m": 5
+    }
+  },
+  {
+    "id": "kenney-yellow",
+    "status": "completed",
+    "detail": "",
+    "object": {
+      "id": "kenney-yellow",
+      "x": 155.8,
+      "y": 0,
+      "z": 149.23,
+      "length_m": 5
+    }
+  },
+  {
+    "id": "milk-truck",
+    "status": "completed",
+    "detail": "",
+    "object": {
+      "id": "milk-truck",
+      "x": 164.8,
+      "y": 0,
+      "z": 149.23,
+      "length_m": 6
+    }
+  },
+  {
+    "id": "car-concept",
+    "status": "completed",
+    "detail": "",
+    "object": {
+      "id": "car-concept",
+      "x": 173.8,
+      "y": 0,
+      "z": 149.23,
+      "length_m": 4.5
+    }
+  },
+  {
+    "id": "toy-car",
+    "status": "completed",
+    "detail": "",
+    "object": {
+      "id": "toy-car",
+      "x": 182.8,
+      "y": 0,
+      "z": 149.23,
+      "length_m": 4.5
+    }
+  },
+  {
+    "frame": "row_30m.jpg",
+    "altitude_agl": 30.04,
+    "ground_m_per_px": 0.048176601599255305,
+    "geo": {
+      "lat": 48.8534032,
+      "lon": 2.348491
+    }
+  },
+  {
+    "frame": "row_60m.jpg",
+    "altitude_agl": 61.55,
+    "ground_m_per_px": 0.09871759587680896,
+    "geo": {
+      "lat": 48.8534001,
+      "lon": 2.3484999
+    }
+  }
+]

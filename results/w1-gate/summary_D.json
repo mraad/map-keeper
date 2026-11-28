@@ -1,0 +1,97 @@
+{
+ "phase": "D",
+ "model": "car-concept",
+ "conf": 0.25,
+ "imgsz": 1024,
+ "weights": "yolo26m-obb.pt",
+ "by_altitude_m": {
+  "30": {
+   "placed": 60,
+   "detected": 22,
+   "by_model": {
+    "car-concept": [
+     22,
+     60
+    ]
+   },
+   "empty_frames": 20,
+   "empty_fp": 16,
+   "empty_frames_with_fp": 7,
+   "vehicle_frames": 20,
+   "vehicle_fp": 11,
+   "recall": 0.3667,
+   "recall_ci95": [
+    0.2562,
+    0.4932
+   ],
+   "empty_fp_per_frame": 0.8,
+   "vehicle_fp_per_frame": 0.55
+  },
+  "45": {
+   "placed": 60,
+   "detected": 57,
+   "by_model": {
+    "car-concept": [
+     57,
+     60
+    ]
+   },
+   "empty_frames": 20,
+   "empty_fp": 10,
+   "empty_frames_with_fp": 6,
+   "vehicle_frames": 20,
+   "vehicle_fp": 15,
+   "recall": 0.95,
+   "recall_ci95": [
+    0.863,
+    0.9829
+   ],
+   "empty_fp_per_frame": 0.5,
+   "vehicle_fp_per_frame": 0.75
+  },
+  "60": {
+   "placed": 60,
+   "detected": 59,
+   "by_model": {
+    "car-concept": [
+     59,
+     60
+    ]
+   },
+   "empty_frames": 20,
+   "empty_fp": 11,
+   "empty_frames_with_fp": 9,
+   "vehicle_frames": 20,
+   "vehicle_fp": 18,
+   "recall": 0.9833,
+   "recall_ci95": [
+    0.9114,
+    0.9971
+   ],
+   "empty_fp_per_frame": 0.55,
+   "vehicle_fp_per_frame": 0.9
+  },
+  "90": {
+   "placed": 60,
+   "detected": 59,
+   "by_model": {
+    "car-concept": [
+     59,
+     60
+    ]
+   },
+   "empty_frames": 20,
+   "empty_fp": 8,
+   "empty_frames_with_fp": 7,
+   "vehicle_frames": 20,
+   "vehicle_fp": 22,
+   "recall": 0.9833,
+   "recall_ci95": [
+    0.9114,
+    0.9971
+   ],
+   "empty_fp_per_frame": 0.4,
+   "vehicle_fp_per_frame": 1.1
+  }
+ }
+}

@@ -1,0 +1,8 @@
+data/*
+!data/osm_roads.json
+models/
+__pycache__/
+.DS_Store
+.venv/
+results/*/frames/
+*.pt

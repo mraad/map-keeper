@@ -1,0 +1,67 @@
+# map-keeper plan
+
+Question: can a drone keep a map true? Plan agreed 2026-11-27. Explainer (private):
+https://claude.ai/artifact/Lrvw7wkvUj7uiJTHy4bYKV
+
+## W1 (30 Nov – 6 Dec): frames and the detection gate
+
+- [x] drone-sim PR: `capture_frame`, `place_object`, `remove_object` (branch `feat/capture-place`, PR open, not merged)
+- [x] IGN BD ORTHO 20 cm: `scripts/build_scene.py` writes `data/cite_ortho.tif` (new scene: Ile de la Cite, flat)
+- [x] Car models: Kenney trucks (low-poly), Car Concept (realistic, CC-BY-4.0), milk truck; `MODELS.md`.
+      All load in drone-sim (`results/w1-models/`). Gap: no ordinary sedan
+- [x] Ortho-car false positives: 0 vehicle-class boxes on 128 empty frames (`docs/GATE_W1_RESULTS.md`)
+- [x] Detection gate: **FAILED** 2026-11-28. Best recall 0.22 (13/60, at 60 m and 90 m); 0/60 at 30 m.
+      COCO YOLO26m finds the objects but calls them "kite" or "cell phone". Protocol `docs/GATE_W1.md`,
+      results `docs/GATE_W1_RESULTS.md`.
+- [x] Owner chose a second registered gate with DOTA-trained weights (`docs/GATE2_W1.md`)
+- [x] Detection gate 2: **PASSED** 2026-11-28 at 45 m. Recall 57/60 = 0.95 (95 % CI 0.86 – 0.98),
+      0.50 false vehicle boxes per empty frame. Car Concept only; low-poly models fail.
+      Results `docs/GATE2_W1_RESULTS.md`. Fixed altitude 45 m; sensor `yolo26m-obb.pt`
+
+## W2 (7 – 13 Dec): network, catalog, monitors
+
+- [ ] OSM subgraph on and around Ile de la Cite: <= 40 segments, 12 uncertain, one A-B pair
+- [ ] Catalog: per segment p0 and timestamp; p(t) = pi + (p0 - pi) exp(-(lambda + mu) t)
+- [ ] geo-ontology monitors: flag segments by decision risk; crossing time t*
+
+## W3 (14 – 20 Dec): registration, policy, evaluation
+
+- [ ] `docs/PREREG.md` before any score: gates, seeds, lambda, mu, loss units
+      (30 km/h route, 10 m/s flight, 600 s blocked-segment penalty)
+- [ ] Policy: value of information per flight metre; calls inquisitive-map `Belief` read-only
+      (never edit `inquisitive_map/core.py`: pinned by recursive-improvement-lab)
+- [ ] Main gate: decision-aware loss < lawnmower by > 2 SE, 1,000 paired seeds, same flight budget.
+      Policies: decision-aware, catalog-only, lawnmower, uncertainty-first, random
+- [ ] Wrong-rate arm: true half-life 2x the catalog's, 1,000 paired seeds
+- [ ] Wrong-shape arm: true block durations Weibull shape 0.5, same mean; catalog stays memoryless; 1,000 paired seeds
+- [ ] Sensitivity: penalty and flight price x0.5 – x4, 200 seeds per cell
+- [ ] Sensitivity: detector recall below the gate-2 value (0.95 is a second-attempt, one-model estimate)
+- [ ] Keep the result whichever policy wins
+
+## W4 (21 – 27 Dec): demo
+
+- [ ] One real-YOLO run shown in map-pane; demo video
+
+## W5 (28 – 31 Dec): blog
+
+- [ ] Blogger draft on thunderheadxpler.blogspot.com (owner publishes)
+- [ ] Public GitHub repo `mraad/map-keeper` (MIT)
+
+## Out of scope
+
+Altitude as an action, vehicles moving during a flight, approximate inference on the full grid, an LLM pilot.
+
+## Notes
+
+- 2026-11-27: at 45 m AGL a 1280x720 nadir frame is 0.072 m/px, but the Esri ortho is 0.5 m/px, so the
+  ground is a blur at that height. IGN 20 cm is still about 3x coarser than the frame. The gate must test
+  whether YOLO finds a sharp 3D car on a blurred ground, and how many painted cars it reports.
+- Khronos ToyCar.glb (CC0-1.0) loads and scales correctly; it is a toy, not a street car. Still need the
+  low-poly and the realistic model.
+- Run the sim for map-keeper with `DRONE_SIM_ASSETS=<models dir> PORT=<port> ./notre_dame.sh` plus one
+  headless Chrome tab on that port.
+- 2026-11-27: new scene instead of the Notre-Dame one. drone-sim caps the ground texture at 4096 px, so the
+  2 km Notre-Dame scene cannot show 20 cm imagery. The Ile de la Cite scene (1,135 m x 946 m) shows at
+  0.28 m per pixel and holds the island, both river arms and the bridges.
+- The scene is flat (no DEM): the 30 m surface model tilts streets and buries wheels.
+- drone-sim branch `feat/capture-place` must be checked out until PR 21 merges.
