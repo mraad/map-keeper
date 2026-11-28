@@ -68,5 +68,36 @@ class Scoring(unittest.TestCase):
         self.assertAlmostEqual(high, 0.9829, places=4)
 
 
+
+class PageContinuity(unittest.TestCase):
+    """gate_capture.Sim stops when a call lands on a reloaded page (the planted objects are gone)."""
+
+    class FakeClient:
+        def __init__(self, clocks):
+            self.clocks = iter(clocks)  # the page clock that each get_state reports
+
+        async def call_tool(self, tool, kw):
+            data = ({"connected": True, "telemetry": {"t": next(self.clocks)}} if tool == "get_state"
+                    else {"status": "completed"})
+            return type("Result", (), {"data": data})()
+
+    def run_calls(self, clocks, calls):
+        import asyncio
+
+        async def go():
+            sim = capture.Sim(self.FakeClient(clocks))
+            await sim.start()
+            for _ in range(calls):
+                await sim.call("goto")
+        asyncio.run(go())
+
+    def test_same_page_passes(self):
+        self.run_calls([5.0, 9.0, 14.0], calls=2)
+
+    def test_reload_after_a_successful_call_stops(self):
+        # start at t=5; the page reloads during the first call and reports t=2 after it
+        with self.assertRaises(SystemExit):
+            self.run_calls([5.0, 2.0], calls=1)
+
 if __name__ == "__main__":
     unittest.main()

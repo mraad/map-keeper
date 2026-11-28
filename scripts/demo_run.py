@@ -85,6 +85,8 @@ async def main() -> None:
     world = make_world(network, args.seed, Config())
     flight, segs = Flight(world), world.segs
     frames_dir = OUT / "frames"
+    # A stopped run must not leave an old run.json pointing at removed or mixed frames.
+    (OUT / "run.json").unlink(missing_ok=True)
     shutil.rmtree(frames_dir, ignore_errors=True)  # frames of an earlier run (maybe another seed) would mix in
     frames_dir.mkdir(parents=True)
     predict, detector_info = gate_score.predictor(gate_score.GATE2)

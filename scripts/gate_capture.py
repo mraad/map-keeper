@@ -18,7 +18,6 @@ import json
 import math
 import random
 import sys
-import time
 from pathlib import Path
 
 from fastmcp import Client
@@ -106,13 +105,15 @@ class Sim:
 
     The browser reconnects by itself and keeps its scene, and every call made through
     `call_raw` must be safe to repeat (goto, capture, place with the same id, remove).
-    A reconnect must come from the same page: a reloaded page has lost its objects.
+    Every call must also land on the same page: a reloaded page has lost its objects.
+    A page's clock (seconds since it loaded) only moves forward, so a reading below the
+    last one means a new page.
     """
 
     def __init__(self, client: Client):
         self.c = client
         self.link_drops = 0
-        self.page_clock: tuple[float, float] | None = None  # (page clock t, time.monotonic()) at start
+        self.last_t = -1.0  # the last page-clock reading
 
     async def wait_connected(self) -> float:
         """Wait for a drone; return its page clock (seconds since the page loaded)."""
@@ -124,16 +125,15 @@ class Sim:
         raise SystemExit("no drone connected")
 
     async def start(self) -> None:
-        self.page_clock = (await self.wait_connected(), time.monotonic())
+        self.check_same_page(await self.wait_connected())
 
     def check_same_page(self, t: float) -> None:
-        assert self.page_clock is not None
-        expected = self.page_clock[0] + time.monotonic() - self.page_clock[1]
-        if t < expected - 30:
+        if t < self.last_t:
             raise SystemExit(
-                f"the simulator page restarted (page clock {t:.0f} s, expected about {expected:.0f} s); "
+                f"the simulator page restarted (page clock {t:.1f} s, earlier {self.last_t:.1f} s); "
                 "placed objects are lost, so this run is invalid"
             )
+        self.last_t = t
 
     async def call_raw(self, tool: str, **kw):
         """Call a tool; when the browser link drops, wait for it and repeat the call."""
@@ -145,6 +145,7 @@ class Sim:
                     raise
             else:
                 if not (isinstance(result.data, dict) and result.data.get("status") == "disconnected"):
+                    self.check_same_page(await self.wait_connected())  # the call may have landed on a new page
                     return result
             self.link_drops += 1
             print(f"link dropped during {tool}; waiting", flush=True)
