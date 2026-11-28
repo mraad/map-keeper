@@ -20,9 +20,15 @@ https://claude.ai/artifact/Lrvw7wkvUj7uiJTHy4bYKV
 
 ## W2 (7 – 13 Dec): network, catalog, monitors
 
-- [ ] OSM subgraph on and around Ile de la Cite: <= 40 segments, 12 uncertain, one A-B pair
-- [ ] Catalog: per segment p0 and timestamp; p(t) = pi + (p0 - pi) exp(-(lambda + mu) t)
-- [ ] geo-ontology monitors: flag segments by decision risk; crossing time t*
+- [x] OSM subgraph: `scripts/build_network.py` -> `data/network.json`. Primary + secondary + tertiary,
+      20 m merge, dead ends removed: 15 nodes, 23 segments, 140 A-B routes. A = Place Saint-Michel,
+      B = Hotel de Ville. Two-way only (Belief has no direction)
+- [x] Catalog (`map_keeper/catalog.py`): 12 uncertain segments drawn per seed, rest known open.
+      Mean block 30 min, pi = 0.10, half-life 18.7 min, ages U(0, 120 min), p0 = detector posterior.
+      Calibrated by construction (tested on 400 seeds). Exports an inquisitive-map scenario (seconds)
+- [x] Monitors (`map_keeper/monitor.py`): stale (half-life drift, closed-form t*) and decision risk
+      (value of one look >= 30 s, exact, equals `Belief.value`; t* by scan + bisection); enter / exit
+      events per geo-ontology A33 (copied, not imported). `scripts/monitor_report.py`, `tests/test_w2.py`
 
 ## W3 (14 – 20 Dec): registration, policy, evaluation
 
@@ -67,3 +73,9 @@ Altitude as an action, vehicles moving during a flight, approximate inference on
 - drone-sim PR 21 merged 2026-11-28; use drone-sim `main`.
 - 2026-11-28: drone-sim published as a new public repo with one commit (`8f8f3cf`). The old history,
   PRs 1-23 and the commits named above (`9349c14`, ...) are in the private `mraad/drone-sim-archive`.
+- 2026-11-28 (W2): with false boxes counted per frame (P = 0.39 per look), only 0.06 segments per world
+  were worth a look (>= 30 s). Owner chose to count false boxes on the carriageway only. Protocol
+  `docs/FP_CARRIAGEWAY.md` written before the count: 4 of 21 boxes within 4 m of a centreline,
+  rho = 1.91 / km (0.52 - 4.89). With it: 0.245 at-risk segments per world, median best look 19.6 s.
+- inquisitive-map has no Git repo and is not public. Owner chose to copy its `core.py` unchanged into
+  `map_keeper/inquisitive_core.py` (SHA-256 pin kept), so the public repo runs alone.

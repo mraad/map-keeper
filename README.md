@@ -4,7 +4,9 @@
 should keep a route decision correct at a lower total cost than full coverage. This project tests that
 claim in a simulator, on real streets with planted vehicles.
 
-Status (2026-11-28): week 1 of 5 done. The detection gate passed on the second attempt: an aerial-trained
+Status (2026-11-28): weeks 1 and 2 of 5 done. Week 2 built the street network (15 nodes, 23 segments,
+140 routes from A to B), the ageing catalog and two monitors (`docs/index.html`, section 7).
+Week 1: The detection gate passed on the second attempt: an aerial-trained
 detector (`yolo26m-obb.pt`, DOTAv1) finds 57 of 60 planted cars at 45 m (`docs/GATE2_W1_RESULTS.md`).
 The first attempt, with COCO weights, failed (`docs/GATE_W1_RESULTS.md`). The main experiment has not
 run. Plan and progress: `tasks/todo.md`.
@@ -24,14 +26,25 @@ run. Plan and progress: `tasks/todo.md`.
 | `results/w1-gate/` | Gate manifests, raw detections and summaries (frames not in Git) |
 | `tests/test_gate.py` | Gate sites, scoring and summaries reproduce; no simulator or detector needed |
 | `data/osm_roads.json` | OSM streets of the scene, downloaded 2026-11-28 (in Git, so the gate sites reproduce) |
+| `scripts/build_network.py` | Week 2: reduces the OSM streets to `data/network.json` (in Git) and draws `docs/images/network.jpg` |
+| `map_keeper/catalog.py` | Week 2: segment records, memoryless ageing, the detector model, world sampling |
+| `map_keeper/inquisitive_core.py` | Unchanged copy of inquisitive-map's exact-inference core (`Belief`), SHA-256 pinned |
+| `map_keeper/monitor.py` | Week 2: stale and decision-risk monitors, crossing times, enter / exit events |
+| `scripts/fp_carriageway.py`, `docs/FP_CARRIAGEWAY*.md` | Week 2: false vehicle boxes on the carriageway, 1.91 per km (protocol written before the count) |
+| `scripts/monitor_report.py` | Week 2: describes the monitors on 200 sampled catalogs (`results/w2-monitors/`) |
+| `tests/test_w2.py` | Network reproduces, ageing formulas, calibration, value of a look equals inquisitive-map's `Belief.value` |
 
 `data/cite_ortho.tif`, `models/` and the detector weights are not in Git. The scripts rebuild or download them,
 and each checks a pinned SHA-256: the orthophoto pixels in `build_scene.py`, the models in `fetch_models.py`,
 the detector weights in `gate_score.py`.
 
 ```bash
-uv run --with fastmcp python -m unittest discover -s tests -v
+uv run --with fastmcp --with numpy python -m unittest discover -s tests -v
 ```
+
+`map_keeper/inquisitive_core.py` is an unchanged copy of `inquisitive_map/core.py` from the author's
+inquisitive-map project (exact inference over open/blocked worlds). `catalog.load_core()` checks its pinned
+SHA-256; do not edit it.
 
 ## Run the sim
 

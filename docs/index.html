@@ -33,7 +33,7 @@
 <body>
 
 <h1>map-keeper</h1>
-<p class="meta">Last updated: 2026-11-28. Status: week 1 of 5 complete. The main experiment has not run.</p>
+<p class="meta">Last updated: 2026-11-28. Status: weeks 1 and 2 of 5 complete. The main experiment has not run.</p>
 
 <nav>
 <h2 id="contents">Contents</h2>
@@ -56,7 +56,7 @@
 <p>A map catalog keeps one record for each street segment. A <dfn>segment</dfn> is one street between two intersections. The record says that the segment is open or blocked. Records get old, and stopped vehicles block segments.</p>
 <p>The planned claim: a drone that selects segments by decision value per flight metre keeps a route decision correct at a lower total cost than full coverage. Full coverage is a fixed back-and-forth pattern over all segments (<dfn>lawnmower</dfn>).</p>
 <p>The project runs in a simulator, on real Paris streets, with planted vehicles. The simulator knows where each vehicle is, so the truth is exact.</p>
-<p>Week 1 built the sensor. It made the scene, selected the vehicle models, and tested whether a detector finds planted vehicles in drone frames. Weeks 2 to 5 add the street network, the catalog, the flight policy, the evaluation, a demo and a blog post. See <code>tasks/todo.md</code>.</p>
+<p>Week 1 built the sensor. It made the scene, selected the vehicle models, and tested whether a detector finds planted vehicles in drone frames. Week 2 built the street network, the catalog and the monitors. Weeks 3 to 5 add the flight policy, the evaluation, a demo and a blog post. See <code>tasks/todo.md</code>.</p>
 
 <h2 id="architecture">2. Architecture</h2>
 <p>map-keeper is a set of standalone Python scripts. The scripts drive <a href="https://github.com/mraad/drone-sim">drone-sim</a> through its MCP endpoint. <dfn>MCP</dfn> (Model Context Protocol) is a JSON protocol for tool calls over HTTP.</p>
@@ -107,6 +107,13 @@
 <tr><td><code>scripts/gate_capture.py</code></td><td>Samples sites on OSM streets, places vehicles, flies the drone and saves frames plus a manifest. A <dfn>manifest</dfn> records the sites, vehicles, drone positions and frame files of one phase.</td></tr>
 <tr><td><code>scripts/gate_score.py</code></td><td>Runs the detector on each frame, matches boxes to planted vehicles and writes the summary.</td></tr>
 <tr><td><code>tests/test_gate.py</code></td><td>Checks that the sites, the scoring and the summaries reproduce. It needs no simulator and no detector.</td></tr>
+<tr><td><code>scripts/build_network.py</code></td><td>Reduces the OSM streets to a network that exact inference can hold. Writes <code>data/network.json</code> and <code>docs/images/network.jpg</code>.</td></tr>
+<tr><td><code>map_keeper/catalog.py</code></td><td>Keeps one record per uncertain segment, ages it, models the detector and samples worlds. Exports an inquisitive-map scenario.</td></tr>
+<tr><td><code>map_keeper/monitor.py</code></td><td>Runs the stale monitor and the decision-risk monitor. Gives crossing times and enter / exit events.</td></tr>
+<tr><td><code>scripts/fp_carriageway.py</code></td><td>Counts false vehicle boxes on the carriageway, from the saved gate-2 detections. Protocol <code>docs/FP_CARRIAGEWAY.md</code>.</td></tr>
+<tr><td><code>scripts/monitor_report.py</code></td><td>Describes the monitors on 200 sampled catalogs. Writes <code>results/w2-monitors/summary.json</code>.</td></tr>
+<tr><td><code>tests/test_w2.py</code></td><td>Checks the network, the ageing formulas, the calibration and the value of a look.</td></tr>
+<tr><td><code>map_keeper/inquisitive_core.py</code></td><td>Exact inference over all open/blocked worlds (<code>Belief</code>). An unchanged copy of <code>inquisitive_map/core.py</code> from inquisitive-map. <code>load_core()</code> checks its SHA-256.</td></tr>
 <tr><td>drone-sim</td><td>three.js flight simulator with a FastAPI and FastMCP backend. A browser tab renders the scene and is the drone.</td></tr>
 </table>
 
@@ -128,6 +135,7 @@
 <tr><td>Ultralytics</td><td>8.4.220</td><td>Recorded in each <code>detections_&lt;phase&gt;.json</code>.</td></tr>
 <tr><td>PyTorch</td><td>2.15.0</td><td>Recorded in each <code>detections_&lt;phase&gt;.json</code>.</td></tr>
 <tr><td>Google Chrome</td><td>153.0.8010.53</td><td>Runs the simulator page, headless or visible.</td></tr>
+<tr><td>numpy</td><td>Resolved by uv</td><td>Week 2 monitors. Not pinned.</td></tr>
 <tr><td>drone-sim</td><td><code>main</code> at <code>8f8f3cf</code> or later</td><td>The first public commit. It has <code>capture_frame</code>, <code>place_object</code>, <code>remove_object</code> and a 5 s reconnect wait.</td></tr>
 <tr><td>Network</td><td>Internet access</td><td>Only to build the scene and download models and weights.</td></tr>
 </table>
@@ -149,8 +157,8 @@ uv sync</code></pre></li>
 <pre><code>python3 scripts/fetch_models.py</code></pre>
   Each of the 6 lines starts with <code>ok</code>.</li>
   <li>Run the tests.
-<pre><code>uv run --with fastmcp python -m unittest discover -s tests -v</code></pre>
-  The result is <code>Ran 4 tests</code> and <code>OK</code>.</li>
+<pre><code>uv run --with fastmcp --with numpy python -m unittest discover -s tests -v</code></pre>
+  The result is <code>Ran 15 tests</code> and <code>OK</code>.</li>
 </ol>
 <p><code>data/cite_ortho.tif</code>, <code>models/</code> and the detector weights are not in Git. <code>gate_score.py</code> downloads the weights into the repository root at the first full run.</p>
 
@@ -171,6 +179,15 @@ uv sync</code></pre></li>
 <tr><td><code>CONF_GATE</code></td><td>gate_score.py</td><td>0.25</td><td>Lowest box confidence that counts.</td></tr>
 <tr><td><code>CONF_KEEP</code></td><td>gate_score.py</td><td>0.05</td><td>Lowest box confidence that the detections file keeps.</td></tr>
 <tr><td><code>VEHICLE</code></td><td>gate_score.py</td><td>car, bus, truck, small vehicle, large vehicle</td><td>Class names that count as a vehicle (COCO and DOTA).</td></tr>
+<tr><td><code>KEEP</code></td><td>build_network.py</td><td>primary, secondary, tertiary</td><td>OSM street classes in the network.</td></tr>
+<tr><td><code>MERGE_M</code></td><td>build_network.py</td><td>20 m</td><td>Intersections closer than this become one node.</td></tr>
+<tr><td><code>ENDS</code></td><td>build_network.py</td><td>A: Place Saint-Michel, B: Hôtel de Ville</td><td>The two ends of the route decision. The node nearest to each point is used.</td></tr>
+<tr><td><code>Rates</code></td><td>catalog.py</td><td>mean block 1,800 s, blocked share π = 0.10</td><td>μ = 1/1,800 s<sup>−1</sup>, λ = μπ/(1−π). Half-life 1,123 s (18.7 min). Assumptions.</td></tr>
+<tr><td><code>Detector</code></td><td>catalog.py</td><td>recall 0.95, ρ = 1.91 false boxes per km of carriageway</td><td>One look at a segment of length L. P(false "blocked") = 1 − e<sup>−ρL</sup>. From gate 2 at 45 m and <code>docs/FP_CARRIAGEWAY_RESULTS.md</code>.</td></tr>
+<tr><td><code>ROUTE_SPEED_MS</code>, <code>PENALTY_S</code></td><td>catalog.py</td><td>8.33 m/s (30 km/h), 600 s</td><td>Route cost in seconds. The penalty applies once per route that enters a blocked segment.</td></tr>
+<tr><td><code>N_UNCERTAIN</code>, <code>MAX_AGE_S</code></td><td>catalog.py</td><td>12, 7,200 s</td><td>Uncertain segments per world (drawn per seed), and the largest record age.</td></tr>
+<tr><td><code>STALE_DRIFT</code></td><td>monitor.py</td><td>0.5</td><td>A record is stale when P(blocked) has moved this share of the way from p0 to π (one half-life).</td></tr>
+<tr><td><code>RISK_S</code></td><td>monitor.py</td><td>30 s</td><td>A segment is at risk when one look lowers the expected route loss by this much (300 m of flight at 10 m/s).</td></tr>
 </table>
 
 <h3>drone-sim settings</h3>
@@ -279,6 +296,52 @@ v = H/2 + (z_vehicle - z_drone) / ground_m_per_px</code></pre>
 <tr><td>Simulated detector</td><td>Recall 0.95. 0.50 false vehicle boxes per frame with no placed vehicle.</td></tr>
 </table>
 
+<h3>Week 2: network, catalog, monitors</h3>
+<p>Week 2 has no gate. The numbers below describe the parts. They are not a test of the flight policy.</p>
+<h4>Street network</h4>
+<p><code>scripts/build_network.py</code> makes the network from <code>data/osm_roads.json</code>. It does these steps:</p>
+<ol>
+  <li>Keep primary, secondary and tertiary streets.</li>
+  <li>Merge intersections closer than 20 m into one node.</li>
+  <li>Keep one segment per node pair (the shorter).</li>
+  <li>Remove dead ends. No simple route from A to B uses them.</li>
+  <li>Join the two segments at each node that touches only two segments.</li>
+  <li>Keep the largest connected part.</li>
+</ol>
+<p>The result has 15 nodes, 23 segments and 140 simple routes from A to B. The limits of exact inference are 24 nodes, 40 segments and 256 routes. Primary and secondary streets alone give only 4 routes. All streets with residential streets give 59 nodes.</p>
+<figure>
+  <img src="images/network.jpg" width="600" style="max-width:100%;height:auto" alt="Orthophoto of Ile de la Cite with 23 orange street segments labelled s00 to s22. A red dot A is at Place Saint-Michel on the left bank. A red dot B is at the Hotel de Ville on the right bank.">
+  <figcaption>Figure 6. The network on the orthophoto. Each route from A to B crosses the river by Pont Neuf (<code>s09</code>), Pont Saint-Michel and Pont au Change (<code>s13</code>), or Petit-Pont and Pont Notre-Dame (<code>s17</code>).</figcaption>
+</figure>
+<h4>Catalog</h4>
+<p>Each world has 12 uncertain segments, drawn per seed. The other 11 segments are known open. Each uncertain segment has one record: p0 and the time of the last pass. p0 is P(blocked) right after that pass. A block arrives at rate λ and clears at rate μ, with exponential waiting times (<dfn>memoryless</dfn>). At record age t:</p>
+<pre><code>p(t) = π + (p0 − π) · e^(−(λ+μ)·t),   π = λ / (λ+μ)
+half-life = ln 2 / (λ+μ) = 1,123 s</code></pre>
+<p>To sample a world, the code does these steps for each uncertain segment:</p>
+<ol>
+  <li>Draw the age from 0 to 7,200 s.</li>
+  <li>Draw the state at the last pass with P(blocked) = π.</li>
+  <li>Draw the detector report from that state.</li>
+  <li>Set p0 to the posterior of the report.</li>
+  <li>Draw the state now from the two-state chain over the age.</li>
+</ol>
+<p>The catalog is calibrated: P(blocked now | record) = p(t). A test checks this on 400 seeds.</p>
+<p>The detector model counts false vehicle boxes on the carriageway only: within 4.0 m of a street centreline. The protocol is <code>docs/FP_CARRIAGEWAY.md</code>, written before the count. On 32 empty frames at 45 m, 4 of 21 false boxes were on the carriageway: ρ = 1.91 per km (95 % interval 0.52 – 4.89). A look at an open segment of length L gives a false "blocked" report with P = 1 − e<sup>−ρL</sup>: 0.05 for the shortest segment (26 m), 0.34 for the mean (220 m) and 0.67 for the longest (578 m).</p>
+<h4>Monitors</h4>
+<ul>
+  <li>The <dfn>stale monitor</dfn> flags a record when P(blocked) has moved half the way from p0 to π. Under the memoryless model this is an age test: one half-life. It does not look at the route.</li>
+  <li>The <dfn>decision-risk monitor</dfn> flags a segment when one detector look lowers the expected route loss by 30 s or more. This is the <dfn>value of a look</dfn>, computed exactly over all 2<sup>12</sup> worlds. A test checks it against <code>Belief.value</code> of inquisitive-map.</li>
+</ul>
+<p>Each monitor tick gives the flagged set, plus <code>enter</code> and <code>exit</code> events. These follow geo-ontology (GEO-ONTOLOGY.md, A33). The stale crossing time is closed-form. The risk crossing time comes from a forward scan in 60 s steps, then bisection to 1 s.</p>
+<table>
+<tr><th>Detector (200 seeds, catalog time 0)</th><th>Stale records</th><th>At-risk segments</th><th>Worlds with one or more at risk</th><th>Largest value of a look, median</th><th>Largest value of a look, 90th percentile</th></tr>
+<tr><td>False boxes per frame (first model, replaced)</td><td class="n">10.12</td><td class="n">0.06</td><td class="n">0.055</td><td class="n">12.2 s</td><td class="n">28.0 s</td></tr>
+<tr><td><strong>False boxes on the carriageway (used)</strong></td><td class="n">10.12</td><td class="n">0.245</td><td class="n">0.22</td><td class="n">19.6 s</td><td class="n">35.8 s</td></tr>
+<tr><td>No false positives (recall 0.95)</td><td class="n">10.12</td><td class="n">1.24</td><td class="n">0.72</td><td class="n">37.5 s</td><td class="n">47.1 s</td></tr>
+<tr><td>Perfect</td><td class="n">10.12</td><td class="n">1.29</td><td class="n">0.72</td><td class="n">39.0 s</td><td class="n">49.5 s</td></tr>
+</table>
+<p>About 10 of 12 records are stale, but few segments are worth a look. With the carriageway detector, the largest value of one look is 19.6 s at the median. That is 196 m of flight. The false rate controls this result. Source: <code>results/w2-monitors/summary.json</code>.</p>
+
 <h2 id="troubleshooting">8. Troubleshooting</h2>
 <table>
 <tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
@@ -288,6 +351,7 @@ v = H/2 + (z_vehicle - z_drone) / ground_m_per_px</code></pre>
 <tr><td><code>manifest_D.json exists; move it away to capture phase D again</code></td><td>A manifest for this phase already exists.</td><td>Move the manifest to another folder only if you must capture again.</td></tr>
 <tr><td><code>... sha256 ..., but the gate used ...</code> (gate_score.py)</td><td>The weights file is not the registered file.</td><td>Remove the file from the repository root. Run the script again to download it.</td></tr>
 <tr><td><code>IGN served different pixels than the pinned scene</code></td><td>IGN published a new photo. The script wrote nothing.</td><td>Keep the old <code>data/cite_ortho.tif</code>. To adopt the new photo, set <code>PIXELS_SHA256</code> and note it in the README.</td></tr>
+<tr><td><code>... inquisitive_core.py does not match the pinned SHA-256</code></td><td>The copied core changed.</td><td>Restore the file from Git. Do not edit the copy or the pin.</td></tr>
 <tr><td><code>FAIL kenney-truck-red.glb ...</code> then <code>deleted</code></td><td>The download is not the pinned file.</td><td>Run <code>fetch_models.py</code> again. If it fails again, the upstream file changed.</td></tr>
 <tr><td>Commands go to a random tab, or flights abort</td><td>More than one simulator tab is open.</td><td>Close all tabs except one.</td></tr>
 </table>
@@ -301,10 +365,13 @@ v = H/2 + (z_vehicle - z_drone) / ground_m_per_px</code></pre>
   <li>The aerial photo contains real cars. The protocol counts detections of those cars as false positives.</li>
   <li>There is no ordinary sedan model. Car Concept is a sports car.</li>
   <li>The scene is flat. Central Paris is almost flat.</li>
+  <li>The network treats every street as two-way. 307 of the 338 OSM ways in the scene are one-way.</li>
+  <li>The network has primary, secondary and tertiary streets only, merged at 20 m. It is not the full street grid.</li>
+  <li>Block durations are memoryless and segments are independent. Rates do not change with the time of day. Real streets break all three.</li>
+  <li>The false-box rate on the carriageway comes from 4 boxes. Its 95 % interval spans a factor of 9.</li>
 </ul>
 <h3>Next steps</h3>
 <ol>
-  <li>Week 2: make the street network (40 segments or fewer, 12 uncertain), the catalog with record ages, and the monitors.</li>
   <li>Week 3: write <code>docs/PREREG.md</code>, then run the flight policy against catalog-only, lawnmower, uncertainty-first and random on 1,000 paired seeds. Include a sweep with recall below 0.95.</li>
   <li>Week 4: record one demo run with the real detector.</li>
   <li>Week 5: write the blog post.</li>
@@ -319,12 +386,19 @@ v = H/2 + (z_vehicle - z_drone) / ground_m_per_px</code></pre>
 <tr><td><code>scripts/check_models.py</code></td><td><code>[OUT_DIR] [MCP_URL]</code>. Defaults: <code>results/w1-models</code>, <code>http://127.0.0.1:9017/mcp/</code>.</td></tr>
 <tr><td><code>scripts/gate_capture.py</code></td><td><code>PHASE</code> (A, B, C or D). <code>--model ID</code>: required for B and D, not allowed for A and C. <code>--url URL</code>: default <code>http://127.0.0.1:9017/mcp/</code>.</td></tr>
 <tr><td><code>scripts/gate_score.py</code></td><td><code>PHASE</code> (A, B, C or D). <code>--score-only</code>: score the saved detections, without the detector.</td></tr>
+<tr><td><code>scripts/build_network.py</code></td><td><code>--check</code>: compare the build with <code>data/network.json</code>. Exit code 1 if different.</td></tr>
+<tr><td><code>scripts/fp_carriageway.py</code></td><td>None. Writes <code>results/w2-fp/summary.json</code>.</td></tr>
+<tr><td><code>scripts/monitor_report.py</code></td><td><code>--seeds N</code>: number of sampled catalogs. Default 200.</td></tr>
 </table>
 
 <h3>Files</h3>
 <table>
 <tr><th>Path</th><th>Content</th><th>In Git</th></tr>
 <tr><td><code>data/osm_roads.json</code></td><td>OSM streets of the scene, downloaded 2026-11-28</td><td>Yes</td></tr>
+<tr><td><code>data/network.json</code></td><td>Street network: nodes, segments with length and geometry, A and B</td><td>Yes</td></tr>
+<tr><td><code>results/w2-fp/summary.json</code></td><td>False boxes on the carriageway: counts, rate, interval, per frame</td><td>Yes</td></tr>
+<tr><td><code>docs/FP_CARRIAGEWAY.md</code>, <code>docs/FP_CARRIAGEWAY_RESULTS.md</code></td><td>Carriageway protocol and result</td><td>Yes</td></tr>
+<tr><td><code>results/w2-monitors/summary.json</code></td><td>Monitor description on 200 catalogs, plus one timeline</td><td>Yes</td></tr>
 <tr><td><code>data/cite_ortho.tif</code></td><td>Orthophoto, 5677 × 4731 px, JPEG-compressed GeoTIFF</td><td>No</td></tr>
 <tr><td><code>models/</code></td><td>Vehicle models (see <code>MODELS.md</code>)</td><td>No</td></tr>
 <tr><td><code>yolo26m.pt</code>, <code>yolo26m-obb.pt</code></td><td>Detector weights, in the repository root</td><td>No</td></tr>

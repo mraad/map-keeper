@@ -1,0 +1,234 @@
+{
+ "protocol": "docs/FP_CARRIAGEWAY.md",
+ "phases": [
+  "C",
+  "D"
+ ],
+ "altitude_m": 45,
+ "frames": 32,
+ "vehicle_boxes": 21,
+ "street_m_in_view": 2094.5,
+ "affine_max_residual_m": 0.007,
+ "registered": {
+  "half_width_m": 4.0,
+  "boxes": 4,
+  "per_km": 1.91,
+  "per_km_ci95": [
+   0.52,
+   4.89
+  ],
+  "rho_per_m": 0.0019097459339000944
+ },
+ "sensitivity": {
+  "3.0m": {
+   "boxes": 4,
+   "per_km": 1.91,
+   "per_km_ci95": [
+    0.52,
+    4.89
+   ]
+  },
+  "6.0m": {
+   "boxes": 7,
+   "per_km": 3.342,
+   "per_km_ci95": [
+    1.344,
+    6.886
+   ]
+  }
+ },
+ "per_frame": [
+  {
+   "file": "C00_45m_empty.jpg",
+   "boxes": 1,
+   "on_carriageway_4m": 1,
+   "street_m": 64.3
+  },
+  {
+   "file": "C08_45m_empty.jpg",
+   "boxes": 0,
+   "on_carriageway_4m": 0,
+   "street_m": 117.7
+  },
+  {
+   "file": "C03_45m_empty.jpg",
+   "boxes": 0,
+   "on_carriageway_4m": 0,
+   "street_m": 62.4
+  },
+  {
+   "file": "C11_45m_empty.jpg",
+   "boxes": 1,
+   "on_carriageway_4m": 1,
+   "street_m": 82.5
+  },
+  {
+   "file": "C01_45m_empty.jpg",
+   "boxes": 1,
+   "on_carriageway_4m": 1,
+   "street_m": 136.5
+  },
+  {
+   "file": "C09_45m_empty.jpg",
+   "boxes": 0,
+   "on_carriageway_4m": 0,
+   "street_m": 127.8
+  },
+  {
+   "file": "C04_45m_empty.jpg",
+   "boxes": 0,
+   "on_carriageway_4m": 0,
+   "street_m": 0.0
+  },
+  {
+   "file": "C10_45m_empty.jpg",
+   "boxes": 6,
+   "on_carriageway_4m": 0,
+   "street_m": 0.0
+  },
+  {
+   "file": "C05_45m_empty.jpg",
+   "boxes": 0,
+   "on_carriageway_4m": 0,
+   "street_m": 0.0
+  },
+  {
+   "file": "C07_45m_empty.jpg",
+   "boxes": 2,
+   "on_carriageway_4m": 0,
+   "street_m": 0.0
+  },
+  {
+   "file": "C06_45m_empty.jpg",
+   "boxes": 0,
+   "on_carriageway_4m": 0,
+   "street_m": 60.1
+  },
+  {
+   "file": "C02_45m_empty.jpg",
+   "boxes": 0,
+   "on_carriageway_4m": 0,
+   "street_m": 0.0
+  },
+  {
+   "file": "D00_45m_empty.jpg",
+   "boxes": 0,
+   "on_carriageway_4m": 0,
+   "street_m": 188.8
+  },
+  {
+   "file": "D04_45m_empty.jpg",
+   "boxes": 0,
+   "on_carriageway_4m": 0,
+   "street_m": 0.0
+  },
+  {
+   "file": "D05_45m_empty.jpg",
+   "boxes": 0,
+   "on_carriageway_4m": 0,
+   "street_m": 94.3
+  },
+  {
+   "file": "D01_45m_empty.jpg",
+   "boxes": 0,
+   "on_carriageway_4m": 0,
+   "street_m": 55.4
+  },
+  {
+   "file": "D13_45m_empty.jpg",
+   "boxes": 0,
+   "on_carriageway_4m": 0,
+   "street_m": 156.5
+  },
+  {
+   "file": "D12_45m_empty.jpg",
+   "boxes": 0,
+   "on_carriageway_4m": 0,
+   "street_m": 56.1
+  },
+  {
+   "file": "D14_45m_empty.jpg",
+   "boxes": 0,
+   "on_carriageway_4m": 0,
+   "street_m": 154.0
+  },
+  {
+   "file": "D11_45m_empty.jpg",
+   "boxes": 0,
+   "on_carriageway_4m": 0,
+   "street_m": 0.0
+  },
+  {
+   "file": "D03_45m_empty.jpg",
+   "boxes": 0,
+   "on_carriageway_4m": 0,
+   "street_m": 0.0
+  },
+  {
+   "file": "D08_45m_empty.jpg",
+   "boxes": 0,
+   "on_carriageway_4m": 0,
+   "street_m": 62.3
+  },
+  {
+   "file": "D19_45m_empty.jpg",
+   "boxes": 1,
+   "on_carriageway_4m": 0,
+   "street_m": 0.0
+  },
+  {
+   "file": "D07_45m_empty.jpg",
+   "boxes": 1,
+   "on_carriageway_4m": 0,
+   "street_m": 126.2
+  },
+  {
+   "file": "D06_45m_empty.jpg",
+   "boxes": 0,
+   "on_carriageway_4m": 0,
+   "street_m": 131.6
+  },
+  {
+   "file": "D15_45m_empty.jpg",
+   "boxes": 0,
+   "on_carriageway_4m": 0,
+   "street_m": 142.7
+  },
+  {
+   "file": "D02_45m_empty.jpg",
+   "boxes": 0,
+   "on_carriageway_4m": 0,
+   "street_m": 56.7
+  },
+  {
+   "file": "D16_45m_empty.jpg",
+   "boxes": 5,
+   "on_carriageway_4m": 0,
+   "street_m": 0.0
+  },
+  {
+   "file": "D17_45m_empty.jpg",
+   "boxes": 1,
+   "on_carriageway_4m": 0,
+   "street_m": 101.8
+  },
+  {
+   "file": "D09_45m_empty.jpg",
+   "boxes": 1,
+   "on_carriageway_4m": 0,
+   "street_m": 2.5
+  },
+  {
+   "file": "D18_45m_empty.jpg",
+   "boxes": 1,
+   "on_carriageway_4m": 1,
+   "street_m": 57.4
+  },
+  {
+   "file": "D10_45m_empty.jpg",
+   "boxes": 0,
+   "on_carriageway_4m": 0,
+   "street_m": 57.0
+  }
+ ]
+}

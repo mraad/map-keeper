@@ -1,5 +1,6 @@
 data/*
 !data/osm_roads.json
+!data/network.json
 models/
 __pycache__/
 .DS_Store
