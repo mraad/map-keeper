@@ -16,13 +16,12 @@ import gate_score  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from map_keeper.catalog import HALF_WIDTH_M  # noqa: E402
+from map_keeper.catalog import ALTITUDE_M, HALF_WIDTH_M  # noqa: E402
 from map_keeper.geo import box_ground, line_dist  # noqa: E402
 
 GATE = ROOT / "results" / "w1-gate"
 OUT = ROOT / "results" / "w2-fp" / "summary.json"
 PHASES = ("C", "D")
-ALTITUDE = 45
 SENSITIVITY_M = (3.0, 6.0)  # reported, not used
 STEP_M = 0.5
 
@@ -91,7 +90,7 @@ def main() -> None:
         boxes = json.loads((GATE / f"detections_{phase}.json").read_text())["frames"]
         for f in manifest["frames"]:
             pairs += [(o["lat"], o["lon"], o["x"], o["z"]) for o in f["objects"]]
-            if f["kind"] == "empty" and f["altitude_nominal_m"] == ALTITUDE:
+            if f["kind"] == "empty" and f["altitude_nominal_m"] == ALTITUDE_M:
                 frames.append((phase, f, [b for b in boxes[f["file"]]
                                           if b["name"] in gate_score.VEHICLE and b["conf"] >= gate_score.CONF_GATE]))
     to_xz = affine_fit(pairs)
@@ -125,7 +124,7 @@ def main() -> None:
     k = on[HALF_WIDTH_M]
     rho = (k if k else poisson_ci(0)[1]) / metres
     summary = {
-        "protocol": "docs/FP_CARRIAGEWAY.md", "phases": list(PHASES), "altitude_m": ALTITUDE,
+        "protocol": "docs/FP_CARRIAGEWAY.md", "phases": list(PHASES), "altitude_m": ALTITUDE_M,
         "frames": len(frames), "vehicle_boxes": n_boxes, "street_m_in_view": round(metres, 1),
         "affine_max_residual_m": round(residual, 3),
         "registered": {"half_width_m": HALF_WIDTH_M, **rate(k), "rho_per_m": rho},

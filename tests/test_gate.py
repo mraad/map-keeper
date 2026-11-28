@@ -12,7 +12,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 GATE = ROOT / "results" / "w1-gate"
 # The Ile de la Cite scene, as drone-sim's get_extent reports it for data/cite_ortho.tif.
-BOUNDS = {"min_lon": 2.3385, "min_lat": 48.8505, "max_lon": 2.354, "max_lat": 48.859}
+sys.path.insert(0, str(ROOT))
+from map_keeper.geo import BOUNDS  # noqa: E402
 
 
 def load(name: str):
@@ -66,6 +67,47 @@ class Scoring(unittest.TestCase):
         self.assertAlmostEqual(low, 0.8630, places=4)
         self.assertAlmostEqual(high, 0.9829, places=4)
 
+
+
+class PageContinuity(unittest.TestCase):
+    """gate_capture.Sim stops when a call lands on a reloaded page (the planted objects are gone)."""
+
+    class FakeClient:
+        def __init__(self, clocks):
+            self.clocks = iter(clocks)  # the page clock that each get_state reports
+
+        async def call_tool(self, tool, kw):
+            data = ({"connected": True, "telemetry": {"t": next(self.clocks)}} if tool == "get_state"
+                    else {"status": "completed"})
+            return type("Result", (), {"data": data})()
+
+    def run_calls(self, clocks, walls):
+        """clocks: page clock per get_state; walls: time.monotonic() at each reading."""
+        import asyncio
+        from types import SimpleNamespace
+        from unittest import mock
+
+        async def go():
+            sim = capture.Sim(self.FakeClient(clocks))
+            await sim.start()
+            for _ in range(len(clocks) - 1):
+                await sim.call("goto")
+        clock = iter(walls)  # only gate_capture's clock: asyncio keeps the real one
+        with mock.patch.object(capture, "time", SimpleNamespace(monotonic=lambda: next(clock))):
+            asyncio.run(go())
+
+    def test_same_page_passes(self):
+        self.run_calls([100.0, 340.0, 341.0], walls=[0.0, 240.0, 241.5])
+
+    def test_early_reload_stops(self):
+        # start at t=5; the page reloads 10 s later and reports t=2 two seconds after that
+        with self.assertRaises(SystemExit):
+            self.run_calls([5.0, 2.0], walls=[0.0, 12.0])
+
+    def test_reload_during_a_long_call_stops(self):
+        # t=100 before a 240 s goto; the page reloaded 10 s in, so it reads 230, not about 340
+        with self.assertRaises(SystemExit):
+            self.run_calls([100.0, 230.0], walls=[0.0, 240.0])
 
 if __name__ == "__main__":
     unittest.main()

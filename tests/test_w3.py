@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from map_keeper.catalog import Rates, load_core, load_network, p_blocked, renewal_states, sample, scenario  # noqa: E402
-from map_keeper.evaluate import (BUDGET_S, FLIGHT_MS, TOUR, Config, Flight, decision_aware,  # noqa: E402
-                                 make_world, next_look, run_seed, tour, uniform)
+from map_keeper.evaluate import (BUDGET_S, FLIGHT_MS, POLICIES, TOUR, Config, Flight,  # noqa: E402
+                                 decision_aware, make_world, next_look, run_seed, summarise, tour, uniform)
 
 NET = load_network()
 CORE = load_core()
@@ -63,6 +63,22 @@ class Posterior(unittest.TestCase):
 
     def test_run_seed_is_deterministic(self):
         self.assertEqual(run_seed(NET, 4, Config()), run_seed(NET, 4, Config()))
+
+
+class Gate(unittest.TestCase):
+    def test_summarise_paired_difference(self):
+        # lawnmower - decision-aware = 10, 12, 14: mean 12, sd 2, SE 2/sqrt(3) = 1.155 -> passes (12 > 2.31).
+        # catalog-only - decision-aware = 1, -1, 0: mean 0 -> does not pass.
+        base = {"route_s": 100.0, "flight_s": 0.0, "penalty_s": 0.0, "blocked": False, "looks": 0}
+        rows = []
+        for da, lm, co in ((200.0, 210.0, 201.0), (300.0, 312.0, 299.0), (400.0, 414.0, 400.0)):
+            row = {p: {**base, "loss": da} for p in POLICIES}
+            row["lawnmower"]["loss"], row["catalog_only"]["loss"] = lm, co
+            rows.append(row)
+        out = summarise(rows)["policies"]
+        self.assertEqual(out["lawnmower"]["minus_decision_aware"], {"mean": 12.0, "se": 1.155, "passes_2se": True})
+        self.assertEqual(out["catalog_only"]["minus_decision_aware"], {"mean": 0.0, "se": 0.577, "passes_2se": False})
+        self.assertEqual(out["decision_aware"]["loss"], {"mean": 300.0, "se": 57.735})
 
 
 class Arms(unittest.TestCase):

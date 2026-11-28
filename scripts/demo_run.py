@@ -24,6 +24,7 @@ import base64
 import json
 import math
 import random
+import shutil
 import sys
 from pathlib import Path
 
@@ -34,12 +35,11 @@ from fastmcp import Client  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from map_keeper.catalog import HALF_WIDTH_M, load_network  # noqa: E402
+from map_keeper.catalog import ALTITUDE_M, HALF_WIDTH_M, load_network  # noqa: E402
 from map_keeper.evaluate import Config, Flight, make_world, next_look  # noqa: E402
 from map_keeper.geo import M_LON, box_ground, line_dist, offset, to_xy  # noqa: E402
 
 OUT = ROOT / "results" / "w4-demo"
-ALTITUDE_M = 45
 FRAME_STEP_M = 40.0  # a 45 m nadir frame covers 92 m x 52 m of ground
 MODEL = "car-concept"
 
@@ -85,20 +85,16 @@ async def main() -> None:
     world = make_world(network, args.seed, Config())
     flight, segs = Flight(world), world.segs
     frames_dir = OUT / "frames"
-    frames_dir.mkdir(parents=True, exist_ok=True)
+    # A stopped run must not leave an old run.json pointing at removed or mixed frames.
+    (OUT / "run.json").unlink(missing_ok=True)
+    shutil.rmtree(frames_dir, ignore_errors=True)  # frames of an earlier run (maybe another seed) would mix in
+    frames_dir.mkdir(parents=True)
     predict, detector_info = gate_score.predictor(gate_score.GATE2)
 
     async with Client(args.url) as c:
-        async def call(tool: str, **kw) -> dict:
-            return (await c.call_tool(tool, kw)).data
-
-        for _ in range(90):
-            state = await call("get_state")
-            if state["connected"] and state["telemetry"]:
-                break
-            await asyncio.sleep(1)
-        else:
-            raise SystemExit("no drone connected")
+        sim = gate_capture.Sim(c)  # waits out link drops; stops if the page restarted (cars lost)
+        await sim.start()
+        call = sim.call
         await call("remove_object")
 
         rng = random.Random(f"demo-{args.seed}")
@@ -128,7 +124,7 @@ async def main() -> None:
                 else:
                     raise SystemExit(f"goto failed: {r}")
                 await asyncio.sleep(1.0)  # settle
-                image, meta = (await c.call_tool("capture_frame", {"width": 1280, "height": 720})).content
+                image, meta = (await sim.call_raw("capture_frame", width=1280, height=720)).content
                 m = json.loads(meta.text)
                 name = f"step{len(steps):02d}_{s}_{flight.looks.get(s, 0)}_{i:02d}.jpg"
                 (frames_dir / name).write_bytes(base64.b64decode(image.data))
@@ -153,7 +149,7 @@ async def main() -> None:
                   f"{'blocked' if report else 'open'}; P(blocked) = {steps[-1]['p_blocked_after'][s]}", flush=True)
 
     result, route, catalog_route = flight.result(), flight.route(), Flight(world).route()
-    run = {"seed": args.seed, "detector": detector_info, "altitude_m": ALTITUDE_M, "frame_step_m": FRAME_STEP_M,
+    run = {"seed": args.seed, "link_drops": sim.link_drops, "detector": detector_info, "altitude_m": ALTITUDE_M, "frame_step_m": FRAME_STEP_M,
            "half_width_m": HALF_WIDTH_M, "truth": world.truth, "prior_p_blocked": prior, "vehicles": placed,
            "steps": steps, "track_xy": track, "route": list(route), "catalog_route": list(catalog_route),
            "result": result, "catalog_only": Flight(world).result()}
