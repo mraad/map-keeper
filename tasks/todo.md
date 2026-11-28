@@ -32,17 +32,16 @@ https://claude.ai/artifact/Lrvw7wkvUj7uiJTHy4bYKV
 
 ## W3 (14 – 20 Dec): registration, policy, evaluation
 
-- [ ] `docs/PREREG.md` before any score: gates, seeds, lambda, mu, loss units
-      (30 km/h route, 10 m/s flight, 600 s blocked-segment penalty)
-- [ ] Policy: value of information per flight metre; calls inquisitive-map `Belief` read-only
-      (never edit `inquisitive_map/core.py`: pinned by recursive-improvement-lab)
-- [ ] Main gate: decision-aware loss < lawnmower by > 2 SE, 1,000 paired seeds, same flight budget.
-      Policies: decision-aware, catalog-only, lawnmower, uncertainty-first, random
-- [ ] Wrong-rate arm: true half-life 2x the catalog's, 1,000 paired seeds
-- [ ] Wrong-shape arm: true block durations Weibull shape 0.5, same mean; catalog stays memoryless; 1,000 paired seeds
-- [ ] Sensitivity: penalty and flight price x0.5 – x4, 200 seeds per cell
-- [ ] Sensitivity: detector recall below the gate-2 value (0.95 is a second-attempt, one-model estimate)
-- [ ] Keep the result whichever policy wins
+- [x] `docs/PREREG.md` committed (`40ac96f`) before any policy code or registered seed
+- [x] Policy: value of one look per flight second, stop when no look pays (`map_keeper/evaluate.py`,
+      evaluator committed `ffb1f55` before the registered runs)
+- [x] Main gate: **PASSED**, lawnmower - decision-aware = 663.1 s (SE 5.0). Almost all flight time: the
+      budget is full coverage. Decision-aware - catalog-only = -8.8 s (SE 2.9): flying a little pays, a little
+- [x] Wrong-rate arm: pass (664.4 s, SE 4.2); vs catalog-only 12.9 s (SE 3.1)
+- [x] Wrong-shape arm: pass (668.7 s, SE 4.5); vs catalog-only 12.6 s (SE 3.1)
+- [x] Sensitivity: 16 penalty x price cells, 9 recall x rho cells; all pass the gate; the value over
+      catalog-only grows with the penalty (about 0 at 300 s, about 100 s at 2,400 s)
+- [x] Result kept: `docs/RESULTS_W3.md`, `results/w3/`
 
 ## W4 (21 – 27 Dec): demo
 

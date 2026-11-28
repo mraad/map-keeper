@@ -33,7 +33,7 @@
 <body>
 
 <h1>map-keeper</h1>
-<p class="meta">Last updated: 2026-11-28. Status: weeks 1 and 2 of 5 complete. The main experiment has not run.</p>
+<p class="meta">Last updated: 2026-11-28. Status: weeks 1 to 3 of 5 complete. The registered evaluation has run.</p>
 
 <nav>
 <h2 id="contents">Contents</h2>
@@ -56,7 +56,7 @@
 <p>A map catalog keeps one record for each street segment. A <dfn>segment</dfn> is one street between two intersections. The record says that the segment is open or blocked. Records get old, and stopped vehicles block segments.</p>
 <p>The planned claim: a drone that selects segments by decision value per flight metre keeps a route decision correct at a lower total cost than full coverage. Full coverage is a fixed back-and-forth pattern over all segments (<dfn>lawnmower</dfn>).</p>
 <p>The project runs in a simulator, on real Paris streets, with planted vehicles. The simulator knows where each vehicle is, so the truth is exact.</p>
-<p>Week 1 built the sensor. It made the scene, selected the vehicle models, and tested whether a detector finds planted vehicles in drone frames. Week 2 built the street network, the catalog and the monitors. Weeks 3 to 5 add the flight policy, the evaluation, a demo and a blog post. See <code>tasks/todo.md</code>.</p>
+<p>Week 1 built the sensor. It made the scene, selected the vehicle models, and tested whether a detector finds planted vehicles in drone frames. Week 2 built the street network, the catalog and the monitors. Week 3 ran the registered evaluation. Weeks 4 and 5 add a demo and a blog post. See <code>tasks/todo.md</code>.</p>
 
 <h2 id="architecture">2. Architecture</h2>
 <p>map-keeper is a set of standalone Python scripts. The scripts drive <a href="https://github.com/mraad/drone-sim">drone-sim</a> through its MCP endpoint. <dfn>MCP</dfn> (Model Context Protocol) is a JSON protocol for tool calls over HTTP.</p>
@@ -113,6 +113,8 @@
 <tr><td><code>scripts/fp_carriageway.py</code></td><td>Counts false vehicle boxes on the carriageway, from the saved gate-2 detections. Protocol <code>docs/FP_CARRIAGEWAY.md</code>.</td></tr>
 <tr><td><code>scripts/monitor_report.py</code></td><td>Describes the monitors on 200 sampled catalogs. Writes <code>results/w2-monitors/summary.json</code>.</td></tr>
 <tr><td><code>tests/test_w2.py</code></td><td>Checks the network, the ageing formulas, the calibration and the value of a look.</td></tr>
+<tr><td><code>map_keeper/evaluate.py</code>, <code>scripts/evaluate.py</code></td><td>Run the six flight policies on paired worlds, as registered in <code>docs/PREREG.md</code>. Write <code>results/w3/</code>.</td></tr>
+<tr><td><code>tests/test_w3.py</code></td><td>Checks the tour, the posterior against <code>Belief.update</code>, the stopping rule and the truth arms.</td></tr>
 <tr><td><code>map_keeper/inquisitive_core.py</code></td><td>Exact inference over all open/blocked worlds (<code>Belief</code>). An unchanged copy of <code>inquisitive_map/core.py</code> from inquisitive-map. <code>load_core()</code> checks its SHA-256.</td></tr>
 <tr><td>drone-sim</td><td>three.js flight simulator with a FastAPI and FastMCP backend. A browser tab renders the scene and is the drone.</td></tr>
 </table>
@@ -158,7 +160,7 @@ uv sync</code></pre></li>
   Each of the 6 lines starts with <code>ok</code>.</li>
   <li>Run the tests.
 <pre><code>uv run --with fastmcp --with numpy python -m unittest discover -s tests -v</code></pre>
-  The result is <code>Ran 15 tests</code> and <code>OK</code>.</li>
+  The result is <code>Ran 22 tests</code> and <code>OK</code>.</li>
 </ol>
 <p><code>data/cite_ortho.tif</code>, <code>models/</code> and the detector weights are not in Git. <code>gate_score.py</code> downloads the weights into the repository root at the first full run.</p>
 
@@ -342,6 +344,20 @@ half-life = ln 2 / (λ+μ) = 1,123 s</code></pre>
 </table>
 <p>About 10 of 12 records are stale, but few segments are worth a look. With the carriageway detector, the largest value of one look is 19.6 s at the median. That is 196 m of flight. The false rate controls this result. Source: <code>results/w2-monitors/summary.json</code>.</p>
 
+<h3>Week 3: registered evaluation</h3>
+<p>The protocol is <code>docs/PREREG.md</code>. It was committed before the policy code and before any registered seed. The full result is <code>docs/RESULTS_W3.md</code>.</p>
+<p>The drone starts at A. A <dfn>look</dfn> is one pass along a segment. The flight budget is 689.4 s, the full lawnmower tour over all 23 segments. The <dfn>decision-aware</dfn> policy looks at the segment with the largest value of a look per second of flight. It stops when no look is worth its flight time.</p>
+<table>
+<tr><th>Policy (main run, 1,000 paired seeds)</th><th>Total loss</th><th>Flight</th><th>Route enters a block</th><th>Looks</th><th>Policy − decision-aware</th></tr>
+<tr><td><strong>decision-aware</strong></td><td class="n">199.9 s</td><td class="n">5.9 s</td><td class="n">0.144</td><td class="n">0.59</td><td class="n">−</td></tr>
+<tr><td>catalog-only (no flight)</td><td class="n">208.7 s</td><td class="n">0.0 s</td><td class="n">0.173</td><td class="n">0</td><td class="n">8.8 s (SE 2.9)</td></tr>
+<tr><td>decision-aware, no stop</td><td class="n">751.0 s</td><td class="n">598.3 s</td><td class="n">0.081</td><td class="n">38.6</td><td class="n">551.2 s (SE 7.0)</td></tr>
+<tr><td>random</td><td class="n">821.5 s</td><td class="n">644.5 s</td><td class="n">0.108</td><td class="n">10.6</td><td class="n">621.6 s (SE 5.1)</td></tr>
+<tr><td>uncertainty-first</td><td class="n">822.9 s</td><td class="n">646.4 s</td><td class="n">0.107</td><td class="n">10.5</td><td class="n">623.0 s (SE 5.1)</td></tr>
+<tr><td>lawnmower</td><td class="n">863.0 s</td><td class="n">689.4 s</td><td class="n">0.102</td><td class="n">23</td><td class="n">663.1 s (SE 5.0)</td></tr>
+</table>
+<p>The main gate passed: lawnmower − decision-aware = 663.1 s, SE 5.0. Both registered arms and all 25 sensitivity cells also pass. The gap is almost all flight time, because the budget is full coverage. Against no flight, decision-aware is 8.8 s better (SE 2.9). This advantage stays with a wrong rate (12.9 s, SE 3.1) and a wrong shape (12.6 s, SE 3.1). It grows with the penalty: about 0 s at a 300 s penalty, about 100 s at 2,400 s.</p>
+
 <h2 id="troubleshooting">8. Troubleshooting</h2>
 <table>
 <tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
@@ -369,10 +385,11 @@ half-life = ln 2 / (λ+μ) = 1,123 s</code></pre>
   <li>The network has primary, secondary and tertiary streets only, merged at 20 m. It is not the full street grid.</li>
   <li>Block durations are memoryless and segments are independent. Rates do not change with the time of day. Real streets break all three.</li>
   <li>The false-box rate on the carriageway comes from 4 boxes. Its 95 % interval spans a factor of 9.</li>
+  <li>The registered gate compared against a full-coverage budget. It measured flight cost more than decision value. The comparison against catalog-only is the informative one.</li>
+  <li>The flight policy is myopic: it looks one step ahead.</li>
 </ul>
 <h3>Next steps</h3>
 <ol>
-  <li>Week 3: write <code>docs/PREREG.md</code>, then run the flight policy against catalog-only, lawnmower, uncertainty-first and random on 1,000 paired seeds. Include a sweep with recall below 0.95.</li>
   <li>Week 4: record one demo run with the real detector.</li>
   <li>Week 5: write the blog post.</li>
 </ol>
@@ -388,6 +405,7 @@ half-life = ln 2 / (λ+μ) = 1,123 s</code></pre>
 <tr><td><code>scripts/gate_score.py</code></td><td><code>PHASE</code> (A, B, C or D). <code>--score-only</code>: score the saved detections, without the detector.</td></tr>
 <tr><td><code>scripts/build_network.py</code></td><td><code>--check</code>: compare the build with <code>data/network.json</code>. Exit code 1 if different.</td></tr>
 <tr><td><code>scripts/fp_carriageway.py</code></td><td>None. Writes <code>results/w2-fp/summary.json</code>.</td></tr>
+<tr><td><code>scripts/evaluate.py</code></td><td><code>RUN ...</code>: one or more of <code>dev</code>, <code>main</code>, <code>wrong_rate</code>, <code>wrong_shape</code>, <code>sensitivity</code>.</td></tr>
 <tr><td><code>scripts/monitor_report.py</code></td><td><code>--seeds N</code>: number of sampled catalogs. Default 200.</td></tr>
 </table>
 
@@ -396,6 +414,8 @@ half-life = ln 2 / (λ+μ) = 1,123 s</code></pre>
 <tr><th>Path</th><th>Content</th><th>In Git</th></tr>
 <tr><td><code>data/osm_roads.json</code></td><td>OSM streets of the scene, downloaded 2026-11-28</td><td>Yes</td></tr>
 <tr><td><code>data/network.json</code></td><td>Street network: nodes, segments with length and geometry, A and B</td><td>Yes</td></tr>
+<tr><td><code>results/w3/&lt;run&gt;.json</code></td><td>Per-seed losses of the six policies, and the summary. <code>dev.json</code> is not part of the result.</td><td>Yes</td></tr>
+<tr><td><code>docs/PREREG.md</code>, <code>docs/RESULTS_W3.md</code></td><td>Week 3 protocol and result</td><td>Yes</td></tr>
 <tr><td><code>results/w2-fp/summary.json</code></td><td>False boxes on the carriageway: counts, rate, interval, per frame</td><td>Yes</td></tr>
 <tr><td><code>docs/FP_CARRIAGEWAY.md</code>, <code>docs/FP_CARRIAGEWAY_RESULTS.md</code></td><td>Carriageway protocol and result</td><td>Yes</td></tr>
 <tr><td><code>results/w2-monitors/summary.json</code></td><td>Monitor description on 200 catalogs, plus one timeline</td><td>Yes</td></tr>

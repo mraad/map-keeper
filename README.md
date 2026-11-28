@@ -4,8 +4,11 @@
 should keep a route decision correct at a lower total cost than full coverage. This project tests that
 claim in a simulator, on real streets with planted vehicles.
 
-Status (2026-11-28): weeks 1 and 2 of 5 done. Week 2 built the street network (15 nodes, 23 segments,
-140 routes from A to B), the ageing catalog and two monitors (`docs/index.html`, section 7).
+Status (2026-11-28): weeks 1 to 3 of 5 done. The registered gate passed: on 1,000 paired seeds the
+decision-aware drone's loss is 663 s (SE 5) below full coverage. That gap is almost all flight time.
+Against not flying at all, decision-aware is 8.8 s (SE 2.9) better: the stopping rule does most of the
+work (`docs/RESULTS_W3.md`, protocol `docs/PREREG.md`). Week 2 built the street network (15 nodes,
+23 segments, 140 routes from A to B), the ageing catalog and two monitors.
 Week 1: The detection gate passed on the second attempt: an aerial-trained
 detector (`yolo26m-obb.pt`, DOTAv1) finds 57 of 60 planted cars at 45 m (`docs/GATE2_W1_RESULTS.md`).
 The first attempt, with COCO weights, failed (`docs/GATE_W1_RESULTS.md`). The main experiment has not
@@ -32,6 +35,9 @@ run. Plan and progress: `tasks/todo.md`.
 | `map_keeper/monitor.py` | Week 2: stale and decision-risk monitors, crossing times, enter / exit events |
 | `scripts/fp_carriageway.py`, `docs/FP_CARRIAGEWAY*.md` | Week 2: false vehicle boxes on the carriageway, 1.91 per km (protocol written before the count) |
 | `scripts/monitor_report.py` | Week 2: describes the monitors on 200 sampled catalogs (`results/w2-monitors/`) |
+| `map_keeper/evaluate.py`, `scripts/evaluate.py` | Week 3: six flight policies on paired worlds; `results/w3/` |
+| `docs/PREREG.md`, `docs/RESULTS_W3.md` | Week 3 pre-registration (committed before any score) and results |
+| `tests/test_w3.py` | Tour, posterior equals `Belief.update`, stopping rule, truth arms |
 | `tests/test_w2.py` | Network reproduces, ageing formulas, calibration, value of a look equals inquisitive-map's `Belief.value` |
 
 `data/cite_ortho.tif`, `models/` and the detector weights are not in Git. The scripts rebuild or download them,
