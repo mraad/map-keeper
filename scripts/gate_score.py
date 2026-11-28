@@ -9,8 +9,6 @@ Usage: scripts/gate_score.py A            run YOLO on the phase frames, then sco
        scripts/gate_score.py A --score-only   score saved detections again (no YOLO)
 Writes results/w1-gate/detections_<phase>.json and summary_<phase>.json.
 """
-from __future__ import annotations
-
 import argparse
 import json
 import math
@@ -18,8 +16,8 @@ from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "results" / "w1-gate"
 # phase: (weights, image size). Gate 1 = COCO boxes; gate 2 = DOTAv1 oriented boxes.
-DETECTOR = {"A": ("yolo26m.pt", 1280), "B": ("yolo26m.pt", 1280),
-            "C": ("yolo26m-obb.pt", 1024), "D": ("yolo26m-obb.pt", 1024)}
+GATE1, GATE2 = ("yolo26m.pt", 1280), ("yolo26m-obb.pt", 1024)
+DETECTOR = {"A": GATE1, "B": GATE1, "C": GATE2, "D": GATE2}
 CONF_GATE, CONF_KEEP = 0.25, 0.05
 VEHICLE = {"car", "bus", "truck", "small vehicle", "large vehicle"}  # class names, COCO and DOTA
 
@@ -27,11 +25,10 @@ VEHICLE = {"car", "bus", "truck", "small vehicle", "large vehicle"}  # class nam
 def detect(manifest: dict) -> dict:
     import torch
     import ultralytics
-    from ultralytics import YOLO
 
     device = "mps" if torch.backends.mps.is_available() else "cuda" if torch.cuda.is_available() else "cpu"
     weights, imgsz = DETECTOR[manifest["phase"]]
-    model = YOLO(weights)
+    model = ultralytics.YOLO(weights)
     frames = {}
     for rec in manifest["frames"]:
         result = model.predict(
@@ -117,7 +114,7 @@ def score(manifest: dict, detections: dict) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("phase", choices=tuple(DETECTOR))
+    ap.add_argument("phase", choices=DETECTOR)
     ap.add_argument("--score-only", action="store_true")
     args = ap.parse_args()
     manifest = json.loads((OUT / f"manifest_{args.phase}.json").read_text())
@@ -126,7 +123,7 @@ def main() -> None:
         det_path.write_text(json.dumps(detect(manifest)) + "\n")
     summary = score(manifest, json.loads(det_path.read_text()))
     (OUT / f"summary_{args.phase}.json").write_text(json.dumps(summary, indent=1) + "\n")
-    for alt, a in sorted(summary["by_altitude_m"].items(), key=lambda kv: int(kv[0])):
+    for alt, a in sorted(summary["by_altitude_m"].items()):
         models = ", ".join(f"{m} {k}/{n}" for m, (k, n) in sorted(a["by_model"].items()))
         print(
             f"{alt:>3} m  recall {a['detected']}/{a['placed']} = {a['recall']:.2f} "

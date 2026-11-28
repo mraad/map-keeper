@@ -5,8 +5,6 @@ Sources and licences are in MODELS.md. Each file is checked against a pinned
 SHA-256, so a changed upstream file fails loudly. `--inspect` prints what
 drone-sim's glTF loader needs to know: required extensions and external files.
 """
-from __future__ import annotations
-
 import hashlib
 import json
 import struct
@@ -40,9 +38,8 @@ OUT = Path(__file__).resolve().parent.parent / "models"
 
 
 def glb_json(data: bytes) -> dict:
-    magic, _version, _length = struct.unpack_from("<4sII", data, 0)
     chunk_len, chunk_type = struct.unpack_from("<I4s", data, 12)
-    if magic != b"glTF" or chunk_type != b"JSON":
+    if data[:4] != b"glTF" or chunk_type != b"JSON":
         raise SystemExit("not a binary glTF file")
     return json.loads(data[20:20 + chunk_len])
 

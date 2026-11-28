@@ -11,8 +11,6 @@ Usage: scripts/gate_capture.py A            selection phase (A or C): all models
        scripts/gate_capture.py B --model car-concept   gate phase (B or D): one model
 Writes results/w1-gate/frames/*.jpg and results/w1-gate/manifest_<phase>.json.
 """
-from __future__ import annotations
-
 import argparse
 import asyncio
 import base64
@@ -34,27 +32,31 @@ EDGE_M, APART_M = 80.0, 40.0
 M_LAT = 111_320.0
 
 
+def m_per_deg_lon(bounds: dict) -> float:
+    return M_LAT * math.cos(math.radians((bounds["min_lat"] + bounds["max_lat"]) / 2))
+
+
 def sample_sites(roads: dict, bounds: dict, seed: int, n: int, avoid: list[dict]) -> list[dict]:
     """Seeded points on OSM ways, in proportion to way length, with the local bearing."""
-    m_lon = M_LAT * math.cos(math.radians((bounds["min_lat"] + bounds["max_lat"]) / 2))
-    pieces = []  # (length_m, a, b) for every straight piece of every way, in file order
+    m_lon = m_per_deg_lon(bounds)
+    pieces = []  # (length_m, a, b, bearing_deg) for every straight piece of every way, in file order
     for way in roads["elements"]:
         if way["type"] != "way":
             continue
         for a, b in zip(way["geometry"], way["geometry"][1:]):
-            length = math.hypot((b["lon"] - a["lon"]) * m_lon, (b["lat"] - a["lat"]) * M_LAT)
+            east, north = (b["lon"] - a["lon"]) * m_lon, (b["lat"] - a["lat"]) * M_LAT
+            length = math.hypot(east, north)
             if length > 0:
-                pieces.append((length, a, b))
+                pieces.append((length, a, b, math.degrees(math.atan2(east, north)) % 360))
     rng = random.Random(seed)
     weights = [p[0] for p in pieces]
     sites: list[dict] = []
     for _ in range(100_000):
         if len(sites) == n:
             return sites
-        length, a, b = rng.choices(pieces, weights)[0]
+        _, a, b, bearing = rng.choices(pieces, weights)[0]
         t = rng.random()
         lat, lon = a["lat"] + t * (b["lat"] - a["lat"]), a["lon"] + t * (b["lon"] - a["lon"])
-        east, north = (b["lon"] - a["lon"]) * m_lon, (b["lat"] - a["lat"]) * M_LAT
         inside = (
             (lon - bounds["min_lon"]) * m_lon > EDGE_M and (bounds["max_lon"] - lon) * m_lon > EDGE_M
             and (lat - bounds["min_lat"]) * M_LAT > EDGE_M and (bounds["max_lat"] - lat) * M_LAT > EDGE_M
@@ -63,7 +65,7 @@ def sample_sites(roads: dict, bounds: dict, seed: int, n: int, avoid: list[dict]
             math.hypot((lon - s["lon"]) * m_lon, (lat - s["lat"]) * M_LAT) >= APART_M for s in sites + avoid
         )
         if inside and clear:
-            sites.append({"lat": lat, "lon": lon, "bearing_deg": math.degrees(math.atan2(east, north)) % 360})
+            sites.append({"lat": lat, "lon": lon, "bearing_deg": bearing})
     raise SystemExit("could not place the sites")
 
 
@@ -145,16 +147,18 @@ async def main() -> None:
 
         await wait_connected()
         bounds = (await call("get_extent"))["geographic"]
-        m_lon = M_LAT * math.cos(math.radians((bounds["min_lat"] + bounds["max_lat"]) / 2))
+        m_lon = m_per_deg_lon(bounds)
 
-        # each phase avoids the sites of all phases before it, in order A, B, C, D
+        # each phase avoids the sites of all phases before it, in order A, B, C, D;
+        # the loop stops at the requested phase, so `sites` is that phase's sites
         earlier: list[dict] = []
         for name, (seed, n) in PHASES.items():
             sites = sample_sites(roads, bounds, seed, n, avoid=earlier)
             if name == args.phase:
                 break
             earlier += sites
-        rng = random.Random(PHASES[args.phase][0])
+        seed = PHASES[args.phase][0]
+        rng = random.Random(seed)
         if args.phase in SELECTION:
             pool = [m for m in MODELS for _ in range(len(sites) * 3 // len(MODELS))]
             rng.shuffle(pool)
@@ -205,11 +209,12 @@ async def main() -> None:
             print(site["id"], "done", flush=True)
 
     manifest = {
-        "phase": args.phase, "seed": PHASES[args.phase][0], "model": args.model,
+        "phase": args.phase, "seed": seed, "model": args.model,
         "altitudes_m": ALTITUDES, "link_drops": link_drops, "sites": sites, "frames": records,
     }
     (OUT / f"manifest_{args.phase}.json").write_text(json.dumps(manifest, indent=1) + "\n")
     print(f"{len(records)} frames, {sum(len(s['vehicles']) for s in sites)} vehicles")
 
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())

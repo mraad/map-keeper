@@ -9,8 +9,6 @@ Writes data/cite_ortho.tif (EPSG:4326, JPEG-compressed GeoTIFF with overviews).
 Source: IGN Geoplateforme WMS, layer HR.ORTHOIMAGERY.ORTHOPHOTOS (Licence Ouverte 2.0).
 The scene is flat: drone-sim loads it with DRONE_SIM_BASEMAP only (no DEM).
 """
-from __future__ import annotations
-
 import io
 import math
 import sys
@@ -23,6 +21,7 @@ import rasterio
 from PIL import Image
 from rasterio.enums import Resampling
 from rasterio.transform import from_bounds
+from rasterio.windows import Window, bounds as window_bounds
 
 # West, south, east, north: the island, both river arms and the quays.
 BBOX = (2.3385, 48.8505, 2.3540, 48.8590)
@@ -69,14 +68,11 @@ def fetch(west: float, south: float, east: float, north: float, w: int, h: int) 
 def main() -> None:
     west, south, east, north = BBOX
     width, height = size_px(BBOX)
+    transform = from_bounds(west, south, east, north, width, height)
     mosaic = np.zeros((height, width, 3), np.uint8)
     for x0, x1 in splits(width):
         for y0, y1 in splits(height):
-            tile = fetch(
-                west + (east - west) * x0 / width, north - (north - south) * y1 / height,
-                west + (east - west) * x1 / width, north - (north - south) * y0 / height,
-                x1 - x0, y1 - y0,
-            )
+            tile = fetch(*window_bounds(Window(x0, y0, x1 - x0, y1 - y0), transform), x1 - x0, y1 - y0)
             mosaic[y0:y1, x0:x1] = tile
             print(f"tile x {x0}-{x1}, y {y0}-{y1}", file=sys.stderr)
     if (mosaic.max(axis=2) == 0).mean() > 0.01:
@@ -84,7 +80,7 @@ def main() -> None:
     OUT.parent.mkdir(exist_ok=True)
     profile = dict(
         driver="GTiff", width=width, height=height, count=3, dtype="uint8", crs="EPSG:4326",
-        transform=from_bounds(west, south, east, north, width, height),
+        transform=transform,
         tiled=True, blockxsize=512, blockysize=512, compress="JPEG", photometric="YCBCR", jpeg_quality=90,
     )
     with rasterio.open(OUT, "w", **profile) as dst:
