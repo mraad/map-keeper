@@ -73,20 +73,24 @@ class Flight:
     def fits(self, s: str) -> bool:
         return self.metres + self.look_cost_m(s) <= self.world.budget_m + 1e-9
 
-    def look(self, s: str) -> None:
+    def look(self, s: str, report_blocked: bool | None = None) -> bool:
+        """Fly one look at s and update the posterior. The report is simulated (paired by
+        SHA-256(seed, s, k)) unless given, e.g. by the real detector in the week-4 demo."""
         d, far = self.cost_m(s)
         length = self.world.segs[s]["length_m"]
         self.metres += d + length
         self.pos = self.world.xy[far]
         k = self.looks.get(s, 0)
         self.looks[s] = k + 1
-        blocked = self.world.truth.get(s, False)
-        report_blocked = uniform(self.world.seed, s, k) < self.world.cfg.detector.p_report_blocked(blocked, length)
+        if report_blocked is None:
+            blocked = self.world.truth.get(s, False)
+            report_blocked = uniform(self.world.seed, s, k) < self.world.cfg.detector.p_report_blocked(blocked, length)
         j = self.world.column.get(s)
         if j is not None:  # a known-open segment: the report cannot move the posterior
             lik = self.world.risk.lik_open[:, j]
             self.w = self.w * (1 - lik if report_blocked else lik)
             self.w = self.w / self.w.sum()
+        return report_blocked
 
     def p_blocked(self, s: str) -> float:
         return float(self.w[~self.world.risk.open[:, self.world.column[s]]].sum())
@@ -130,21 +134,27 @@ def make_world(network: dict, seed: int, cfg: Config, budget_m: float) -> World:
     return World(network, seed, cfg, records, truth, risk, budget_m)
 
 
+def next_look(f: Flight, stop: bool = True) -> str | None:
+    """Decision-aware choice: the largest value of a look per flight second; None to stop."""
+    values = f.world.risk.values_for(f.w)
+    best = None
+    for s in sorted(values):
+        if not f.fits(s):
+            continue
+        c = f.look_cost_m(s) / FLIGHT_MS * f.world.cfg.price
+        ratio = values[s] / c
+        if best is None or ratio > best[0]:
+            best = (ratio, s, values[s], c)
+    if best is None or best[2] <= 0 or (stop and best[2] <= best[3]):
+        return None
+    return best[1]
+
+
 def decision_aware(world: World, stop: bool = True) -> dict:
     f = Flight(world)
-    while True:
-        values = world.risk.values_for(f.w)
-        best = None
-        for s in sorted(values):
-            if not f.fits(s):
-                continue
-            c = f.look_cost_m(s) / FLIGHT_MS * world.cfg.price
-            ratio = values[s] / c
-            if best is None or ratio > best[0]:
-                best = (ratio, s, values[s], c)
-        if best is None or best[2] <= 0 or (stop and best[2] <= best[3]):
-            return f.result()
-        f.look(best[1])
+    while (s := next_look(f, stop)) is not None:
+        f.look(s)
+    return f.result()
 
 
 def lawnmower(world: World) -> dict:

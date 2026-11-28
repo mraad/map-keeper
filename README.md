@@ -4,7 +4,9 @@
 should keep a route decision correct at a lower total cost than full coverage. This project tests that
 claim in a simulator, on real streets with planted vehicles.
 
-Status (2026-11-28): weeks 1 to 3 of 5 done. The registered gate passed: on 1,000 paired seeds the
+Status (2026-11-28): weeks 1 to 4 of 5 done. Week 4 flew one world in drone-sim with the real detector
+and showed it in map-pane (`results/w4-demo/demo.mp4`): the drone finds the block on Quai Saint-Michel and
+the route moves to Pont Saint-Michel. Week 3: The registered gate passed: on 1,000 paired seeds the
 decision-aware drone's loss is 663 s (SE 5) below full coverage. That gap is almost all flight time.
 Against not flying at all, decision-aware is 8.8 s (SE 2.9) better: the stopping rule does most of the
 work (`docs/RESULTS_W3.md`, protocol `docs/PREREG.md`). Week 2 built the street network (15 nodes,
@@ -37,6 +39,7 @@ run. Plan and progress: `tasks/todo.md`.
 | `scripts/monitor_report.py` | Week 2: describes the monitors on 200 sampled catalogs (`results/w2-monitors/`) |
 | `map_keeper/evaluate.py`, `scripts/evaluate.py` | Week 3: six flight policies on paired worlds; `results/w3/` |
 | `docs/PREREG.md`, `docs/RESULTS_W3.md` | Week 3 pre-registration (committed before any score) and results |
+| `scripts/demo_run.py`, `demo_map.py`, `demo_video.py` | Week 4: live demo flight with YOLO, map-pane steps, video (`results/w4-demo/`) |
 | `tests/test_w3.py` | Tour, posterior equals `Belief.update`, stopping rule, truth arms |
 | `tests/test_w2.py` | Network reproduces, ageing formulas, calibration, value of a look equals inquisitive-map's `Belief.value` |
 

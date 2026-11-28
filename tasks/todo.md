@@ -45,7 +45,10 @@ https://claude.ai/artifact/Lrvw7wkvUj7uiJTHy4bYKV
 
 ## W4 (21 – 27 Dec): demo
 
-- [ ] One real-YOLO run shown in map-pane; demo video
+- [x] One real-YOLO run (`scripts/demo_run.py`): seed 100030, first main seed where catalog-only enters a
+      block and decision-aware does not (30 of 1,000). Looks s01 (open), s12 (blocked, 9 boxes), s12
+      (blocked, 10 boxes); route moves to Pont Saint-Michel; loss 154 s vs 716 s. Real reports = simulated
+- [x] map-pane steps (`scripts/demo_map.py`) and video `results/w4-demo/demo.mp4` (34 s, `scripts/demo_video.py`)
 
 ## W5 (28 – 31 Dec): blog
 

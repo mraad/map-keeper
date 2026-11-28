@@ -7,3 +7,4 @@ __pycache__/
 .venv/
 results/*/frames/
 *.pt
+results/w4-demo/map/*.png
