@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>map-keeper documentation</title>
+<style>
+  :root { --fg: #1b232a; --bg: #ffffff; --muted: #55636e; --rule: #cfd8de; --code: #f2f5f7; --accent: #b4540a; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg: #e2e8ec; --bg: #12181d; --muted: #9aabb6; --rule: #2e3b44; --code: #1b242b; --accent: #f0974a; }
+  }
+  body { max-width: 900px; margin: 0 auto; padding: 1.5rem 1rem 4rem; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); }
+  h1, h2, h3 { line-height: 1.2; }
+  h2 { margin-top: 2.5rem; border-bottom: 1px solid var(--rule); padding-bottom: .3rem; }
+  code, pre { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .9em; }
+  code { background: var(--code); padding: 0 .25em; border-radius: 3px; }
+  pre { background: var(--code); padding: .8rem 1rem; overflow-x: auto; border-radius: 4px; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .93rem; }
+  th, td { border: 1px solid var(--rule); padding: .4rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--code); }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  figure { margin: 1.2rem 0; }
+  figcaption { color: var(--muted); font-size: .9rem; }
+  .warning, .caution { border-left: 4px solid var(--accent); padding: .5rem .8rem; background: var(--code); }
+  .warning::before { content: "WARNING: "; font-weight: 700; }
+  .caution::before { content: "CAUTION: "; font-weight: 700; }
+  nav ol { columns: 2; }
+  .meta { color: var(--muted); }
+  svg text { fill: currentColor; }
+</style>
+</head>
+<body>
+
+<h1>map-keeper</h1>
+<p class="meta">Last updated: 2026-11-28. Status: week 1 of 5 complete. The main experiment has not run.</p>
+
+<nav>
+<h2 id="contents">Contents</h2>
+<ol>
+  <li><a href="#overview">Overview</a></li>
+  <li><a href="#architecture">Architecture</a></li>
+  <li><a href="#requirements">Requirements</a></li>
+  <li><a href="#installation">Installation</a></li>
+  <li><a href="#configuration">Configuration</a></li>
+  <li><a href="#usage">Usage</a></li>
+  <li><a href="#results">Results</a></li>
+  <li><a href="#troubleshooting">Troubleshooting</a></li>
+  <li><a href="#limitations">Limitations and next steps</a></li>
+  <li><a href="#reference">Reference</a></li>
+</ol>
+</nav>
+
+<h2 id="overview">1. Overview</h2>
+<p>map-keeper asks one question: can a drone keep a map true?</p>
+<p>A map catalog keeps one record for each street segment. A <dfn>segment</dfn> is one street between two intersections. The record says that the segment is open or blocked. Records get old, and stopped vehicles block segments.</p>
+<p>The planned claim: a drone that selects segments by decision value per flight metre keeps a route decision correct at a lower total cost than full coverage. Full coverage is a fixed back-and-forth pattern over all segments (<dfn>lawnmower</dfn>).</p>
+<p>The project runs in a simulator, on real Paris streets, with planted vehicles. The simulator knows where each vehicle is, so the truth is exact.</p>
+<p>Week 1 built the sensor. It made the scene, selected the vehicle models, and tested whether a detector finds planted vehicles in drone frames. Weeks 2 to 5 add the street network, the catalog, the flight policy, the evaluation, a demo and a blog post. See <code>tasks/todo.md</code>.</p>
+
+<h2 id="architecture">2. Architecture</h2>
+<p>map-keeper is a set of standalone Python scripts. The scripts drive <a href="https://github.com/mraad/drone-sim">drone-sim</a> through its MCP endpoint. <dfn>MCP</dfn> (Model Context Protocol) is a JSON protocol for tool calls over HTTP.</p>
+
+<figure>
+<svg viewBox="0 0 860 300" width="800" style="max-width:100%;height:auto" role="img" aria-label="Data flow. build_scene.py writes the orthophoto and fetch_models.py writes the models. drone-sim loads both. gate_capture.py places vehicles and captures frames through MCP, then writes frames and a manifest. gate_score.py runs the detector on the frames and writes detections and a summary.">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+  <g font-family="system-ui, sans-serif" font-size="13" text-anchor="middle" fill="none" stroke="currentColor">
+    <rect x="10" y="20" width="170" height="50" rx="4"/><rect x="10" y="110" width="170" height="50" rx="4"/>
+    <rect x="270" y="65" width="190" height="50" rx="4"/>
+    <rect x="270" y="200" width="190" height="50" rx="4"/>
+    <rect x="550" y="65" width="150" height="50" rx="4"/>
+    <rect x="550" y="200" width="150" height="50" rx="4"/>
+    <rect x="740" y="200" width="110" height="50" rx="4"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="13" text-anchor="middle">
+    <text x="95" y="42">build_scene.py</text><text x="95" y="60" font-size="11">IGN WMS → cite_ortho.tif</text>
+    <text x="95" y="132">fetch_models.py</text><text x="95" y="150" font-size="11">glTF models → models/</text>
+    <text x="365" y="87">drone-sim</text><text x="365" y="105" font-size="11">server + one browser tab</text>
+    <text x="365" y="222">gate_capture.py</text><text x="365" y="240" font-size="11">sites, vehicles, flights</text>
+    <text x="625" y="87">frames/*.jpg</text><text x="625" y="105" font-size="11">manifest_&lt;phase&gt;.json</text>
+    <text x="625" y="222">gate_score.py</text><text x="625" y="240" font-size="11">YOLO on each frame</text>
+    <text x="795" y="222">summary_</text><text x="795" y="240" font-size="11">&lt;phase&gt;.json</text>
+  </g>
+  <g stroke="currentColor" stroke-width="1.5" fill="none">
+    <line x1="180" y1="45" x2="268" y2="80" marker-end="url(#a)"/>
+    <line x1="180" y1="135" x2="268" y2="100" marker-end="url(#a)"/>
+    <line x1="365" y1="198" x2="365" y2="117" marker-end="url(#a)"/>
+    <line x1="460" y1="90" x2="548" y2="90" marker-end="url(#a)"/>
+    <line x1="625" y1="115" x2="625" y2="198" marker-end="url(#a)"/>
+    <line x1="700" y1="225" x2="738" y2="225" marker-end="url(#a)"/>
+  </g>
+  <g font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">
+    <text x="215" y="52">DRONE_SIM_BASEMAP</text><text x="215" y="132">DRONE_SIM_ASSETS</text>
+    <text x="410" y="160">MCP: goto, place_object,</text><text x="410" y="174">capture_frame</text>
+    <text x="504" y="82">writes</text><text x="655" y="160">reads</text>
+  </g>
+</svg>
+<figcaption>Figure 1. Data flow of week 1. Each script is a separate command. Only drone-sim runs as a server.</figcaption>
+</figure>
+
+<h3>Components</h3>
+<table>
+<tr><th>Component</th><th>Function</th></tr>
+<tr><td><code>scripts/build_scene.py</code></td><td>Downloads the IGN orthophoto in 4 tiles and writes <code>data/cite_ortho.tif</code>. An <dfn>orthophoto</dfn> is an aerial photo corrected to map geometry. It checks the pixels against a pinned SHA-256.</td></tr>
+<tr><td><code>scripts/fetch_models.py</code></td><td>Downloads the vehicle models into <code>models/</code> and checks each SHA-256. It deletes a file that fails the check.</td></tr>
+<tr><td><code>scripts/check_models.py</code></td><td>Places each model in one row in the simulator and saves two nadir frames. A <dfn>nadir</dfn> frame looks straight down.</td></tr>
+<tr><td><code>scripts/gate_capture.py</code></td><td>Samples sites on OSM streets, places vehicles, flies the drone and saves frames plus a manifest. A <dfn>manifest</dfn> records the sites, vehicles, drone positions and frame files of one phase.</td></tr>
+<tr><td><code>scripts/gate_score.py</code></td><td>Runs the detector on each frame, matches boxes to planted vehicles and writes the summary.</td></tr>
+<tr><td><code>tests/test_gate.py</code></td><td>Checks that the sites, the scoring and the summaries reproduce. It needs no simulator and no detector.</td></tr>
+<tr><td>drone-sim</td><td>three.js flight simulator with a FastAPI and FastMCP backend. A browser tab renders the scene and is the drone.</td></tr>
+</table>
+
+<h3>Gates</h3>
+<p>A <dfn>gate</dfn> is a pass/fail test with rules written before any score. Each gate has two phases:</p>
+<ul>
+  <li>A <dfn>selection phase</dfn> (A or C) tests all 4 models and selects one.</li>
+  <li>A <dfn>gate phase</dfn> (B or D) tests the selected model on new sites. The gate result comes only from this phase.</li>
+</ul>
+<p>Gate 1 used COCO weights (phases A, B). Gate 2 used DOTAv1 weights (phases C, D). Protocols: <code>docs/GATE_W1.md</code>, <code>docs/GATE2_W1.md</code>.</p>
+
+<h2 id="requirements">3. Requirements</h2>
+<table>
+<tr><th>Item</th><th>Version used</th><th>Note</th></tr>
+<tr><td>Computer</td><td>Apple M4 Max, macOS 27.2.1</td><td>The detector ran on the <code>mps</code> device (Apple GPU).</td></tr>
+<tr><td>uv</td><td>0.13.10</td><td>Runs each script with its inline dependencies.</td></tr>
+<tr><td>Python</td><td>3.13.7</td><td>The scripts need 3.11 or later.</td></tr>
+<tr><td>fastmcp</td><td>4.2.6</td><td>Resolved by uv on 2026-11-28. Not pinned.</td></tr>
+<tr><td>Ultralytics</td><td>8.4.220</td><td>Recorded in each <code>detections_&lt;phase&gt;.json</code>.</td></tr>
+<tr><td>PyTorch</td><td>2.15.0</td><td>Recorded in each <code>detections_&lt;phase&gt;.json</code>.</td></tr>
+<tr><td>Google Chrome</td><td>153.0.8010.53</td><td>Runs the simulator page, headless or visible.</td></tr>
+<tr><td>drone-sim</td><td><code>main</code> at <code>8f8f3cf</code> or later</td><td>The first public commit. It has <code>capture_frame</code>, <code>place_object</code>, <code>remove_object</code> and a 5 s reconnect wait.</td></tr>
+<tr><td>Network</td><td>Internet access</td><td>Only to build the scene and download models and weights.</td></tr>
+</table>
+
+<h2 id="installation">4. Installation</h2>
+<ol>
+  <li>Clone the two repositories into one parent folder.
+<pre><code>git clone https://github.com/mraad/map-keeper.git
+git clone https://github.com/mraad/drone-sim.git</code></pre></li>
+  <li>Install the drone-sim dependencies.
+<pre><code>cd drone-sim
+uv sync</code></pre></li>
+  <li>Go to the map-keeper folder.
+<pre><code>cd ../map-keeper</code></pre></li>
+  <li>Build the scene. The script downloads about 30 MB and takes about 1 minute (not timed precisely).
+<pre><code>./scripts/build_scene.py</code></pre>
+  The last line shows <code>data/cite_ortho.tif: 5677 x 4731 px, 0.2 m per pixel</code>.</li>
+  <li>Download the models.
+<pre><code>python3 scripts/fetch_models.py</code></pre>
+  Each of the 6 lines starts with <code>ok</code>.</li>
+  <li>Run the tests.
+<pre><code>uv run --with fastmcp python -m unittest discover -s tests -v</code></pre>
+  The result is <code>Ran 4 tests</code> and <code>OK</code>.</li>
+</ol>
+<p><code>data/cite_ortho.tif</code>, <code>models/</code> and the detector weights are not in Git. <code>gate_score.py</code> downloads the weights into the repository root at the first full run.</p>
+
+<h2 id="configuration">5. Configuration</h2>
+<p>The settings are constants in the scripts. The gate settings are part of the registered protocols. Do not change them for the week 1 results.</p>
+<table>
+<tr><th>Name</th><th>File</th><th>Value</th><th>Effect</th></tr>
+<tr><td><code>BBOX</code></td><td>build_scene.py</td><td>2.3385, 48.8505, 2.3540, 48.8590</td><td>West, south, east, north of the scene, in degrees (EPSG:4326). About 1,135 m × 946 m.</td></tr>
+<tr><td><code>PIXEL_M</code></td><td>build_scene.py</td><td>0.2 m</td><td>Orthophoto pixel size.</td></tr>
+<tr><td><code>LAYER</code></td><td>build_scene.py</td><td><code>HR.ORTHOIMAGERY.ORTHOPHOTOS</code></td><td>IGN layer. It serves the newest photo.</td></tr>
+<tr><td><code>MAX_TILE</code></td><td>build_scene.py</td><td>4096 px</td><td>Largest tile per request. The service limit is 5010 px.</td></tr>
+<tr><td><code>PIXELS_SHA256</code></td><td>build_scene.py</td><td><code>6763f085…c71a</code></td><td>SHA-256 of the RGB mosaic. A different value stops the script.</td></tr>
+<tr><td><code>ALTITUDES</code></td><td>gate_capture.py</td><td>30, 45, 60, 90 m</td><td>Flight heights above ground.</td></tr>
+<tr><td><code>MODELS</code></td><td>gate_capture.py</td><td>kenney-truck-red 5.0, kenney-truck-yellow 5.0, milk-truck 6.0, car-concept 4.5 (m)</td><td>Model ids and lengths. The key order controls the random draws.</td></tr>
+<tr><td><code>PHASES</code></td><td>gate_capture.py</td><td>A 1101/12, B 1102/20, C 1103/12, D 1104/20</td><td>Seed and number of sites per phase.</td></tr>
+<tr><td><code>EDGE_M</code>, <code>APART_M</code></td><td>gate_capture.py</td><td>80 m, 40 m</td><td>Smallest distance of a site from the scene edge, and between sites.</td></tr>
+<tr><td><code>DETECTOR</code></td><td>gate_score.py</td><td>A, B: <code>yolo26m.pt</code>, 1280 px. C, D: <code>yolo26m-obb.pt</code>, 1024 px.</td><td>Weights, inference image size and weights SHA-256 per phase.</td></tr>
+<tr><td><code>CONF_GATE</code></td><td>gate_score.py</td><td>0.25</td><td>Lowest box confidence that counts.</td></tr>
+<tr><td><code>CONF_KEEP</code></td><td>gate_score.py</td><td>0.05</td><td>Lowest box confidence that the detections file keeps.</td></tr>
+<tr><td><code>VEHICLE</code></td><td>gate_score.py</td><td>car, bus, truck, small vehicle, large vehicle</td><td>Class names that count as a vehicle (COCO and DOTA).</td></tr>
+</table>
+
+<h3>drone-sim settings</h3>
+<table>
+<tr><th>Variable</th><th>Value for map-keeper</th><th>Effect</th></tr>
+<tr><td><code>DRONE_SIM_BASEMAP</code></td><td>path to <code>data/cite_ortho.tif</code></td><td>Flat ground with the orthophoto. Do not set <code>DRONE_SIM_COG</code>: the scene has no elevation model.</td></tr>
+<tr><td><code>DRONE_SIM_ASSETS</code></td><td>path to <code>models/</code></td><td>The server shows this folder at <code>/assets</code>.</td></tr>
+<tr><td>port</td><td>9017</td><td>The default MCP URL in the scripts is <code>http://127.0.0.1:9017/mcp/</code>.</td></tr>
+</table>
+
+<h2 id="usage">6. Usage</h2>
+
+<h3>Start the simulator</h3>
+<p class="caution">Keep exactly one simulator tab open. A second tab takes the drone slot, and commands go to the wrong tab.</p>
+<ol>
+  <li>Go to the drone-sim folder.</li>
+  <li>Start the server.
+<pre><code>DRONE_SIM_BASEMAP=../map-keeper/data/cite_ortho.tif \
+DRONE_SIM_ASSETS=../map-keeper/models \
+uv run uvicorn server.app:app --port 9017</code></pre></li>
+  <li>Open <code>http://127.0.0.1:9017/</code> in one Chrome tab. For a headless tab, use:
+<pre><code>"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
+  --disable-background-timer-throttling --disable-renderer-backgrounding \
+  --user-data-dir=/tmp/map-keeper-chrome --window-size=1280,720 http://127.0.0.1:9017/</code></pre></li>
+  <li>Make sure that the drone is connected.
+<pre><code>curl -s http://127.0.0.1:9017/healthz</code></pre>
+  The result is <code>{"ok":true,"drone_connected":true}</code>.</li>
+</ol>
+
+<h3>Check the models</h3>
+<ol>
+  <li>Run the model check.
+<pre><code>./scripts/check_models.py</code></pre></li>
+  <li>Examine <code>results/w1-models/row_30m.jpg</code>. The 5 models stand in one row.</li>
+</ol>
+<figure>
+  <img src="images/models_row_30m.jpg" width="600" style="max-width:100%;height:auto" alt="Nadir frame at 30 m over the parvis of Notre-Dame. Five vehicles stand in one row: a red truck, a yellow truck, a white milk truck, a red sports car and a toy car on a cloth.">
+  <figcaption>Figure 2. Model check at 30 m, 0.048 m per pixel. From left: Kenney red truck, Kenney yellow truck, milk truck, Car Concept, toy car. The ground shows at about 0.28 m per pixel, because drone-sim limits the ground texture to 4096 px.</figcaption>
+</figure>
+
+<h3>Run a gate</h3>
+<p class="caution">Stop other heavy work during a capture. In early runs, the browser link dropped two times while other jobs ran.</p>
+<ol>
+  <li>Capture the selection phase. 12 sites take about 12 minutes.
+<pre><code>./scripts/gate_capture.py C</code></pre>
+  The last line shows <code>96 frames, 36 vehicles</code>.</li>
+  <li>Score the selection phase.
+<pre><code>./scripts/gate_score.py C</code></pre></li>
+  <li>Select the model with the highest recall at 30 m. Use the tie rule in the protocol.</li>
+  <li>Capture the gate phase with that model. 20 sites take about 20 minutes.
+<pre><code>./scripts/gate_capture.py D --model car-concept</code></pre>
+  The last line shows <code>160 frames, 60 vehicles</code>.</li>
+  <li>Score the gate phase.
+<pre><code>./scripts/gate_score.py D</code></pre>
+  Each line shows one altitude: recall, 95 % interval and false positives per frame.</li>
+</ol>
+<p>To score again from the saved detections, without the detector, add <code>--score-only</code>. The summary reproduces byte for byte.</p>
+<p class="warning">Do not delete a manifest to capture a phase again without a reason. The manifests in Git are the evidence of the week 1 results.</p>
+
+<h3>Scoring rule</h3>
+<p>A planted vehicle is <dfn>detected</dfn> when a vehicle-class box with confidence 0.25 or more has its centre within half the vehicle length of the true centre, measured on the ground. A box matches one vehicle only. The true centre in pixels comes from the frame metadata:</p>
+<pre><code>u = W/2 + (x_vehicle - x_drone) / ground_m_per_px
+v = H/2 + (z_vehicle - z_drone) / ground_m_per_px</code></pre>
+<p><dfn>Recall</dfn> is detected vehicles divided by planted vehicles. The 95 % interval is a Wilson interval. A <dfn>false positive</dfn> is a vehicle box that matches no planted vehicle.</p>
+
+<h2 id="results">7. Results</h2>
+<p>All runs: 2026-11-27 and 2026-11-28, nadir frames of 1280 × 720 px, vertical field of view 60°, 0 link drops in the scored runs.</p>
+
+<h3>Gate 1: COCO weights, failed</h3>
+<table>
+<tr><th>Altitude</th><th>Recall (phase B, 60 vehicles)</th><th>95 % interval</th><th>False positives per empty frame</th></tr>
+<tr><td class="n">30 m</td><td class="n">0/60 = 0.00</td><td class="n">0.00 – 0.06</td><td class="n">0.00</td></tr>
+<tr><td class="n">45 m</td><td class="n">3/60 = 0.05</td><td class="n">0.02 – 0.14</td><td class="n">0.00</td></tr>
+<tr><td class="n">60 m</td><td class="n">13/60 = 0.22</td><td class="n">0.13 – 0.34</td><td class="n">0.00</td></tr>
+<tr><td class="n">90 m</td><td class="n">13/60 = 0.22</td><td class="n">0.13 – 0.34</td><td class="n">0.00</td></tr>
+</table>
+<figure>
+  <img src="images/gate1_30m_coco_labels.jpg" width="600" style="max-width:100%;height:auto" alt="Nadir frame at 30 m with three trucks on a bridge road. Orange boxes surround each truck with the labels cell phone, kite and traffic light.">
+  <figcaption>Figure 3. Gate 1, frame <code>A00_30m_vehicles.jpg</code>. The COCO detector puts a box on each truck, but the labels are "cell phone", "kite" and "traffic light". COCO weights learned vehicles from ground-level photos.</figcaption>
+</figure>
+
+<h3>Gate 2: DOTAv1 weights, passed at 45 m</h3>
+<p>This was the second detector attempt, after gate 1 failed.</p>
+<table>
+<tr><th>Altitude</th><th>Recall (phase D, 60 vehicles)</th><th>95 % interval</th><th>False positives per empty frame</th><th>False positives per vehicle frame</th></tr>
+<tr><td class="n">30 m</td><td class="n">22/60 = 0.37</td><td class="n">0.26 – 0.49</td><td class="n">0.80</td><td class="n">0.55</td></tr>
+<tr><td class="n"><strong>45 m</strong></td><td class="n"><strong>57/60 = 0.95</strong></td><td class="n"><strong>0.86 – 0.98</strong></td><td class="n"><strong>0.50</strong></td><td class="n"><strong>0.75</strong></td></tr>
+<tr><td class="n">60 m</td><td class="n">59/60 = 0.98</td><td class="n">0.91 – 1.00</td><td class="n">0.55</td><td class="n">0.90</td></tr>
+<tr><td class="n">90 m</td><td class="n">59/60 = 0.98</td><td class="n">0.91 – 1.00</td><td class="n">0.40</td><td class="n">1.10</td></tr>
+</table>
+<figure>
+  <img src="images/gate2_45m_vehicles.jpg" width="600" style="max-width:100%;height:auto" alt="Nadir frame at 45 m over a street between buildings. Three red sports cars stand in a line. Each car has a white circle for the match radius and an orange box labelled small vehicle with confidence 0.76 to 0.85.">
+  <figcaption>Figure 4. Gate 2, frame <code>D04_45m_vehicles.jpg</code>. White circles show the match radius (half the car length, 2.25 m). Orange boxes are <code>small vehicle</code> detections. All 3 cars are detected.</figcaption>
+</figure>
+<figure>
+  <img src="images/gate2_45m_empty_fp.jpg" width="600" style="max-width:100%;height:auto" alt="Nadir frame at 45 m over a crossing near a bridge with no placed vehicle. Orange boxes surround cars that are part of the aerial photo.">
+  <figcaption>Figure 5. Gate 2, frame <code>D16_45m_empty.jpg</code>, no placed vehicle. The detector reports 5 vehicles. They are cars in the aerial photo. The protocol counts each one as a false positive.</figcaption>
+</figure>
+
+<h3>Decisions from week 1</h3>
+<table>
+<tr><th>Item</th><th>Value</th></tr>
+<tr><td>Flight altitude</td><td>45 m (lowest altitude with recall of 0.8 or more)</td></tr>
+<tr><td>Sensor</td><td><code>yolo26m-obb.pt</code> (DOTAv1)</td></tr>
+<tr><td>Vehicle model</td><td>Car Concept. The low-poly models were detected 1 time in 81 (phase C).</td></tr>
+<tr><td>Simulated detector</td><td>Recall 0.95. 0.50 false vehicle boxes per frame with no placed vehicle.</td></tr>
+</table>
+
+<h2 id="troubleshooting">8. Troubleshooting</h2>
+<table>
+<tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
+<tr><td><code>no drone connected; open the simulator page in one browser tab first</code></td><td>No tab is connected. drone-sim waits 5 s before this error.</td><td>Open one tab on the simulator URL. Examine <code>/healthz</code>.</td></tr>
+<tr><td><code>link dropped during goto; waiting</code></td><td>The browser link closed for a short time.</td><td>No action. The script waits and repeats the call. The manifest counts the drops in <code>link_drops</code>.</td></tr>
+<tr><td><code>the simulator page restarted ... this run is invalid</code></td><td>The page reloaded during a link drop. Placed vehicles are gone.</td><td>Delete the frames of that phase. Capture the phase again.</td></tr>
+<tr><td><code>manifest_D.json exists; move it away to capture phase D again</code></td><td>A manifest for this phase already exists.</td><td>Move the manifest to another folder only if you must capture again.</td></tr>
+<tr><td><code>... sha256 ..., but the gate used ...</code> (gate_score.py)</td><td>The weights file is not the registered file.</td><td>Remove the file from the repository root. Run the script again to download it.</td></tr>
+<tr><td><code>IGN served different pixels than the pinned scene</code></td><td>IGN published a new photo. The script wrote nothing.</td><td>Keep the old <code>data/cite_ortho.tif</code>. To adopt the new photo, set <code>PIXELS_SHA256</code> and note it in the README.</td></tr>
+<tr><td><code>FAIL kenney-truck-red.glb ...</code> then <code>deleted</code></td><td>The download is not the pinned file.</td><td>Run <code>fetch_models.py</code> again. If it fails again, the upstream file changed.</td></tr>
+<tr><td>Commands go to a random tab, or flights abort</td><td>More than one simulator tab is open.</td><td>Close all tabs except one.</td></tr>
+</table>
+
+<h2 id="limitations">9. Limitations and next steps</h2>
+<h3>Limitations</h3>
+<ul>
+  <li>The streets are real. The vehicles and blocks are simulated. A result does not prove performance on real traffic.</li>
+  <li>The vehicles are sharp 3D models on a blurred ground (0.28 m per pixel). Real drone video does not look like this.</li>
+  <li>Gate 2 passed for one realistic model, on one scene, as a second attempt. Treat recall 0.95 as an upper estimate.</li>
+  <li>The aerial photo contains real cars. The protocol counts detections of those cars as false positives.</li>
+  <li>There is no ordinary sedan model. Car Concept is a sports car.</li>
+  <li>The scene is flat. Central Paris is almost flat.</li>
+</ul>
+<h3>Next steps</h3>
+<ol>
+  <li>Week 2: make the street network (40 segments or fewer, 12 uncertain), the catalog with record ages, and the monitors.</li>
+  <li>Week 3: write <code>docs/PREREG.md</code>, then run the flight policy against catalog-only, lawnmower, uncertainty-first and random on 1,000 paired seeds. Include a sweep with recall below 0.95.</li>
+  <li>Week 4: record one demo run with the real detector.</li>
+  <li>Week 5: write the blog post.</li>
+</ol>
+
+<h2 id="reference">10. Reference</h2>
+<h3>Command-line arguments</h3>
+<table>
+<tr><th>Command</th><th>Arguments</th></tr>
+<tr><td><code>scripts/build_scene.py</code></td><td>None.</td></tr>
+<tr><td><code>scripts/fetch_models.py</code></td><td><code>--inspect</code>: also print the required glTF extensions and external files of each model.</td></tr>
+<tr><td><code>scripts/check_models.py</code></td><td><code>[OUT_DIR] [MCP_URL]</code>. Defaults: <code>results/w1-models</code>, <code>http://127.0.0.1:9017/mcp/</code>.</td></tr>
+<tr><td><code>scripts/gate_capture.py</code></td><td><code>PHASE</code> (A, B, C or D). <code>--model ID</code>: required for B and D, not allowed for A and C. <code>--url URL</code>: default <code>http://127.0.0.1:9017/mcp/</code>.</td></tr>
+<tr><td><code>scripts/gate_score.py</code></td><td><code>PHASE</code> (A, B, C or D). <code>--score-only</code>: score the saved detections, without the detector.</td></tr>
+</table>
+
+<h3>Files</h3>
+<table>
+<tr><th>Path</th><th>Content</th><th>In Git</th></tr>
+<tr><td><code>data/osm_roads.json</code></td><td>OSM streets of the scene, downloaded 2026-11-28</td><td>Yes</td></tr>
+<tr><td><code>data/cite_ortho.tif</code></td><td>Orthophoto, 5677 × 4731 px, JPEG-compressed GeoTIFF</td><td>No</td></tr>
+<tr><td><code>models/</code></td><td>Vehicle models (see <code>MODELS.md</code>)</td><td>No</td></tr>
+<tr><td><code>yolo26m.pt</code>, <code>yolo26m-obb.pt</code></td><td>Detector weights, in the repository root</td><td>No</td></tr>
+<tr><td><code>results/w1-gate/manifest_&lt;phase&gt;.json</code></td><td>Sites, vehicles, drone positions, frame list, link drops</td><td>Yes</td></tr>
+<tr><td><code>results/w1-gate/detections_&lt;phase&gt;.json</code></td><td>Every box with confidence 0.05 or more, plus versions and device</td><td>Yes</td></tr>
+<tr><td><code>results/w1-gate/summary_&lt;phase&gt;.json</code></td><td>Recall, intervals and false positives per altitude</td><td>Yes</td></tr>
+<tr><td><code>results/w1-gate/frames/</code></td><td>512 gate frames: 96 each for phases A and C, 160 each for B and D. About 47 MB.</td><td>No</td></tr>
+<tr><td><code>docs/GATE_W1.md</code>, <code>docs/GATE2_W1.md</code></td><td>Gate protocols</td><td>Yes</td></tr>
+<tr><td><code>docs/GATE_W1_RESULTS.md</code>, <code>docs/GATE2_W1_RESULTS.md</code></td><td>Gate results</td><td>Yes</td></tr>
+<tr><td><code>tasks/todo.md</code></td><td>Plan and progress</td><td>Yes</td></tr>
+</table>
+
+<h3>drone-sim tools used</h3>
+<table>
+<tr><th>Tool</th><th>Use in map-keeper</th></tr>
+<tr><td><code>get_state</code></td><td>Wait for the drone. Read the page clock.</td></tr>
+<tr><td><code>get_extent</code></td><td>Get the scene bounds in degrees.</td></tr>
+<tr><td><code>goto</code></td><td>Fly to a site at one altitude.</td></tr>
+<tr><td><code>place_object</code></td><td>Put a model on the ground at a latitude and longitude, with a heading and a length.</td></tr>
+<tr><td><code>remove_object</code></td><td>Remove all placed models after each site.</td></tr>
+<tr><td><code>capture_frame</code></td><td>Get one nadir JPEG and its metadata (<code>pos</code>, <code>altitude_agl</code>, <code>ground_m_per_px</code>).</td></tr>
+</table>
+
+<h3>Credits</h3>
+<ul>
+  <li>Orthophoto: IGN BD ORTHO, Licence Ouverte 2.0.</li>
+  <li>Streets: © OpenStreetMap contributors, ODbL 1.0.</li>
+  <li>Vehicle models: see <code>MODELS.md</code>. Car Concept (Eric Chadwick, Darmstadt Graphics Group GmbH) and Cesium Milk Truck (Cesium) are CC-BY-4.0.</li>
+  <li>Detector weights: Ultralytics YOLO26, AGPL-3.0.</li>
+</ul>
+
+</body>
+</html>

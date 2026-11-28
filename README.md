@@ -36,7 +36,8 @@ uv run --with fastmcp python -m unittest discover -s tests -v
 ## Run the sim
 
 map-keeper drives [drone-sim](https://github.com/mraad/drone-sim) through its MCP endpoint. It needs the
-`capture_frame`, `place_object` and `remove_object` tools (drone-sim `main` from commit `9349c14`).
+`capture_frame`, `place_object` and `remove_object` tools, which are in drone-sim `main` from its first public
+commit `8f8f3cf`. The week-1 gates ran on the same code before drone-sim was published.
 
 ```bash
 ./scripts/build_scene.py

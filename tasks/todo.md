@@ -65,3 +65,5 @@ Altitude as an action, vehicles moving during a flight, approximate inference on
   0.28 m per pixel and holds the island, both river arms and the bridges.
 - The scene is flat (no DEM): the 30 m surface model tilts streets and buries wheels.
 - drone-sim PR 21 merged 2026-11-28; use drone-sim `main`.
+- 2026-11-28: drone-sim published as a new public repo with one commit (`8f8f3cf`). The old history,
+  PRs 1-23 and the commits named above (`9349c14`, ...) are in the private `mraad/drone-sim-archive`.
