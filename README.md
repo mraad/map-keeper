@@ -4,7 +4,9 @@
 should keep a route decision correct at a lower total cost than full coverage. This project tests that
 claim in a simulator, on real streets with planted vehicles.
 
-Status (2026-11-28): weeks 1 to 4 of 5 done. Week 4 flew one world in drone-sim with the real detector
+Status (2026-11-28): weeks 1 to 5 done. Week 5: the registered gate against not flying passed on 10,000
+new paired seeds: the decision-aware drone's loss is 12.3 s (SE 1.0) below catalog-only, about 6 %
+(`docs/RESULTS_W5.md`, protocol `docs/PREREG_W5.md`). Week 4 flew one world in drone-sim with the real detector
 and showed it in map-pane (`results/w4-demo/demo.mp4`): the drone finds the block on Quai Saint-Michel and
 the route moves to Pont Saint-Michel. Week 3: The registered gate passed: on 1,000 paired seeds the
 decision-aware drone's loss is 663 s (SE 5) below full coverage. That gap is almost all flight time.
@@ -13,8 +15,7 @@ work (`docs/RESULTS_W3.md`, protocol `docs/PREREG.md`). Week 2 built the street 
 23 segments, 140 routes from A to B), the ageing catalog and two monitors.
 Week 1: The detection gate passed on the second attempt: an aerial-trained
 detector (`yolo26m-obb.pt`, DOTAv1) finds 57 of 60 planted cars at 45 m (`docs/GATE2_W1_RESULTS.md`).
-The first attempt, with COCO weights, failed (`docs/GATE_W1_RESULTS.md`). The main experiment has not
-run. Plan and progress: `tasks/todo.md`.
+The first attempt, with COCO weights, failed (`docs/GATE_W1_RESULTS.md`). Plan and progress: `tasks/todo.md`.
 
 ## What is here
 
@@ -39,6 +40,7 @@ run. Plan and progress: `tasks/todo.md`.
 | `scripts/monitor_report.py` | Week 2: describes the monitors on 200 sampled catalogs (`results/w2-monitors/`) |
 | `map_keeper/evaluate.py`, `scripts/evaluate.py` | Week 3: six flight policies on paired worlds; `results/w3/` |
 | `docs/PREREG.md`, `docs/RESULTS_W3.md` | Week 3 pre-registration (committed before any score) and results |
+| `docs/PREREG_W5.md`, `docs/RESULTS_W5.md` | Week 5 pre-registration (gate against catalog-only, new seeds) and results; `results/w5/` |
 | `scripts/demo_run.py`, `demo_map.py`, `demo_video.py` | Week 4: live demo flight with YOLO, map-pane steps, video (`results/w4-demo/`) |
 | `tests/test_w3.py` | Tour, posterior equals `Belief.update`, stopping rule, truth arms |
 | `tests/test_w2.py` | Network reproduces, ageing formulas, calibration, value of a look equals inquisitive-map's `Belief.value` |
