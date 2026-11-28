@@ -12,7 +12,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 GATE = ROOT / "results" / "w1-gate"
 # The Ile de la Cite scene, as drone-sim's get_extent reports it for data/cite_ortho.tif.
-BOUNDS = {"min_lon": 2.3385, "min_lat": 48.8505, "max_lon": 2.354, "max_lat": 48.859}
+sys.path.insert(0, str(ROOT))
+from map_keeper.geo import BOUNDS  # noqa: E402
 
 
 def load(name: str):

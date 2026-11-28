@@ -26,6 +26,7 @@ ROUTE_SPEED_MS = 30 / 3.6  # car, 30 km/h
 PENALTY_S = 600.0  # once per route that enters a blocked segment (inquisitive-map's failure_penalty)
 N_UNCERTAIN = 12  # the exact-inference limit
 MAX_AGE_S = 7200.0
+ALTITUDE_M = 45  # flight height above ground: the lowest that passed gate 2 (docs/GATE2_W1_RESULTS.md)
 HALF_WIDTH_M = 4.0  # a vehicle box is on the carriageway within this of the centreline (docs/FP_CARRIAGEWAY.md)
 
 # inquisitive-map's core (inquisitive_map/core.py), copied unchanged: inquisitive-map is not public.
@@ -180,12 +181,12 @@ def renewal_states(rng: random.Random, age: float, rates: Rates, block_shape: fl
         t, blocked = end, not blocked
 
 
-def scenario(network: dict, records: list[Record], now: float, rates: Rates = Rates(), name: str = "map_keeper",
+def scenario(network: dict, records: list[Record], now: float, rates: Rates = Rates(),
              penalty: float = PENALTY_S) -> dict:
     """An inquisitive-map scenario: costs in seconds of driving, p_open from the catalog."""
     p = {r.segment: r.p(now, rates) for r in records}
     return {
-        "name": name,
+        "name": "map_keeper",
         "nodes": {k: [v["x"], v["y"]] for k, v in network["nodes"].items()},
         "edges": [{"id": e["id"], "u": e["u"], "v": e["v"], "length": e["length_m"] / ROUTE_SPEED_MS,
                    "p_open": 1 - p.get(e["id"], 0.0)} for e in network["edges"]],

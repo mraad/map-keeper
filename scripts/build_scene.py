@@ -29,6 +29,11 @@ from rasterio.windows import Window, bounds as window_bounds
 
 # West, south, east, north: the island, both river arms and the quays.
 BBOX = (2.3385, 48.8505, 2.3540, 48.8590)
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from map_keeper.geo import BOUNDS  # noqa: E402
+
+# the rest of the code projects with geo.BOUNDS: the scene and the projection must agree
+assert BBOX == (BOUNDS["min_lon"], BOUNDS["min_lat"], BOUNDS["max_lon"], BOUNDS["max_lat"]), "update map_keeper/geo.py"
 PIXEL_M = 0.2
 WMS = "https://data.geopf.fr/wms-r/wms"
 LAYER = "HR.ORTHOIMAGERY.ORTHOPHOTOS"

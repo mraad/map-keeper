@@ -72,13 +72,13 @@ def main() -> None:
         raise SystemExit("ffmpeg not found")
     run = json.loads((DEMO / "run.json").read_text())
     maps = [DEMO / "map" / f"step_{k}.png" for k in range(len(run["steps"]) + 1)]
-    shots: list[tuple[Image.Image, float]] = []  # (panel, seconds)
+    shots: list[tuple[Image.Image, float, bool]] = []  # (panel, seconds, saved as a docs still)
     states = [run["prior_p_blocked"]] + [s["p_blocked_after"] for s in run["steps"]]
     sensor = f"Real detector ({run['detector']['weights']}) at {run['altitude_m']} m."
     shots.append((panel(maps[0], None, "The catalog's route, before any flight", [
         f"{len(states[0])} uncertain segments; P(blocked) from record age. Highest: {max(states[0].values()):.2f}.",
         f"Blue: the route the catalog chooses now: {' '.join(run['catalog_route'])}.",
-    ]), 5.0))
+    ]), 5.0, True))
     for k, step in enumerate(run["steps"], start=1):
         name = ", ".join(step["names"])
         v = step["value_before_s"][step["segment"]]
@@ -88,25 +88,25 @@ def main() -> None:
                                 f"Look {k}: {step['segment']} ({name})", [
                                     f"Value of this look: {v:.1f} s of route loss. {sensor}",
                                     f"Frame {f['file']}: {n_on} vehicle box(es) within {run['half_width_m']:g} m "
-                                    "of the centreline (magenta)."]), 0.8))
+                                    "of the centreline (magenta)."]), 0.8, False))
         p = step["p_blocked_after"][step["segment"]]
         best = max(step["frames"], key=lambda f: sum(b["on_carriageway"] for b in f["boxes"]))
         shots.append((panel(maps[k], frame_with_boxes(DEMO / "frames" / best["file"], best["boxes"]), f"After look {k}: {step['segment']} reported "
                             f"{'BLOCKED' if step['report_blocked'] else 'open'}", [
                                 f"P(blocked) of {step['segment']}: {states[k - 1][step['segment']]:.3f} -> {p:.3f}.",
-                                "Blue: the route the decision takes now."]), 3.5))
+                                "Blue: the route the decision takes now."]), 3.5, True))
     r, c = run["result"], run["catalog_only"]
     def outcome(x: dict) -> str:
         return f"enters a block: +{x['penalty_s']:.0f} s" if x["blocked"] else "no block"
 
     shots.append((panel(maps[-1], None, f"Decision: route {' '.join(run['route'])}", [
         f"With the flight: loss {r['loss']:.0f} s ({r['route_s']:.0f} s route + {r['flight_s']:.0f} s flight, {outcome(r)}).",
-        f"Catalog only: loss {c['loss']:.0f} s ({outcome(c)}). One world; the evaluation is in docs/RESULTS_W3.md."]), 6.0))
+        f"Catalog only: loss {c['loss']:.0f} s ({outcome(c)}). One world; the evaluation is in docs/RESULTS_W3.md."]), 6.0, True))
 
     stills = ROOT / "docs" / "images"
     with tempfile.TemporaryDirectory() as tmp:
         lines = []
-        for i, (im, seconds) in enumerate(shots):
+        for i, (im, seconds, _) in enumerate(shots):
             path = Path(tmp) / f"{i:03d}.png"
             im.save(path)
             lines += [f"file '{path}'", f"duration {seconds}"]
@@ -114,10 +114,10 @@ def main() -> None:
         (Path(tmp) / "list.txt").write_text("\n".join(lines) + "\n")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(Path(tmp) / "list.txt"),
                         "-vf", "fps=25,format=yuv420p", "-c:v", "libx264", "-crf", "23", str(DEMO / "demo.mp4")], check=True)
-    keep = [0] + [i for i, (_, s) in enumerate(shots) if s >= 3.5][1:]
-    for k, i in enumerate(keep):
-        shots[i][0].resize((1280, 720)).save(stills / f"demo_step_{k}.jpg", quality=85)
-    total = sum(s for _, s in shots)
+    keep = [im for im, _, still in shots if still]  # docs/index.html and the blog post use demo_step_0 and _2
+    for k, im in enumerate(keep):
+        im.resize((1280, 720)).save(stills / f"demo_step_{k}.jpg", quality=85)
+    total = sum(s for _, s, _ in shots)
     print(f"{DEMO / 'demo.mp4'}: {len(shots)} panels, {total:.0f} s; stills docs/images/demo_step_0..{len(keep) - 1}.jpg")
 
 
