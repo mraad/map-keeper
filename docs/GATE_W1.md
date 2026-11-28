@@ -82,4 +82,4 @@ Choosing the best model and testing the gate on the same vehicles would inflate 
 - No model is an ordinary sedan or hatchback.
 - 60 vehicles give a 95 % interval of about +/- 0.10 near a recall of 0.8.
 - Rendering is not guaranteed to be identical between runs or computers. The frames of the run are the
-  evidence; `results/w1-gate/manifest.json` and `detections.json` are kept in Git, the frames are not.
+  evidence; `results/w1-gate/manifest_<phase>.json` and `detections_<phase>.json` are kept in Git, the frames are not.

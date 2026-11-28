@@ -8,7 +8,11 @@
 Writes data/cite_ortho.tif (EPSG:4326, JPEG-compressed GeoTIFF with overviews).
 Source: IGN Geoplateforme WMS, layer HR.ORTHOIMAGERY.ORTHOPHOTOS (Licence Ouverte 2.0).
 The scene is flat: drone-sim loads it with DRONE_SIM_BASEMAP only (no DEM).
+The layer always serves IGN's newest photograph, so the downloaded pixels are pinned
+by SHA-256: when IGN publishes a new photograph, the script stops instead of
+silently building a different scene.
 """
+import hashlib
 import io
 import math
 import sys
@@ -30,6 +34,7 @@ WMS = "https://data.geopf.fr/wms-r/wms"
 LAYER = "HR.ORTHOIMAGERY.ORTHOPHOTOS"
 MAX_TILE = 4096  # the service limit is 5010 px per side
 OUT = Path(__file__).resolve().parent.parent / "data" / "cite_ortho.tif"
+PIXELS_SHA256 = "6763f08511287af28ac2d79b838c6728978aa177adb1d4e47867a66a4de9c71a"  # SHA-256 of the RGB mosaic bytes used for the week-1 gates
 
 
 def size_px(bbox: tuple[float, float, float, float]) -> tuple[int, int]:
@@ -77,6 +82,14 @@ def main() -> None:
             print(f"tile x {x0}-{x1}, y {y0}-{y1}", file=sys.stderr)
     if (mosaic.max(axis=2) == 0).mean() > 0.01:
         raise SystemExit("more than 1 % of the mosaic is black: coverage is incomplete")
+    digest = hashlib.sha256(mosaic.tobytes()).hexdigest()
+    print(f"mosaic pixels sha256 {digest}")
+    if PIXELS_SHA256 and digest != PIXELS_SHA256:
+        raise SystemExit(
+            "IGN served different pixels than the pinned scene (a new photograph?). Nothing written.\n"
+            "To adopt it, set PIXELS_SHA256 to the value above and note it in README.md; the week-1\n"
+            "gate results were measured on the old scene."
+        )
     OUT.parent.mkdir(exist_ok=True)
     profile = dict(
         driver="GTiff", width=width, height=height, count=3, dtype="uint8", crs="EPSG:4326",

@@ -59,6 +59,9 @@ def main() -> None:
         ok = digest == sha
         failed |= not ok
         print(f"{'ok  ' if ok else 'FAIL'} {name} {len(data)} bytes sha256 {digest}")
+        if not ok:
+            path.unlink()  # so the next run downloads it again instead of failing on the same file
+            print("     deleted; run again to download it again")
         if inspect and name.endswith(".glb"):
             doc = glb_json(data)
             external = [i["uri"] for i in doc.get("images", []) if "uri" in i and not i["uri"].startswith("data:")]

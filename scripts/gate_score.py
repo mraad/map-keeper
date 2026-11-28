@@ -10,13 +10,17 @@ Usage: scripts/gate_score.py A            run YOLO on the phase frames, then sco
 Writes results/w1-gate/detections_<phase>.json and summary_<phase>.json.
 """
 import argparse
+import hashlib
 import json
 import math
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "results" / "w1-gate"
-# phase: (weights, image size). Gate 1 = COCO boxes; gate 2 = DOTAv1 oriented boxes.
-GATE1, GATE2 = ("yolo26m.pt", 1280), ("yolo26m-obb.pt", 1024)
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "results" / "w1-gate"
+# phase: (weights, image size, weights SHA-256). Gate 1 = COCO boxes; gate 2 = DOTAv1 oriented boxes.
+# The weights live in the repo root (not in Git); the hashes are the files the gates used.
+GATE1 = ("yolo26m.pt", 1280, "401cea9ab23ad19246ff7744859816bc599f350e93c9dd30367b6f0a0745d0b7")
+GATE2 = ("yolo26m-obb.pt", 1024, "23e0630f66857cf4b87535f6e705b065f1e8a33603640b8e61ace85b75312903")
 DETECTOR = {"A": GATE1, "B": GATE1, "C": GATE2, "D": GATE2}
 CONF_GATE, CONF_KEEP = 0.25, 0.05
 VEHICLE = {"car", "bus", "truck", "small vehicle", "large vehicle"}  # class names, COCO and DOTA
@@ -25,10 +29,17 @@ VEHICLE = {"car", "bus", "truck", "small vehicle", "large vehicle"}  # class nam
 def detect(manifest: dict) -> dict:
     import torch
     import ultralytics
+    from ultralytics.utils.downloads import attempt_download_asset
 
     device = "mps" if torch.backends.mps.is_available() else "cuda" if torch.cuda.is_available() else "cpu"
-    weights, imgsz = DETECTOR[manifest["phase"]]
-    model = ultralytics.YOLO(weights)
+    weights, imgsz, sha = DETECTOR[manifest["phase"]]
+    path = ROOT / weights
+    if not path.exists():
+        attempt_download_asset(path)  # into the repo root, whatever the working directory
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    if digest != sha:
+        raise SystemExit(f"{path}: sha256 {digest}, but the gate used {sha}; get the registered file")
+    model = ultralytics.YOLO(path)
     frames = {}
     for rec in manifest["frames"]:
         result = model.predict(

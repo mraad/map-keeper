@@ -22,9 +22,16 @@ run. Plan and progress: `tasks/todo.md`.
 | `docs/GATE_W1.md`, `docs/GATE2_W1.md` | Gate protocols, written before scoring |
 | `docs/GATE_W1_RESULTS.md`, `docs/GATE2_W1_RESULTS.md` | Gate results |
 | `results/w1-gate/` | Gate manifests, raw detections and summaries (frames not in Git) |
+| `tests/test_gate.py` | Gate sites, scoring and summaries reproduce; no simulator or detector needed |
 | `data/osm_roads.json` | OSM streets of the scene, downloaded 2026-11-28 (in Git, so the gate sites reproduce) |
 
-`data/cite_ortho.tif`, `models/` and the detector weights are not in Git. The scripts rebuild or download them.
+`data/cite_ortho.tif`, `models/` and the detector weights are not in Git. The scripts rebuild or download them,
+and each checks a pinned SHA-256: the orthophoto pixels in `build_scene.py`, the models in `fetch_models.py`,
+the detector weights in `gate_score.py`.
+
+```bash
+uv run --with fastmcp python -m unittest discover -s tests -v
+```
 
 ## Run the sim
 
@@ -56,6 +63,8 @@ makes `ground_m_per_px` exact.
 - Source: IGN Geoplateforme WMS, layer `HR.ORTHOIMAGERY.ORTHOPHOTOS`, 5677 by 4731 pixels at 0.2 m.
 - drone-sim loads a texture of at most 4096 pixels on the long side, so the ground shows at about
   0.28 m per pixel.
+- The layer serves IGN's newest photograph. `build_scene.py` pins the downloaded pixels (SHA-256
+  `6763f085…`) and stops if IGN serves a different photograph. The week-1 gates used these pixels.
 - IGN pixelates one block near the centre of the island (a protected site). The streets around it are clear.
 - The photograph shows Notre-Dame during its reconstruction.
 

@@ -17,6 +17,7 @@ import base64
 import json
 import math
 import random
+import time
 from pathlib import Path
 
 from fastmcp import Client
@@ -105,20 +106,37 @@ async def main() -> None:
     if (args.phase in SELECTION) == bool(args.model):
         ap.error("--model is required for phases B and D, and not allowed for phases A and C")
 
+    manifest_path = OUT / f"manifest_{args.phase}.json"
+    if manifest_path.exists():
+        # frames are overwritten as the run goes; a stopped re-run would leave new frames
+        # next to an old manifest whose drone positions no longer match them
+        ap.error(f"{manifest_path} exists; move it away to capture phase {args.phase} again")
     roads = json.loads((ROOT / "data" / "osm_roads.json").read_text())
     frames = OUT / "frames"
     frames.mkdir(parents=True, exist_ok=True)
 
     async with Client(args.url) as c:
         link_drops = 0
+        page_clock: tuple[float, float] | None = None  # (page clock t, time.monotonic()) at start
 
-        async def wait_connected() -> None:
+        async def wait_connected() -> float:
+            """Wait for a drone; return its page clock (seconds since the page loaded)."""
             for _ in range(90):
                 state = (await c.call_tool("get_state", {})).data
                 if state["connected"] and state["telemetry"]:
-                    return
+                    return state["telemetry"]["t"]
                 await asyncio.sleep(1)
             raise SystemExit("no drone connected")
+
+        def check_same_page(t: float) -> None:
+            """A reconnect must come from the same page: a reloaded page has lost its objects."""
+            assert page_clock is not None
+            expected = page_clock[0] + time.monotonic() - page_clock[1]
+            if t < expected - 30:
+                raise SystemExit(
+                    f"the simulator page restarted (page clock {t:.0f} s, expected about {expected:.0f} s); "
+                    "placed objects are lost, so this run is invalid"
+                )
 
         async def call_raw(tool: str, **kw):
             """Call a tool; when the browser link drops, wait for it and repeat the call.
@@ -139,13 +157,13 @@ async def main() -> None:
                 link_drops += 1
                 print(f"link dropped during {tool}; waiting", flush=True)
                 await asyncio.sleep(1)
-                await wait_connected()
+                check_same_page(await wait_connected())
             raise SystemExit(f"{tool}: the browser link kept dropping")
 
         async def call(tool: str, **kw) -> dict:
             return (await call_raw(tool, **kw)).data
 
-        await wait_connected()
+        page_clock = (await wait_connected(), time.monotonic())
         bounds = (await call("get_extent"))["geographic"]
         m_lon = m_per_deg_lon(bounds)
 
@@ -212,7 +230,7 @@ async def main() -> None:
         "phase": args.phase, "seed": seed, "model": args.model,
         "altitudes_m": ALTITUDES, "link_drops": link_drops, "sites": sites, "frames": records,
     }
-    (OUT / f"manifest_{args.phase}.json").write_text(json.dumps(manifest, indent=1) + "\n")
+    manifest_path.write_text(json.dumps(manifest, indent=1) + "\n")
     print(f"{len(records)} frames, {sum(len(s['vehicles']) for s in sites)} vehicles")
 
 
