@@ -125,31 +125,64 @@ def load_network(path: Path = NETWORK) -> dict:
 
 
 def sample(network: dict, seed: int, rates: Rates = Rates(), detector: Detector = Detector(),
-           n_uncertain: int = N_UNCERTAIN, max_age_s: float = MAX_AGE_S) -> tuple[list[Record], dict[str, bool]]:
+           n_uncertain: int = N_UNCERTAIN, max_age_s: float = MAX_AGE_S,
+           true_rates: Rates | None = None, block_shape: float | None = None) -> tuple[list[Record], dict[str, bool]]:
     """One world: the catalog's records and the hidden truth now (True = blocked).
 
     Per seed, n_uncertain segments are drawn; the rest are known open. For each drawn
     segment: age ~ U(0, max_age_s), the state at the last pass ~ Bernoulli(pi), the report
     comes from the detector, p0 is the posterior, and the state now follows the two-state
     chain over the age. The catalog is therefore calibrated: P(blocked now | record) = p(age).
+
+    Registered arms (docs/PREREG.md) change only the truth: `true_rates` runs the chain with
+    other rates; `block_shape` draws block durations from a Weibull with that shape and the
+    true mean block, open durations exponential, simulated from BURN_CYCLES mean cycles
+    before the last pass. The catalog always uses `rates`.
     """
+    truth_rates = true_rates or rates
     rng = random.Random(seed)
     length = {e["id"]: e["length_m"] for e in network["edges"]}
     segments = sorted(rng.sample(sorted(length), n_uncertain))
     pi, records, truth = rates.blocked_share, [], {}
     for s in segments:
         age = rng.uniform(0, max_age_s)
-        then = rng.random() < pi
-        report = rng.random() < detector.p_report_blocked(then, length[s])
+        if block_shape is None:
+            then = rng.random() < pi
+            report = rng.random() < detector.p_report_blocked(then, length[s])
+            stay = math.exp(-truth_rates.k * age)
+            p_now = truth_rates.blocked_share + ((1.0 if then else 0.0) - truth_rates.blocked_share) * stay
+            now = rng.random() < p_now
+        else:
+            then, now = renewal_states(rng, age, truth_rates, block_shape)
+            report = rng.random() < detector.p_report_blocked(then, length[s])
         p0 = detector.posterior(pi, report, length[s])
-        stay = math.exp(-rates.k * age)
-        p_now = pi + ((1.0 if then else 0.0) - pi) * stay
         records.append(Record(s, length[s], p0, -age))
-        truth[s] = rng.random() < p_now
+        truth[s] = now
     return records, truth
 
 
-def scenario(network: dict, records: list[Record], now: float, rates: Rates = Rates(), name: str = "map_keeper") -> dict:
+BURN_CYCLES = 40
+
+
+def renewal_states(rng: random.Random, age: float, rates: Rates, block_shape: float) -> tuple[bool, bool]:
+    """Blocked at the last pass (time -age) and now (time 0), for alternating Weibull blocks and
+    exponential opens with the same means as `rates`."""
+    mean_open = rates.mean_block_s * (1 - rates.blocked_share) / rates.blocked_share
+    scale = rates.mean_block_s / math.gamma(1 + 1 / block_shape)
+    t = -age - BURN_CYCLES * (rates.mean_block_s + mean_open)
+    blocked = rng.random() < rates.blocked_share
+    then = None
+    while True:
+        end = t + (rng.weibullvariate(scale, block_shape) if blocked else rng.expovariate(1 / mean_open))
+        if then is None and end > -age:
+            then = blocked
+        if end > 0:
+            return then, blocked
+        t, blocked = end, not blocked
+
+
+def scenario(network: dict, records: list[Record], now: float, rates: Rates = Rates(), name: str = "map_keeper",
+             penalty: float = PENALTY_S) -> dict:
     """An inquisitive-map scenario: costs in seconds of driving, p_open from the catalog."""
     p = {r.segment: r.p(now, rates) for r in records}
     return {
@@ -158,5 +191,5 @@ def scenario(network: dict, records: list[Record], now: float, rates: Rates = Ra
         "edges": [{"id": e["id"], "u": e["u"], "v": e["v"], "length": e["length_m"] / ROUTE_SPEED_MS,
                    "p_open": 1 - p.get(e["id"], 0.0)} for e in network["edges"]],
         "sensors": [], "start": network["start"], "goal": network["goal"], "budget": 0,
-        "failure_penalty": PENALTY_S,
+        "failure_penalty": penalty,
     }

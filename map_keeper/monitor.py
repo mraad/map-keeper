@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from .catalog import Detector, Rates, Record, crossing_time, load_core, scenario
+from .catalog import PENALTY_S, Detector, Rates, Record, crossing_time, load_core, scenario
 
 STALE_DRIFT = 0.5
 RISK_S = 30.0  # 300 m of flight at 10 m/s
@@ -47,10 +47,11 @@ def stale_age(record: Record, rates: Rates = Rates(), drift: float = STALE_DRIFT
 class Risk:
     """Value of one detector look per uncertain segment, at any catalog time."""
 
-    def __init__(self, network: dict, records: list[Record], rates: Rates = Rates(), detector: Detector = Detector()):
+    def __init__(self, network: dict, records: list[Record], rates: Rates = Rates(), detector: Detector = Detector(),
+                 penalty: float = PENALTY_S):
         self.core = load_core()
         self.records, self.rates, self.detector = records, rates, detector
-        sc = self.core.Scenario.from_dict(scenario(network, records, 0.0, rates))
+        sc = self.core.Scenario.from_dict(scenario(network, records, 0.0, rates, penalty=penalty))
         self.belief = self.core.Belief(sc)  # worlds and losses do not depend on time
         columns = [self.belief.edge_index[r.segment] for r in records]
         self.open = np.array([[w[c] for c in columns] for w in self.belief.worlds], dtype=bool)  # worlds x segments
@@ -65,7 +66,11 @@ class Risk:
 
     def values(self, now: float) -> dict[str, float]:
         """Expected loss now minus expected loss after one look, per segment (seconds)."""
-        w = self.weights(now)
+        return self.values_for(self.weights(now))
+
+    def values_for(self, w: np.ndarray) -> dict[str, float]:
+        """As `values`, for any (possibly unnormalised) world weights, e.g. a posterior."""
+        w = w / w.sum()
         risk = (self.losses @ w).min()
         # Unnormalised posteriors: P(report) * min expected loss = min of (losses @ (w * likelihood)).
         after = (self.losses @ (w[:, None] * self.lik_open)).min(axis=0) \
