@@ -5,29 +5,26 @@ Uses only saved files: gate-2 detections and manifests, and data/osm_roads.json.
 Usage: scripts/fp_carriageway.py
 Writes results/w2-fp/summary.json.
 """
-import importlib.util
 import json
 import math
 import sys
 from pathlib import Path
 
+import build_network  # noqa: E402  (scripts/ is on sys.path when a script runs)
+import gate_score  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from map_keeper.catalog import HALF_WIDTH_M  # noqa: E402
+from map_keeper.geo import box_ground, line_dist  # noqa: E402
+
 GATE = ROOT / "results" / "w1-gate"
 OUT = ROOT / "results" / "w2-fp" / "summary.json"
 PHASES = ("C", "D")
 ALTITUDE = 45
-HALF_WIDTH_M = 4.0  # registered
 SENSITIVITY_M = (3.0, 6.0)  # reported, not used
 STEP_M = 0.5
-
-
-def load(name: str):
-    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / f"{name}.py")
-    assert spec and spec.loader
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[name] = module
-    spec.loader.exec_module(module)
-    return module
 
 
 def affine_fit(pairs: list[tuple[float, float, float, float]]):
@@ -49,13 +46,6 @@ def affine_fit(pairs: list[tuple[float, float, float, float]]):
 
     cx, cz = solve(0), solve(1)
     return lambda lat, lon: (cx[0] + cx[1] * lon + cx[2] * lat, cz[0] + cz[1] * lon + cz[2] * lat)
-
-
-def seg_dist(p, a, b) -> float:
-    ax, az, bx, bz = *a, *b
-    dx, dz = bx - ax, bz - az
-    t = 0.0 if dx == dz == 0 else max(0.0, min(1.0, ((p[0] - ax) * dx + (p[1] - az) * dz) / (dx * dx + dz * dz)))
-    return math.hypot(p[0] - ax - t * dx, p[1] - az - t * dz)
 
 
 def metres_inside(lines, cx: float, cz: float, hw: float, hh: float) -> float:
@@ -93,9 +83,8 @@ def poisson_ci(k: int, conf: float = 0.95) -> tuple[float, float]:
 
 
 def main() -> None:
-    score, network = load("gate_score"), load("build_network")
     roads = json.loads((ROOT / "data" / "osm_roads.json").read_text())
-    ways = [w for w in roads["elements"] if w["type"] == "way" and w["tags"].get("highway") in network.KEEP]
+    ways = [w for w in roads["elements"] if w["type"] == "way" and w["tags"].get("highway") in build_network.KEEP]
     frames, pairs = [], []
     for phase in PHASES:
         manifest = json.loads((GATE / f"manifest_{phase}.json").read_text())
@@ -104,7 +93,7 @@ def main() -> None:
             pairs += [(o["lat"], o["lon"], o["x"], o["z"]) for o in f["objects"]]
             if f["kind"] == "empty" and f["altitude_nominal_m"] == ALTITUDE:
                 frames.append((phase, f, [b for b in boxes[f["file"]]
-                                          if b["name"] in score.VEHICLE and b["conf"] >= score.CONF_GATE]))
+                                          if b["name"] in gate_score.VEHICLE and b["conf"] >= gate_score.CONF_GATE]))
     to_xz = affine_fit(pairs)
     residual = max(math.dist(to_xz(lat, lon), (x, z)) for lat, lon, x, z in pairs)
     lines = [[to_xz(g["lat"], g["lon"]) for g in w["geometry"]] for w in ways]
@@ -117,15 +106,13 @@ def main() -> None:
         hw, hh = f["width"] * mpp / 2, f["height"] * mpp / 2
         frame_m = metres_inside(lines, cx, cz, hw, hh)
         metres += frame_m
-        counts = {}
+        dists = []  # each box's distance to the nearest street centreline
+        for b in bs:
+            east, south = box_ground(b, f)
+            dists.append(min(line_dist((cx + east, cz + south), line) for line in lines))
+        counts = {w: sum(d <= w for d in dists) for w in widths}
         for w in widths:
-            k = 0
-            for b in bs:
-                u, v = (b["xyxy"][0] + b["xyxy"][2]) / 2, (b["xyxy"][1] + b["xyxy"][3]) / 2
-                p = (cx + (u - f["width"] / 2) * mpp, cz + (v - f["height"] / 2) * mpp)
-                k += any(seg_dist(p, a, c) <= w for line in lines for a, c in zip(line, line[1:]))
-            on[w] += k
-            counts[w] = k
+            on[w] += counts[w]
         n_boxes += len(bs)
         per_frame.append({"file": f["file"], "boxes": len(bs), "on_carriageway_4m": counts[HALF_WIDTH_M],
                           "street_m": round(frame_m, 1)})

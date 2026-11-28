@@ -2,7 +2,6 @@
 
 Run: uv run --with fastmcp --with numpy python -m unittest discover -s tests -v
 """
-import math
 import random
 import sys
 import unittest
@@ -11,13 +10,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from map_keeper.catalog import Rates, load_core, load_network, renewal_states, sample, scenario  # noqa: E402
+from map_keeper.catalog import Rates, load_core, load_network, p_blocked, renewal_states, sample, scenario  # noqa: E402
 from map_keeper.evaluate import (BUDGET_S, FLIGHT_MS, TOUR, Config, Flight, decision_aware,  # noqa: E402
-                                 make_world, run_seed, tour, uniform)
+                                 make_world, next_look, run_seed, tour, uniform)
 
 NET = load_network()
 CORE = load_core()
-_, TOUR_M = tour(NET)
 
 
 class Setup(unittest.TestCase):
@@ -35,7 +33,7 @@ class Posterior(unittest.TestCase):
     def test_flight_matches_belief_update(self):
         cfg = Config()
         for seed in (1, 2, 3):
-            world = make_world(NET, seed, cfg, TOUR_M)
+            world = make_world(NET, seed, cfg)
             f = Flight(world)
             belief = CORE.Belief(CORE.Scenario.from_dict(scenario(NET, world.records, 0.0)))
             for r in world.records[:4] + world.records[:1]:  # one segment twice
@@ -52,20 +50,19 @@ class Posterior(unittest.TestCase):
     def test_decision_aware_stops_only_when_no_look_pays(self):
         cfg = Config()
         for seed in range(10):
-            world = make_world(NET, seed, cfg, TOUR_M)
+            world = make_world(NET, seed, cfg)
             looks = decision_aware(world)["looks"]
             f = Flight(world)  # replay to the stop and check the rule there
-            while sum(f.looks.values()) < looks:
-                values = world.risk.values_for(f.w)
-                s = max((v / (f.look_cost_m(s) / FLIGHT_MS), s) for s, v in sorted(values.items()) if f.fits(s))[1]
+            while (s := next_look(f)) is not None:
                 f.look(s)
+            self.assertEqual(sum(f.looks.values()), looks)
             values = world.risk.values_for(f.w)
             for s, v in values.items():
                 if f.fits(s):
                     self.assertLessEqual(v, f.look_cost_m(s) / FLIGHT_MS + 1e-9)
 
     def test_run_seed_is_deterministic(self):
-        self.assertEqual(run_seed(NET, 4, Config(), TOUR_M), run_seed(NET, 4, Config(), TOUR_M))
+        self.assertEqual(run_seed(NET, 4, Config()), run_seed(NET, 4, Config()))
 
 
 class Arms(unittest.TestCase):
@@ -85,7 +82,7 @@ class Arms(unittest.TestCase):
         rng, rates, age = random.Random(0), Rates(), 3 * Rates().mean_block_s
         pairs = [renewal_states(rng, age, rates, 0.5) for _ in range(20000)]
         stay = sum(t and n for t, n in pairs) / sum(t for t, _ in pairs)
-        memoryless = rates.blocked_share + (1 - rates.blocked_share) * math.exp(-rates.k * age)
+        memoryless = p_blocked(1.0, age, rates)
         self.assertGreater(stay, memoryless)
 
 

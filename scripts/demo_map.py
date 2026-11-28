@@ -22,10 +22,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-import numpy as np  # noqa: E402
-
 from map_keeper.catalog import load_network  # noqa: E402
-from map_keeper.evaluate import Config, Flight, make_world, tour  # noqa: E402
+from map_keeper.evaluate import Config, Flight, make_world  # noqa: E402
 
 RUN = ROOT / "results" / "w4-demo" / "run.json"
 OUT = ROOT / "results" / "w4-demo" / "map"
@@ -72,7 +70,6 @@ def main() -> None:
     args = ap.parse_args()
     run = json.loads(RUN.read_text())
     network = load_network()
-    segs = {e["id"]: e for e in network["edges"]}
     OUT.mkdir(parents=True, exist_ok=True)
 
     def cmd(*a: str) -> None:
@@ -81,12 +78,12 @@ def main() -> None:
             sys.exit(f"map-command {a[0]} failed: {r.stderr or r.stdout}")
 
     # Replay the recorded reports: the route the decision takes before any look and after each one.
-    world = make_world(network, run["seed"], Config(), tour(network)[1])
-    flight, routes = Flight(world), []
-    for step in [None, *run["steps"]]:
-        if step:
-            flight.look(step["segment"], step["report_blocked"])
-        routes.append(world.risk.belief.scenario.routes[int(np.argmin(world.risk.losses @ flight.w))])
+    world = make_world(network, run["seed"], Config())
+    flight, segs = Flight(world), world.segs
+    routes = [flight.route()]
+    for step in run["steps"]:
+        flight.look(step["segment"], step["report_blocked"])
+        routes.append(flight.route())
     assert list(routes[0]) == run["catalog_route"] and list(routes[-1]) == run["route"]
 
     states = [run["prior_p_blocked"]] + [s["p_blocked_after"] for s in run["steps"]]

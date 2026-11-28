@@ -6,15 +6,13 @@ loss itself is inquisitive-map's Belief.route_loss.
 """
 from __future__ import annotations
 
-import hashlib
-import json
 import math
 import random
 from dataclasses import dataclass, field
 
 import numpy as np
 
-from .catalog import PENALTY_S, Detector, Rates, Record, sample
+from .catalog import PENALTY_S, Detector, Rates, Record, load_core, sample
 from .monitor import Risk
 
 FLIGHT_MS = 10.0
@@ -34,8 +32,8 @@ class Config:
 
 
 def uniform(seed: int, segment: str, k: int) -> float:
-    digest = hashlib.sha256(json.dumps([seed, segment, k]).encode()).digest()
-    return int.from_bytes(digest[:8], "big") / 2**64
+    """SHA-256(seed, segment, k) as a uniform number: inquisitive-map's own `uniform`."""
+    return load_core().uniform(seed, segment, k)
 
 
 def tour(network: dict) -> tuple[list[str], float]:
@@ -95,16 +93,20 @@ class Flight:
     def p_blocked(self, s: str) -> float:
         return float(self.w[~self.world.risk.open[:, self.world.column[s]]].sum())
 
+    def route(self) -> tuple[str, ...]:
+        """The route with the lowest expected loss under the current posterior (first on ties)."""
+        risk = self.world.risk
+        return risk.belief.scenario.routes[int(np.argmin(risk.losses @ self.w))]
+
     def result(self) -> dict:
-        risk, cfg = self.world.risk, self.world.cfg
-        index = int(np.argmin(risk.losses @ self.w))
-        route = risk.belief.scenario.routes[index]
-        realised = risk.belief.route_loss(route, self.world.true_world)
-        route_s = sum(risk.belief.scenario.edges[risk.belief.edge_index[e]].length for e in route)
-        flight_s = self.metres / FLIGHT_MS * cfg.price
+        belief = self.world.risk.belief
+        route = self.route()
+        realised = belief.route_loss(route, self.world.true_world)
+        route_s = sum(belief.scenario.edges[belief.edge_index[e]].length for e in route)
+        flight_s = self.metres / FLIGHT_MS * self.world.cfg.price
+        penalty_s = realised - route_s
         return {"loss": realised + flight_s, "route_s": route_s, "flight_s": flight_s,
-                "penalty_s": realised - route_s, "blocked": realised - route_s > 0,
-                "looks": sum(self.looks.values())}
+                "penalty_s": penalty_s, "blocked": penalty_s > 0, "looks": sum(self.looks.values())}
 
 
 @dataclass
@@ -127,11 +129,12 @@ class World:
         self.true_world = tuple(not self.truth.get(e.id, False) for e in b.scenario.edges)
 
 
-def make_world(network: dict, seed: int, cfg: Config, budget_m: float) -> World:
+def make_world(network: dict, seed: int, cfg: Config) -> World:
+    """One world; the flight budget is the registered lawnmower tour."""
     records, truth = sample(network, seed, cfg.rates, cfg.detector, true_rates=cfg.true_rates,
                             block_shape=cfg.block_shape)
     risk = Risk(network, records, cfg.rates, cfg.detector, penalty=cfg.penalty)
-    return World(network, seed, cfg, records, truth, risk, budget_m)
+    return World(network, seed, cfg, records, truth, risk, tour(network)[1])
 
 
 def next_look(f: Flight, stop: bool = True) -> str | None:
@@ -157,13 +160,18 @@ def decision_aware(world: World, stop: bool = True) -> dict:
     return f.result()
 
 
-def lawnmower(world: World) -> dict:
+def fly_in_order(world: World, order: list[str]) -> dict:
+    """Look at the segments in order; stop at the first one that does not fit the budget."""
     f = Flight(world)
-    for s in TOUR:
+    for s in order:
         if not f.fits(s):
             break
         f.look(s)
     return f.result()
+
+
+def lawnmower(world: World) -> dict:
+    return fly_in_order(world, TOUR)
 
 
 def catalog_only(world: World) -> dict:
@@ -183,14 +191,9 @@ def uncertainty_first(world: World) -> dict:
 
 
 def random_order(world: World) -> dict:
-    f = Flight(world)
     order = sorted(world.column)
     random.Random(f"random-{world.seed}").shuffle(order)
-    for s in order:
-        if not f.fits(s):
-            break
-        f.look(s)
-    return f.result()
+    return fly_in_order(world, order)
 
 
 RUN = {"decision_aware": decision_aware, "lawnmower": lawnmower, "catalog_only": catalog_only,
@@ -198,8 +201,8 @@ RUN = {"decision_aware": decision_aware, "lawnmower": lawnmower, "catalog_only":
        "decision_aware_no_stop": lambda w: decision_aware(w, stop=False)}
 
 
-def run_seed(network: dict, seed: int, cfg: Config, budget_m: float) -> dict:
-    world = make_world(network, seed, cfg, budget_m)
+def run_seed(network: dict, seed: int, cfg: Config) -> dict:
+    world = make_world(network, seed, cfg)
     return {"seed": seed, **{p: RUN[p](world) for p in POLICIES}}
 
 
