@@ -29,7 +29,7 @@ run. Plan and progress: `tasks/todo.md`.
 ## Run the sim
 
 map-keeper drives [drone-sim](https://github.com/mraad/drone-sim) through its MCP endpoint. It needs the
-`capture_frame`, `place_object` and `remove_object` tools (drone-sim pull request 21).
+`capture_frame`, `place_object` and `remove_object` tools (drone-sim `main` from commit `9349c14`).
 
 ```bash
 ./scripts/build_scene.py

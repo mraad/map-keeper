@@ -5,7 +5,7 @@ https://claude.ai/artifact/Lrvw7wkvUj7uiJTHy4bYKV
 
 ## W1 (30 Nov – 6 Dec): frames and the detection gate
 
-- [x] drone-sim PR: `capture_frame`, `place_object`, `remove_object` (branch `feat/capture-place`, PR open, not merged)
+- [x] drone-sim PR: `capture_frame`, `place_object`, `remove_object` (PR 21, merged 2026-11-28 as `9349c14`)
 - [x] IGN BD ORTHO 20 cm: `scripts/build_scene.py` writes `data/cite_ortho.tif` (new scene: Ile de la Cite, flat)
 - [x] Car models: Kenney trucks (low-poly), Car Concept (realistic, CC-BY-4.0), milk truck; `MODELS.md`.
       All load in drone-sim (`results/w1-models/`). Gap: no ordinary sedan
@@ -64,4 +64,4 @@ Altitude as an action, vehicles moving during a flight, approximate inference on
   2 km Notre-Dame scene cannot show 20 cm imagery. The Ile de la Cite scene (1,135 m x 946 m) shows at
   0.28 m per pixel and holds the island, both river arms and the bridges.
 - The scene is flat (no DEM): the 30 m surface model tilts streets and buries wheels.
-- drone-sim branch `feat/capture-place` must be checked out until PR 21 merges.
+- drone-sim PR 21 merged 2026-11-28; use drone-sim `main`.
