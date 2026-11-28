@@ -73,10 +73,11 @@ def main() -> None:
     run = json.loads((DEMO / "run.json").read_text())
     maps = [DEMO / "map" / f"step_{k}.png" for k in range(len(run["steps"]) + 1)]
     shots: list[tuple[Image.Image, float]] = []  # (panel, seconds)
-    p0 = run["prior_p_blocked"]
+    states = [run["prior_p_blocked"]] + [s["p_blocked_after"] for s in run["steps"]]
+    sensor = f"Real detector ({run['detector']['weights']}) at {run['altitude_m']} m."
     shots.append((panel(maps[0], None, "The catalog's route, before any flight", [
-        f"12 uncertain segments; P(blocked) from record age. Highest: {max(p0.values()):.2f}.",
-        "Blue: the route the catalog chooses now. It uses s12 (Quai Saint-Michel).",
+        f"{len(states[0])} uncertain segments; P(blocked) from record age. Highest: {max(states[0].values()):.2f}.",
+        f"Blue: the route the catalog chooses now: {' '.join(run['catalog_route'])}.",
     ]), 5.0))
     for k, step in enumerate(run["steps"], start=1):
         name = ", ".join(step["names"])
@@ -85,18 +86,22 @@ def main() -> None:
             n_on = sum(b["on_carriageway"] for b in f["boxes"])
             shots.append((panel(maps[k - 1], frame_with_boxes(DEMO / "frames" / f["file"], f["boxes"]),
                                 f"Look {k}: {step['segment']} ({name})", [
-                                    f"Value of this look: {v:.1f} s of route loss. Real detector (YOLO26m-OBB, DOTAv1) at 45 m.",
-                                    f"Frame {f['file']}: {n_on} vehicle box(es) within 4 m of the centreline (magenta)."]), 0.8))
+                                    f"Value of this look: {v:.1f} s of route loss. {sensor}",
+                                    f"Frame {f['file']}: {n_on} vehicle box(es) within {run['half_width_m']:g} m "
+                                    "of the centreline (magenta)."]), 0.8))
         p = step["p_blocked_after"][step["segment"]]
         best = max(step["frames"], key=lambda f: sum(b["on_carriageway"] for b in f["boxes"]))
         shots.append((panel(maps[k], frame_with_boxes(DEMO / "frames" / best["file"], best["boxes"]), f"After look {k}: {step['segment']} reported "
                             f"{'BLOCKED' if step['report_blocked'] else 'open'}", [
-                                f"P(blocked) of {step['segment']}: {p0[step['segment']] if k == 1 else run['steps'][k - 2]['p_blocked_after'][step['segment']]:.3f} -> {p:.3f}.",
+                                f"P(blocked) of {step['segment']}: {states[k - 1][step['segment']]:.3f} -> {p:.3f}.",
                                 "Blue: the route the decision takes now."]), 3.5))
     r, c = run["result"], run["catalog_only"]
-    shots.append((panel(maps[-1], None, "Decision: drive over Pont Saint-Michel", [
-        f"With the flight: loss {r['loss']:.0f} s ({r['route_s']:.0f} s route + {r['flight_s']:.0f} s flight, no block).",
-        f"Catalog only: loss {c['loss']:.0f} s (its route enters the blocked s12: +600 s). One world; the evaluation is in docs/RESULTS_W3.md."]), 6.0))
+    def outcome(x: dict) -> str:
+        return f"enters a block: +{x['penalty_s']:.0f} s" if x["blocked"] else "no block"
+
+    shots.append((panel(maps[-1], None, f"Decision: route {' '.join(run['route'])}", [
+        f"With the flight: loss {r['loss']:.0f} s ({r['route_s']:.0f} s route + {r['flight_s']:.0f} s flight, {outcome(r)}).",
+        f"Catalog only: loss {c['loss']:.0f} s ({outcome(c)}). One world; the evaluation is in docs/RESULTS_W3.md."]), 6.0))
 
     stills = ROOT / "docs" / "images"
     with tempfile.TemporaryDirectory() as tmp:

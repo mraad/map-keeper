@@ -49,14 +49,14 @@ class Risk:
 
     def __init__(self, network: dict, records: list[Record], rates: Rates = Rates(), detector: Detector = Detector(),
                  penalty: float = PENALTY_S):
-        self.core = load_core()
-        self.records, self.rates, self.detector = records, rates, detector
-        sc = self.core.Scenario.from_dict(scenario(network, records, 0.0, rates, penalty=penalty))
-        self.belief = self.core.Belief(sc)  # worlds and losses do not depend on time
+        core = load_core()
+        self.records, self.rates = records, rates
+        sc = core.Scenario.from_dict(scenario(network, records, 0.0, rates, penalty=penalty))
+        self.belief = core.Belief(sc)  # worlds and losses do not depend on time
         columns = [self.belief.edge_index[r.segment] for r in records]
         self.open = np.array([[w[c] for c in columns] for w in self.belief.worlds], dtype=bool)  # worlds x segments
         self.losses = np.array(self.belief.losses)  # routes x worlds
-        sensors = [detector.sensor(self.core, r) for r in records]
+        sensors = [detector.sensor(core, r) for r in records]
         # P(report open | world) for a look at each segment: worlds x segments
         self.lik_open = np.where(self.open, [s.sensitivity for s in sensors], [1 - s.specificity for s in sensors])
 

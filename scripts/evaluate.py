@@ -15,6 +15,7 @@ import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
+from functools import partial
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -35,14 +36,9 @@ CELLS = [replace(BASE, penalty=PENALTY_S * a, price=b) for a in (0.5, 1, 2, 4) f
         [replace(BASE, detector=Detector(r, rho / 1000)) for r in (0.95, 0.85, 0.75) for rho in (0.52, 1.91, 4.89)]
 
 
-def work(args):
-    network, seed, cfg, budget_m = args
-    return run_seed(network, seed, cfg, budget_m)
-
-
-def run(name: str, seeds: range, cfg: Config, network: dict, budget_m: float, pool) -> dict:
+def run(name: str, seeds: range, cfg: Config, network: dict, pool) -> dict:
     t = time.time()
-    rows = list(pool.map(work, [(network, s, cfg, budget_m) for s in seeds], chunksize=8))
+    rows = list(pool.map(partial(run_seed, network, cfg=cfg), seeds, chunksize=8))
     summary = summarise(rows)
     print(f"{name}: {len(rows)} seeds in {time.time() - t:.0f} s; "
           f"lawnmower - decision_aware = {summary['policies']['lawnmower']['minus_decision_aware']}")
@@ -63,14 +59,14 @@ def main() -> None:
             if name == "sensitivity":
                 cells = []
                 for i, cfg in enumerate(CELLS):
-                    r = run(f"cell {i}", range(400000 + 1000 * i, 400000 + 1000 * i + 200), cfg, network, metres, pool)
+                    r = run(f"cell {i}", range(400000 + 1000 * i, 400000 + 1000 * i + 200), cfg, network, pool)
                     cells.append({"cell": i, "penalty": cfg.penalty, "price": cfg.price,
                                   "recall": cfg.detector.recall, "rho_per_km": round(cfg.detector.rho_per_m * 1000, 4),
                                   "summary": r["summary"], "rows": r["rows"]})
                 (OUT / "sensitivity.json").write_text(json.dumps({"run": "sensitivity", "cells": cells}) + "\n")
                 continue
             seeds, cfg = RUNS[name]
-            (OUT / f"{name}.json").write_text(json.dumps(run(name, seeds, cfg, network, metres, pool)) + "\n")
+            (OUT / f"{name}.json").write_text(json.dumps(run(name, seeds, cfg, network, pool)) + "\n")
 
 
 if __name__ == "__main__":

@@ -21,28 +21,18 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from map_keeper.geo import polyline_m, to_xy  # noqa: E402
+
 ROADS = ROOT / "data" / "osm_roads.json"
 OUT = ROOT / "data" / "network.json"
 FIGURE = ROOT / "docs" / "images" / "network.jpg"
 ORTHO = ROOT / "data" / "cite_ortho.tif"
-BOUNDS = {"min_lon": 2.3385, "min_lat": 48.8505, "max_lon": 2.354, "max_lat": 48.859}
 KEEP = {"primary", "secondary", "tertiary"}
 MERGE_M = 20.0
 # The two ends of the decision: every A-B route crosses the island.
 ENDS = {"A": ("Place Saint-Michel", 48.8533, 2.3437), "B": ("Hotel de Ville", 48.8564, 2.3522)}
-M_LAT = 111_320.0
-M_LON = M_LAT * math.cos(math.radians((BOUNDS["min_lat"] + BOUNDS["max_lat"]) / 2))
-
-
-def to_xy(lat: float, lon: float) -> tuple[float, float]:
-    """Metres east and north of the scene's south-west corner."""
-    return (lon - BOUNDS["min_lon"]) * M_LON, (lat - BOUNDS["min_lat"]) * M_LAT
-
-
-def polyline_m(points: list[list[float]]) -> float:
-    xy = [to_xy(lat, lon) for lat, lon in points]
-    return sum(math.dist(a, b) for a, b in zip(xy, xy[1:]))
-
 
 def build(roads: dict) -> dict:
     ways = [w for w in roads["elements"] if w["type"] == "way" and w["tags"].get("highway") in KEEP]
@@ -94,7 +84,8 @@ def build(roads: dict) -> dict:
         members.setdefault(c, []).append(n)
     centre = {c: (sum(where[n][0] for n in ns) / len(ns), sum(where[n][1] for n in ns) / len(ns))
               for c, ns in members.items()}
-    ends = {k: min(centre, key=lambda c: math.dist(to_xy(*centre[c]), to_xy(lat, lon)))
+    cxy = {c: to_xy(*ll) for c, ll in centre.items()}
+    ends = {k: min(centre, key=lambda c: math.dist(cxy[c], to_xy(lat, lon)))
             for k, (_, lat, lon) in ENDS.items()}
 
     # Drop dead ends and join edges through nodes of degree 2 (never at A or B); a join
@@ -150,18 +141,20 @@ def build(roads: dict) -> dict:
         raise ValueError("A and B are not in the largest connected part")
 
     # Stable ids: nodes west to east, edges by their node ids.
-    nodes = sorted(main, key=lambda c: (to_xy(*centre[c])[0], to_xy(*centre[c])[1]))
+    nodes = sorted(main, key=lambda c: cxy[c])
     nid = {c: f"n{i:02d}" for i, c in enumerate(nodes)}
     for k, c in ends.items():
         nid[c] = k
     kept = sorted((tuple(sorted((nid[e["ends"][0]], nid[e["ends"][1]]))), e) for k, e in edges.items() if k <= main)
+    # points run from ends[0] to ends[1]; store them from u to v
+    oriented = [((u, v), e["points"] if nid[e["ends"][0]] == u else e["points"][::-1]) for (u, v), e in kept]
     return {
         "source": "data/osm_roads.json", "keep": sorted(KEEP), "merge_m": MERGE_M,
         "start": "A", "goal": "B", "ends": {k: v[0] for k, v in ENDS.items()},
-        "nodes": {nid[c]: {"x": round(to_xy(*centre[c])[0], 2), "y": round(to_xy(*centre[c])[1], 2),
+        "nodes": {nid[c]: {"x": round(cxy[c][0], 2), "y": round(cxy[c][1], 2),
                            "lat": round(centre[c][0], 7), "lon": round(centre[c][1], 7)} for c in nodes},
         "edges": [{"id": f"s{i:02d}", "u": u, "v": v, "length_m": round(e["length_m"], 2),
-                   "names": e["names"], "points": e["points"]} for i, ((u, v), e) in enumerate(kept)],
+                   "names": e["names"], "points": points} for i, (((u, v), e), (_, points)) in enumerate(zip(kept, oriented))],
     }
 
 

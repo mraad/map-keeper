@@ -26,13 +26,15 @@ CONF_GATE, CONF_KEEP = 0.25, 0.05
 VEHICLE = {"car", "bus", "truck", "small vehicle", "large vehicle"}  # class names, COCO and DOTA
 
 
-def detect(manifest: dict) -> dict:
+def predictor(gate: tuple[str, int, str]):
+    """Load the gate's weights (download into the repo root, check SHA-256) and return
+    (predict, info): predict(image path) gives every box with confidence >= CONF_KEEP."""
     import torch
     import ultralytics
     from ultralytics.utils.downloads import attempt_download_asset
 
     device = "mps" if torch.backends.mps.is_available() else "cuda" if torch.cuda.is_available() else "cpu"
-    weights, imgsz, sha = DETECTOR[manifest["phase"]]
+    weights, imgsz, sha = gate
     path = ROOT / weights
     if not path.exists():
         attempt_download_asset(path)  # into the repo root, whatever the working directory
@@ -40,22 +42,25 @@ def detect(manifest: dict) -> dict:
     if digest != sha:
         raise SystemExit(f"{path}: sha256 {digest}, but the gate used {sha}; get the registered file")
     model = ultralytics.YOLO(path)
-    frames = {}
-    for rec in manifest["frames"]:
-        result = model.predict(
-            str(OUT / "frames" / rec["file"]), imgsz=imgsz, conf=CONF_KEEP, device=device, verbose=False
-        )[0]
+
+    def predict(image: Path) -> list[dict]:
+        result = model.predict(str(image), imgsz=imgsz, conf=CONF_KEEP, device=device, verbose=False)[0]
         # oriented-box weights fill .obb; its .xyxy is the axis-aligned bounds of each box
         boxes = result.obb if result.obb is not None else result.boxes
-        frames[rec["file"]] = [
+        return [
             {"cls": int(c), "name": result.names[int(c)], "conf": round(float(p), 4),
              "xyxy": [round(float(v), 1) for v in box]}
             for box, p, c in zip(boxes.xyxy.tolist(), boxes.conf.tolist(), boxes.cls.tolist())
         ]
-    return {
-        "weights": weights, "imgsz": imgsz, "conf_keep": CONF_KEEP, "device": device,
-        "ultralytics": ultralytics.__version__, "torch": torch.__version__, "frames": frames,
-    }
+
+    info = {"weights": weights, "imgsz": imgsz, "conf_keep": CONF_KEEP, "device": device,
+            "ultralytics": ultralytics.__version__, "torch": torch.__version__}
+    return predict, info
+
+
+def detect(manifest: dict) -> dict:
+    predict, info = predictor(DETECTOR[manifest["phase"]])
+    return {**info, "frames": {rec["file"]: predict(OUT / "frames" / rec["file"]) for rec in manifest["frames"]}}
 
 
 def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:

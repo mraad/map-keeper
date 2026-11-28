@@ -21,40 +21,27 @@ Writes results/w4-demo/run.json and results/w4-demo/frames/*.jpg.
 import argparse
 import asyncio
 import base64
-import hashlib
-import importlib.util
 import json
 import math
 import random
 import sys
 from pathlib import Path
 
+import gate_capture  # noqa: E402  (scripts/ is on sys.path when a script runs)
+import gate_score  # noqa: E402
+from fastmcp import Client  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from fastmcp import Client  # noqa: E402
-
-from map_keeper.catalog import load_network  # noqa: E402
-from map_keeper.evaluate import Config, Flight, make_world, next_look, tour  # noqa: E402
+from map_keeper.catalog import HALF_WIDTH_M, load_network  # noqa: E402
+from map_keeper.evaluate import Config, Flight, make_world, next_look  # noqa: E402
+from map_keeper.geo import M_LON, box_ground, line_dist, offset, to_xy  # noqa: E402
 
 OUT = ROOT / "results" / "w4-demo"
 ALTITUDE_M = 45
 FRAME_STEP_M = 40.0  # a 45 m nadir frame covers 92 m x 52 m of ground
-HALF_WIDTH_M = 4.0  # registered carriageway rule
 MODEL = "car-concept"
-
-
-def load(name: str):
-    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / f"{name}.py")
-    assert spec and spec.loader
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[name] = module
-    spec.loader.exec_module(module)
-    return module
-
-
-capture, score, network_mod, fp = load("gate_capture"), load("gate_score"), load("build_network"), load("fp_carriageway")
-to_xy = network_mod.to_xy
 
 
 def along(points: list[list[float]], step: float) -> list[tuple[float, float]]:
@@ -89,45 +76,17 @@ def midpoint_site(points: list[list[float]]) -> dict:
     raise ValueError("empty polyline")
 
 
-def dist_to_polyline(p: tuple[float, float], points: list[list[float]]) -> float:
-    xy = [to_xy(*q) for q in points]
-    return min(fp.seg_dist(p, a, b) for a, b in zip(xy, xy[1:]))
-
-
-def detector():
-    import torch
-    import ultralytics
-
-    weights, imgsz, sha = score.GATE2
-    path = ROOT / weights
-    if hashlib.sha256(path.read_bytes()).hexdigest() != sha:
-        raise SystemExit(f"{path} is not the gate-2 weights file")
-    device = "mps" if torch.backends.mps.is_available() else "cuda" if torch.cuda.is_available() else "cpu"
-    model = ultralytics.YOLO(path)
-
-    def run(image: Path) -> list[dict]:
-        r = model.predict(str(image), imgsz=imgsz, conf=score.CONF_GATE, device=device, verbose=False)[0]
-        boxes = r.obb if r.obb is not None else r.boxes
-        return [{"name": r.names[int(c)], "conf": round(float(p), 4), "xyxy": [round(float(v), 1) for v in b]}
-                for b, p, c in zip(boxes.xyxy.tolist(), boxes.conf.tolist(), boxes.cls.tolist())
-                if r.names[int(c)] in score.VEHICLE]
-
-    return run, {"weights": weights, "imgsz": imgsz, "device": device, "ultralytics": ultralytics.__version__}
-
-
 async def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--seed", type=int, default=100030)
     ap.add_argument("--url", default="http://127.0.0.1:9017/mcp/")
     args = ap.parse_args()
     network = load_network()
-    _, budget_m = tour(network)
-    world = make_world(network, args.seed, Config(), budget_m)
-    flight = Flight(world)
-    segs = {e["id"]: e for e in network["edges"]}
+    world = make_world(network, args.seed, Config())
+    flight, segs = Flight(world), world.segs
     frames_dir = OUT / "frames"
     frames_dir.mkdir(parents=True, exist_ok=True)
-    detect, detector_info = detector()
+    predict, detector_info = gate_score.predictor(gate_score.GATE2)
 
     async with Client(args.url) as c:
         async def call(tool: str, **kw) -> dict:
@@ -140,13 +99,13 @@ async def main() -> None:
             await asyncio.sleep(1)
         else:
             raise SystemExit("no drone connected")
-        m_lon = capture.m_per_deg_lon((await call("get_extent"))["geographic"])
         await call("remove_object")
 
         rng = random.Random(f"demo-{args.seed}")
         placed = []
         for s in sorted(k for k, v in world.truth.items() if v):
-            for k, v in enumerate(capture.vehicles_for(midpoint_site(segs[s]["points"]), [MODEL] * 3, rng, m_lon)):
+            site = midpoint_site(segs[s]["points"])
+            for k, v in enumerate(gate_capture.vehicles_for(site, [MODEL] * 3, rng, M_LON)):
                 r = await call("place_object", id=f"{s}-{k}", model=f"/assets/{MODEL}.glb", lat=v["lat"],
                                lon=v["lon"], length_m=v["length_m"], heading_deg=v["heading_deg"])
                 if r["status"] != "completed":
@@ -158,7 +117,8 @@ async def main() -> None:
         while (s := next_look(flight)) is not None:
             values = {k: round(v, 3) for k, v in world.risk.values_for(flight.w).items()}
             _, far = flight.cost_m(s)
-            points = segs[s]["points"] if far == segs[s]["v"] else segs[s]["points"][::-1]
+            points = segs[s]["points"] if far == segs[s]["v"] else segs[s]["points"][::-1]  # points run u to v
+            centreline = [to_xy(*p) for p in points]
             frames, on_road = [], []
             for i, (lat, lon) in enumerate(along(points, FRAME_STEP_M)):
                 for _attempt in range(3):
@@ -172,17 +132,18 @@ async def main() -> None:
                 m = json.loads(meta.text)
                 name = f"step{len(steps):02d}_{s}_{flight.looks.get(s, 0)}_{i:02d}.jpg"
                 (frames_dir / name).write_bytes(base64.b64decode(image.data))
-                mpp, g = m["ground_m_per_px"], m["geo"]
+                g = m["geo"]
                 boxes = []
-                for b in detect(frames_dir / name):
-                    u, v = (b["xyxy"][0] + b["xyxy"][2]) / 2, (b["xyxy"][1] + b["xyxy"][3]) / 2
-                    east, north = (u - m["width"] / 2) * mpp, -(v - m["height"] / 2) * mpp
-                    lat_b, lon_b = g["lat"] + north / capture.M_LAT, g["lon"] + east / m_lon
-                    d = dist_to_polyline(to_xy(lat_b, lon_b), segs[s]["points"])
+                for b in predict(frames_dir / name):
+                    if b["name"] not in gate_score.VEHICLE or b["conf"] < gate_score.CONF_GATE:
+                        continue
+                    east, south = box_ground(b, m)
+                    lat_b, lon_b = offset(g["lat"], g["lon"], east, -south)
+                    d = line_dist(to_xy(lat_b, lon_b), centreline)
                     boxes.append({**b, "lat": round(lat_b, 7), "lon": round(lon_b, 7), "dist_m": round(d, 2),
                                   "on_carriageway": d <= HALF_WIDTH_M})
                 on_road += [b for b in boxes if b["on_carriageway"]]
-                frames.append({"file": name, "geo": g, "ground_m_per_px": mpp, "boxes": boxes})
+                frames.append({"file": name, "geo": g, "ground_m_per_px": m["ground_m_per_px"], "boxes": boxes})
                 track.append([round(v, 2) for v in to_xy(lat, lon)])
             report = flight.look(s, bool(on_road))
             steps.append({"segment": s, "names": segs[s]["names"], "value_before_s": values, "report_blocked": report,
@@ -191,10 +152,7 @@ async def main() -> None:
             print(f"look {s}: {len(frames)} frames, {len(on_road)} boxes on the carriageway -> "
                   f"{'blocked' if report else 'open'}; P(blocked) = {steps[-1]['p_blocked_after'][s]}", flush=True)
 
-    result = flight.result()
-    import numpy as np  # noqa: E402  (after the flight, for the chosen route only)
-    route = world.risk.belief.scenario.routes[int(np.argmin(world.risk.losses @ flight.w))]
-    catalog_route = world.risk.belief.scenario.routes[int(np.argmin(world.risk.losses @ world.prior))]
+    result, route, catalog_route = flight.result(), flight.route(), Flight(world).route()
     run = {"seed": args.seed, "detector": detector_info, "altitude_m": ALTITUDE_M, "frame_step_m": FRAME_STEP_M,
            "half_width_m": HALF_WIDTH_M, "truth": world.truth, "prior_p_blocked": prior, "vehicles": placed,
            "steps": steps, "track_xy": track, "route": list(route), "catalog_route": list(catalog_route),

@@ -26,6 +26,7 @@ ROUTE_SPEED_MS = 30 / 3.6  # car, 30 km/h
 PENALTY_S = 600.0  # once per route that enters a blocked segment (inquisitive-map's failure_penalty)
 N_UNCERTAIN = 12  # the exact-inference limit
 MAX_AGE_S = 7200.0
+HALF_WIDTH_M = 4.0  # a vehicle box is on the carriageway within this of the centreline (docs/FP_CARRIAGEWAY.md)
 
 # inquisitive-map's core (inquisitive_map/core.py), copied unchanged: inquisitive-map is not public.
 # The same SHA-256 pin as recursive-improvement-lab; never edit the copy.
@@ -149,9 +150,7 @@ def sample(network: dict, seed: int, rates: Rates = Rates(), detector: Detector 
         if block_shape is None:
             then = rng.random() < pi
             report = rng.random() < detector.p_report_blocked(then, length[s])
-            stay = math.exp(-truth_rates.k * age)
-            p_now = truth_rates.blocked_share + ((1.0 if then else 0.0) - truth_rates.blocked_share) * stay
-            now = rng.random() < p_now
+            now = rng.random() < p_blocked(1.0 if then else 0.0, age, truth_rates)
         else:
             then, now = renewal_states(rng, age, truth_rates, block_shape)
             report = rng.random() < detector.p_report_blocked(then, length[s])

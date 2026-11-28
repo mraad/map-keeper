@@ -69,6 +69,10 @@ class Detection(unittest.TestCase):
         self.assertAlmostEqual(d.posterior(0.1, True, 200.0), 0.1 * 0.95 / (0.1 * 0.95 + 0.9 * false))
         self.assertAlmostEqual(d.posterior(0.1, False, 200.0), 0.1 * 0.05 / (0.1 * 0.05 + 0.9 * (1 - false)))
 
+    def test_rate_is_the_measured_one(self):
+        summary = json.loads((ROOT / "results" / "w2-fp" / "summary.json").read_text())
+        self.assertEqual(round(summary["registered"]["rho_per_m"], 7), Detector().rho_per_m)
+
     def test_sensor_speaks_open(self):
         d = Detector()
         r = Record("s00", 300.0, 0.1, 0.0)
