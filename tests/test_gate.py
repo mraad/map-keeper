@@ -81,23 +81,33 @@ class PageContinuity(unittest.TestCase):
                     else {"status": "completed"})
             return type("Result", (), {"data": data})()
 
-    def run_calls(self, clocks, calls):
+    def run_calls(self, clocks, walls):
+        """clocks: page clock per get_state; walls: time.monotonic() at each reading."""
         import asyncio
+        from types import SimpleNamespace
+        from unittest import mock
 
         async def go():
             sim = capture.Sim(self.FakeClient(clocks))
             await sim.start()
-            for _ in range(calls):
+            for _ in range(len(clocks) - 1):
                 await sim.call("goto")
-        asyncio.run(go())
+        clock = iter(walls)  # only gate_capture's clock: asyncio keeps the real one
+        with mock.patch.object(capture, "time", SimpleNamespace(monotonic=lambda: next(clock))):
+            asyncio.run(go())
 
     def test_same_page_passes(self):
-        self.run_calls([5.0, 9.0, 14.0], calls=2)
+        self.run_calls([100.0, 340.0, 341.0], walls=[0.0, 240.0, 241.5])
 
-    def test_reload_after_a_successful_call_stops(self):
-        # start at t=5; the page reloads during the first call and reports t=2 after it
+    def test_early_reload_stops(self):
+        # start at t=5; the page reloads 10 s later and reports t=2 two seconds after that
         with self.assertRaises(SystemExit):
-            self.run_calls([5.0, 2.0], calls=1)
+            self.run_calls([5.0, 2.0], walls=[0.0, 12.0])
+
+    def test_reload_during_a_long_call_stops(self):
+        # t=100 before a 240 s goto; the page reloaded 10 s in, so it reads 230, not about 340
+        with self.assertRaises(SystemExit):
+            self.run_calls([100.0, 230.0], walls=[0.0, 240.0])
 
 if __name__ == "__main__":
     unittest.main()

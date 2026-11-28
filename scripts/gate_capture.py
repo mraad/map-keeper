@@ -18,6 +18,7 @@ import json
 import math
 import random
 import sys
+import time
 from pathlib import Path
 
 from fastmcp import Client
@@ -100,20 +101,24 @@ def tour(sites: list[dict]) -> list[dict]:
     return order
 
 
+PAGE_LAG_S = 5.0  # largest lag of the page clock behind the wall clock on one page
+
+
 class Sim:
     """A drone-sim MCP client that waits out browser link drops.
 
     The browser reconnects by itself and keeps its scene, and every call made through
     `call_raw` must be safe to repeat (goto, capture, place with the same id, remove).
     Every call must also land on the same page: a reloaded page has lost its objects.
-    A page's clock (seconds since it loaded) only moves forward, so a reading below the
-    last one means a new page.
+    The page clock is performance.now() (seconds since the page loaded), so on one page it
+    keeps pace with the wall clock. A reload restarts it near 0: the reading then lags the
+    expected value by at least the old page's age at the last reading.
     """
 
     def __init__(self, client: Client):
         self.c = client
         self.link_drops = 0
-        self.last_t = -1.0  # the last page-clock reading
+        self.last: tuple[float, float] | None = None  # (page clock, time.monotonic()) at the last reading
 
     async def wait_connected(self) -> float:
         """Wait for a drone; return its page clock (seconds since the page loaded)."""
@@ -128,12 +133,17 @@ class Sim:
         self.check_same_page(await self.wait_connected())
 
     def check_same_page(self, t: float) -> None:
-        if t < self.last_t:
-            raise SystemExit(
-                f"the simulator page restarted (page clock {t:.1f} s, earlier {self.last_t:.1f} s); "
-                "placed objects are lost, so this run is invalid"
-            )
-        self.last_t = t
+        wall = time.monotonic()
+        if self.last is not None:
+            expected = self.last[0] + wall - self.last[1]
+            # shortcut: misses a reload within PAGE_LAG_S of a page's first load; a page id in
+            # drone-sim's telemetry would close it. The lag allows for cached telemetry.
+            if t < expected - PAGE_LAG_S:
+                raise SystemExit(
+                    f"the simulator page restarted (page clock {t:.1f} s, expected about {expected:.1f} s); "
+                    "placed objects are lost, so this run is invalid"
+                )
+        self.last = (t, wall)
 
     async def call_raw(self, tool: str, **kw):
         """Call a tool; when the browser link drops, wait for it and repeat the call."""
