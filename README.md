@@ -15,7 +15,8 @@ work (`docs/RESULTS_W3.md`, protocol `docs/PREREG.md`). Week 2 built the street 
 23 segments, 140 routes from A to B), the ageing catalog and two monitors.
 Week 1: The detection gate passed on the second attempt: an aerial-trained
 detector (`yolo26m-obb.pt`, DOTAv1) finds 57 of 60 planted cars at 45 m (`docs/GATE2_W1_RESULTS.md`).
-The first attempt, with COCO weights, failed (`docs/GATE_W1_RESULTS.md`). Plan and progress: `tasks/todo.md`.
+The first attempt, with COCO weights, failed (`docs/GATE_W1_RESULTS.md`). Plan and progress: `tasks/todo.md`. Blog: [week 1](https://thunderheadxpler.blogspot.com/2026/11/can-drone-keep-map-true-week-1-teaching.html),
+[weeks 2 to 5](https://thunderheadxpler.blogspot.com/2026/11/can-drone-keep-map-true-weeks-2-4-fly.html).
 
 ## What is here
 

@@ -33,7 +33,7 @@
 <body>
 
 <h1>map-keeper</h1>
-<p class="meta">Last updated: 2026-11-28. Status: weeks 1 to 5 complete. Week 5 registered and passed the gate against no flight.</p>
+<p class="meta">Last updated: 2026-11-29. Status: weeks 1 to 5 complete. Week 5 registered and passed the gate against no flight.</p>
 
 <nav>
 <h2 id="contents">Contents</h2>
@@ -57,7 +57,7 @@
 <p>The claim under test: a drone that selects segments by decision value per flight metre keeps a route decision correct at a lower total cost than full coverage. Full coverage is a fixed tour over all segments (<dfn>lawnmower</dfn>).</p>
 <p>The result, on 10,000 new paired worlds (week 5): the decision-aware drone beats no flight by 12.3 s (SE 1.0). This is the registered main gate. Week 3 compared it with the lawnmower: 663 s better (SE 5), almost all of it flight time. See <a href="#results">Results</a>.</p>
 <p>The project runs in a simulator, on real Paris streets, with planted vehicles. The simulator knows where each vehicle is, so the truth is exact.</p>
-<p>Week 1 built the sensor. It made the scene, selected the vehicle models, and tested whether a detector finds planted vehicles in drone frames. Week 2 built the street network, the catalog and the monitors. Week 3 ran the registered evaluation. Week 4 recorded one demo flight with the real detector. Week 5 registered a second gate, against no flight, and ran it on new seeds. Two blog posts are live: <a href="https://thunderheadxpler.blogspot.com/2026/11/can-drone-keep-map-true-week-1-teaching.html">week 1</a> and <a href="https://thunderheadxpler.blogspot.com/2026/11/can-drone-keep-map-true-weeks-2-4-fly.html">weeks 2 to 4</a>. See <code>tasks/todo.md</code>.</p>
+<p>Week 1 built the sensor. It made the scene, selected the vehicle models, and tested whether a detector finds planted vehicles in drone frames. Week 2 built the street network, the catalog and the monitors. Week 3 ran the registered evaluation. Week 4 recorded one demo flight with the real detector. Week 5 registered a second gate, against no flight, and ran it on new seeds. Two blog posts are live: <a href="https://thunderheadxpler.blogspot.com/2026/11/can-drone-keep-map-true-week-1-teaching.html">week 1</a> and <a href="https://thunderheadxpler.blogspot.com/2026/11/can-drone-keep-map-true-weeks-2-4-fly.html">weeks 2 to 5</a>. The second post was retitled and updated on 2026-11-29 with the week 5 gate. See <code>tasks/todo.md</code>.</p>
 
 <h2 id="architecture">2. Architecture</h2>
 <p>map-keeper is a set of standalone Python scripts. The scripts drive <a href="https://github.com/mraad/drone-sim">drone-sim</a> through its MCP endpoint. <dfn>MCP</dfn> (Model Context Protocol) is a JSON protocol for tool calls over HTTP.</p>
