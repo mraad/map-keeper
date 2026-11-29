@@ -70,6 +70,8 @@ not be a registration, so the new gate uses fresh seeds. Per-seed SD of the diff
 - [x] Gate: **PASSED**, catalog-only - decision-aware = 12.3 s (SE 1.0). Wrong rate 12.0 (SE 1.0), wrong
       shape 11.9 (SE 1.0). 542 worlds gain (+366 s; 368 avoid a block), 3,813 lose (-19.7 s; 28 acquire one), 5,645 tie. `docs/RESULTS_W5.md`
 - [x] Update `docs/index.html`, `README.md`
+- [x] Second blog post retitled "Weeks 2-5: Fly Only Where It Matters" and updated 2026-11-29 (live, same URL):
+      "Week 5: the fair gate" section, new "Next"
 
 ## Out of scope
 
