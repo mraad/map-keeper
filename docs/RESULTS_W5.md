@@ -25,11 +25,14 @@ loss (202.8 s). The week-3 seeds gave 8.8 s (SE 2.9); the two estimates agree wi
 | Wrong rate | 532, +357.0 s | 5,782 | 3,686, -19.0 s |
 | Wrong shape | 539, +354.9 s | 5,719 | 3,742, -19.2 s |
 
-The gain is rare and large. In about 5 % of worlds a look moves the route off a block, worth up to the
-600 s penalty. In about 38 % the drone flies and loses 19.7 s on average: 12.4 s of flight, 2.9 s of
+The gain is rare and large. Of the 542 worlds with d > 0, 368 avoid a block that the catalog's route
+enters (paired penalty outcomes: the 600 s penalty paid by catalog-only, not by decision-aware). In the
+other 174, a look shows a segment open and the route gets shorter: a net gain of 73.7 s on average. Net of the 28
+worlds that acquire a block (below), (368 - 28) x 600 s / 10,000 = 20.4 s, the penalty difference in
+the policy table. In about 38 % the drone flies and loses 19.7 s on average: 12.4 s of flight, 2.9 s of
 slower route and 4.4 s of penalty. The penalty comes from 28 worlds where the posterior moved the route
-onto a block that the catalog's route missed. In the rest the drone does not fly, and the result equals
-catalog-only.
+onto a block that the catalog's route missed (decision-aware pays the penalty, catalog-only does not). In the rest
+the drone does not fly, and the result equals catalog-only.
 
 ## Main run, all policies (mean, seconds)
 

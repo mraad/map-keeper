@@ -473,7 +473,7 @@ half-life = ln 2 / (λ+μ) = 1,123 s</code></pre>
 <tr><td>Wrong rate (true half-life 2×)</td><td class="n">12.0 s (SE 1.0)</td><td class="n">2.0 s</td><td>reported</td></tr>
 <tr><td>Wrong shape (Weibull 0.5 blocks)</td><td class="n">11.9 s (SE 1.0)</td><td class="n">2.0 s</td><td>reported</td></tr>
 </table>
-<p>The gain is about 6 % of the catalog-only loss (202.8 s). It is rare and large. In 542 of 10,000 worlds a look moves the route off a block: +366 s on average. In 3,813 worlds the drone flies and loses 19.7 s on average. In the other 5,645 worlds it does not fly. The week 3 order of the six policies is the same on the new seeds.</p>
+<p>The gain is about 6 % of the catalog-only loss (202.8 s). It is rare and large. In 542 of 10,000 worlds the drone gains, by 366 s on average. In 368 of them a look moves the route off a block that the catalog's route enters. In the other 174 a look shows a segment open, and the route gets shorter. In 3,813 worlds the drone flies and loses 19.7 s on average. In the other 5,645 worlds it does not fly. The week 3 order of the six policies is the same on the new seeds.</p>
 
 <h3>Week 4: demo with the real detector</h3>
 <p>One world (seed 100030) flown in drone-sim. Three Car Concept models stand on the one truly blocked segment, <code>s12</code> (Quai Saint-Michel). For each look, the drone flies the segment at 45 m and takes a nadir frame every 40 m or less. YOLO26m-OBB (gate-2 weights) runs on each frame. A look reports "blocked" if a vehicle box has its ground centre within 4.0 m of the centreline. The report updates the exact posterior. The next look is the decision-aware choice.</p>
