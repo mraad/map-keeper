@@ -55,6 +55,22 @@ https://claude.ai/artifact/Lrvw7wkvUj7uiJTHy4bYKV
 - [x] Blogger draft on thunderheadxpler.blogspot.com (owner publishes)
 - [x] Public GitHub repo `mraad/map-keeper` (MIT)
 
+## W5b: catalog-only as the main gate
+
+The week-3 seeds already show catalog-only - decision-aware = 8.8 s (SE 2.9). A gate on those seeds would
+not be a registration, so the new gate uses fresh seeds. Per-seed SD of the difference is 91.4 s; 42 of
+1,000 worlds gain, 376 lose a little (flight cost), 582 tie.
+
+- [x] `docs/PREREG_W5.md`: claim, d = loss(catalog-only) - loss(decision-aware), pass if mean(d) > 2 SE.
+      World, loss, policy, budget, detector: unchanged from `docs/PREREG.md`. Seeds 500000 - 509999
+      (10,000; power about 0.9 even at the low end of the week-3 interval, 3 s). Arms on fresh seeds:
+      wrong rate 600000+, wrong shape 700000+ (10,000 each), reported, not gated. Committed `fad07ee`
+- [x] `scripts/evaluate.py`: add runs `w5_main`, `w5_wrong_rate`, `w5_wrong_shape`, written to `results/w5/`;
+      print the catalog-only difference. Committed `599328b` before the runs. Week-3 results byte-identical
+- [x] Gate: **PASSED**, catalog-only - decision-aware = 12.3 s (SE 1.0). Wrong rate 12.0 (SE 1.0), wrong
+      shape 11.9 (SE 1.0). 542 worlds gain (+366 s; 368 avoid a block), 3,813 lose (-19.7 s; 28 acquire one), 5,645 tie. `docs/RESULTS_W5.md`
+- [x] Update `docs/index.html`, `README.md`
+
 ## Out of scope
 
 Altitude as an action, vehicles moving during a flight, approximate inference on the full grid, an LLM pilot.

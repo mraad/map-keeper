@@ -33,7 +33,7 @@
 <body>
 
 <h1>map-keeper</h1>
-<p class="meta">Last updated: 2026-11-28. Status: weeks 1 to 5 of 5 complete. The registered evaluation, the demo and both blog posts are done.</p>
+<p class="meta">Last updated: 2026-11-28. Status: weeks 1 to 5 complete. Week 5 registered and passed the gate against no flight.</p>
 
 <nav>
 <h2 id="contents">Contents</h2>
@@ -55,9 +55,9 @@
 <p>map-keeper asks one question: can a drone keep a map true?</p>
 <p>A map catalog keeps one record for each street segment. A <dfn>segment</dfn> is one street between two intersections. The record says that the segment is open or blocked. Records get old, and stopped vehicles block segments.</p>
 <p>The claim under test: a drone that selects segments by decision value per flight metre keeps a route decision correct at a lower total cost than full coverage. Full coverage is a fixed tour over all segments (<dfn>lawnmower</dfn>).</p>
-<p>The result, on 1,000 paired worlds: the decision-aware drone beats the lawnmower by 663 s (SE 5) and beats no flight by 8.8 s (SE 2.9). The first gap is almost all flight time. See <a href="#results">Results</a>.</p>
+<p>The result, on 10,000 new paired worlds (week 5): the decision-aware drone beats no flight by 12.3 s (SE 1.0). This is the registered main gate. Week 3 compared it with the lawnmower: 663 s better (SE 5), almost all of it flight time. See <a href="#results">Results</a>.</p>
 <p>The project runs in a simulator, on real Paris streets, with planted vehicles. The simulator knows where each vehicle is, so the truth is exact.</p>
-<p>Week 1 built the sensor. It made the scene, selected the vehicle models, and tested whether a detector finds planted vehicles in drone frames. Week 2 built the street network, the catalog and the monitors. Week 3 ran the registered evaluation. Week 4 recorded one demo flight with the real detector. Week 5 published two blog posts: <a href="https://thunderheadxpler.blogspot.com/2026/11/can-drone-keep-map-true-week-1-teaching.html">week 1</a> and <a href="https://thunderheadxpler.blogspot.com/2026/11/can-drone-keep-map-true-weeks-2-4-fly.html">weeks 2 to 4</a>. See <code>tasks/todo.md</code>.</p>
+<p>Week 1 built the sensor. It made the scene, selected the vehicle models, and tested whether a detector finds planted vehicles in drone frames. Week 2 built the street network, the catalog and the monitors. Week 3 ran the registered evaluation. Week 4 recorded one demo flight with the real detector. Week 5 registered a second gate, against no flight, and ran it on new seeds. Two blog posts are live: <a href="https://thunderheadxpler.blogspot.com/2026/11/can-drone-keep-map-true-week-1-teaching.html">week 1</a> and <a href="https://thunderheadxpler.blogspot.com/2026/11/can-drone-keep-map-true-weeks-2-4-fly.html">weeks 2 to 4</a>. See <code>tasks/todo.md</code>.</p>
 
 <h2 id="architecture">2. Architecture</h2>
 <p>map-keeper is a set of standalone Python scripts. The scripts drive <a href="https://github.com/mraad/drone-sim">drone-sim</a> through its MCP endpoint. <dfn>MCP</dfn> (Model Context Protocol) is a JSON protocol for tool calls over HTTP.</p>
@@ -320,15 +320,17 @@ uv run uvicorn server.app:app --port 9017</code></pre></li>
 </ol>
 
 <h3>Run the evaluation</h3>
-<p class="caution">Do not change a setting of <code>docs/PREREG.md</code> and then write over <code>results/w3/</code>. The files in Git are the registered result.</p>
+<p class="caution">Do not change a setting of <code>docs/PREREG.md</code> and then write over <code>results/w3/</code> or <code>results/w5/</code>. The files in Git are the registered result.</p>
 <ol>
   <li>Run the development seeds. This takes about 2 s.
 <pre><code>./scripts/evaluate.py dev</code></pre></li>
   <li>Run the registered runs. On 16 processes this takes about 100 s.
 <pre><code>./scripts/evaluate.py main wrong_rate wrong_shape sensitivity</code></pre>
-  Each run prints one line with <code>lawnmower - decision_aware</code>.</li>
+  Each run prints one line with <code>lawnmower</code> and <code>catalog_only</code> minus <code>decision_aware</code>.</li>
+  <li>Run the week 5 runs. Each takes 2 to 5 minutes. They write <code>results/w5/</code>.
+<pre><code>./scripts/evaluate.py w5_main w5_wrong_rate w5_wrong_shape</code></pre></li>
   <li>Make sure that the results did not change.
-<pre><code>git status --short results/w3</code></pre>
+<pre><code>git status --short results/w3 results/w5</code></pre>
   The output is empty: every file reproduces byte for byte.</li>
 </ol>
 
@@ -463,6 +465,16 @@ half-life = ln 2 / (λ+μ) = 1,123 s</code></pre>
 </table>
 <p>The main gate passed: lawnmower − decision-aware = 663.1 s, SE 5.0. Both registered arms and all 25 sensitivity cells also pass. The gap is almost all flight time, because the budget is full coverage. Against no flight, decision-aware is 8.8 s better (SE 2.9). This advantage stays with a wrong rate (12.9 s, SE 3.1) and a wrong shape (12.6 s, SE 3.1). It grows with the penalty: about 0 s at a 300 s penalty, about 100 s at 2,400 s.</p>
 
+<h3>Week 5: registered gate against no flight</h3>
+<p>The protocol is <code>docs/PREREG_W5.md</code>. It was committed before any week 5 seed. The week 3 seeds already showed the difference against no flight, so the gate uses 10,000 new seeds. Everything else is as in week 3. The full result is <code>docs/RESULTS_W5.md</code>.</p>
+<table>
+<tr><th>Run (10,000 paired seeds)</th><th>catalog-only − decision-aware</th><th>2 SE</th><th>Gate</th></tr>
+<tr><td><strong>Main</strong> (500000 to 509999)</td><td class="n"><strong>12.3 s</strong> (SE 1.0)</td><td class="n">2.1 s</td><td><strong>pass</strong></td></tr>
+<tr><td>Wrong rate (true half-life 2×)</td><td class="n">12.0 s (SE 1.0)</td><td class="n">2.0 s</td><td>reported</td></tr>
+<tr><td>Wrong shape (Weibull 0.5 blocks)</td><td class="n">11.9 s (SE 1.0)</td><td class="n">2.0 s</td><td>reported</td></tr>
+</table>
+<p>The gain is about 6 % of the catalog-only loss (202.8 s). It is rare and large. In 542 of 10,000 worlds the drone gains, by 366 s on average. In 368 of them a look moves the route off a block that the catalog's route enters. In the other 174 a look shows a segment open, and the route gets shorter. In 3,813 worlds the drone flies and loses 19.7 s on average. In the other 5,645 worlds it does not fly. The week 3 order of the six policies is the same on the new seeds.</p>
+
 <h3>Week 4: demo with the real detector</h3>
 <p>One world (seed 100030) flown in drone-sim. Three Car Concept models stand on the one truly blocked segment, <code>s12</code> (Quai Saint-Michel). For each look, the drone flies the segment at 45 m and takes a nadir frame every 40 m or less. YOLO26m-OBB (gate-2 weights) runs on each frame. A look reports "blocked" if a vehicle box has its ground centre within 4.0 m of the centreline. The report updates the exact posterior. The next look is the decision-aware choice.</p>
 <table>
@@ -512,13 +524,13 @@ half-life = ln 2 / (λ+μ) = 1,123 s</code></pre>
   <li>The network has primary, secondary and tertiary streets only, merged at 20 m. It is not the full street grid.</li>
   <li>Block durations are memoryless and segments are independent. Rates do not change with the time of day. Real streets break all three.</li>
   <li>The false-box rate on the carriageway comes from 4 boxes. Its 95 % interval spans a factor of 9.</li>
-  <li>The registered gate compared against a full-coverage budget. It measured flight cost more than decision value. The comparison against catalog-only is the informative one.</li>
+  <li>The week 3 gate compared against a full-coverage budget. It measured flight cost more than decision value. Week 5 fixes this with a gate against catalog-only.</li>
+  <li>The week 5 gate tests the 600 s penalty only. The week 3 sensitivity puts the gain near 0 s at a 300 s penalty.</li>
   <li>The flight policy is myopic: it looks one step ahead.</li>
   <li>The demo is one selected world. Repeated looks at one segment are correlated, but the model treats them as independent.</li>
 </ul>
 <h3>Next steps</h3>
 <ol>
-  <li>Register decision-aware against catalog-only as the main gate. The week 3 gate against a full-coverage budget was too easy.</li>
   <li>Model repeated looks at one segment as correlated.</li>
   <li>Add a page id to the drone-sim telemetry. <code>Sim</code> then also detects a restart in the first 5 s of a page.</li>
   <li>Use one-way streets. This needs a directed version of the exact inference.</li>
@@ -554,6 +566,8 @@ half-life = ln 2 / (λ+μ) = 1,123 s</code></pre>
 <tr><td><code>docs/images/demo_step_&lt;k&gt;.jpg</code></td><td>5 stills of the demo video, made by <code>demo_video.py</code></td><td>Yes</td></tr>
 <tr><td><code>results/w3/&lt;run&gt;.json</code></td><td>Per-seed losses of the six policies, and the summary. <code>dev.json</code> is not part of the result.</td><td>Yes</td></tr>
 <tr><td><code>docs/PREREG.md</code>, <code>docs/RESULTS_W3.md</code></td><td>Week 3 protocol and result</td><td>Yes</td></tr>
+<tr><td><code>results/w5/&lt;run&gt;.json</code></td><td>Week 5 per-seed losses and summary, 10,000 seeds per run, about 9 MB each</td><td>Yes</td></tr>
+<tr><td><code>docs/PREREG_W5.md</code>, <code>docs/RESULTS_W5.md</code></td><td>Week 5 protocol and result</td><td>Yes</td></tr>
 <tr><td><code>results/w2-fp/summary.json</code></td><td>False boxes on the carriageway: counts, rate, interval, per frame</td><td>Yes</td></tr>
 <tr><td><code>docs/FP_CARRIAGEWAY.md</code>, <code>docs/FP_CARRIAGEWAY_RESULTS.md</code></td><td>Carriageway protocol and result</td><td>Yes</td></tr>
 <tr><td><code>results/w2-monitors/summary.json</code></td><td>Monitor description on 200 catalogs, plus one timeline</td><td>Yes</td></tr>
