@@ -4,6 +4,10 @@ Protocol: `docs/PREREG_W5.md` (commit `fad07ee`), evaluator committed before the
 (`599328b`). Run 2026-11-28: `scripts/evaluate.py w5_main w5_wrong_rate w5_wrong_shape`, 687 s in all.
 Raw rows and summaries: `results/w5/`. No deviation from the protocol.
 
+PR 4 was squash-merged into `main` as `af68bb3`, so the two registration commits are not in the history
+of `main`. They stay on GitHub with their times: https://github.com/mraad/map-keeper/pull/4/commits
+(`fad07ee` 2026-11-28 23:24 UTC, `599328b` 23:26 UTC; the first week-5 result file is from 23:31 UTC).
+
 ## Main gate: passed
 
 d = loss(catalog-only) - loss(decision-aware), per seed.

@@ -1,0 +1,1 @@
+- Squash-merging a PR drops its commits from main; registration commits must stay on main, so merge registration PRs with a merge commit (not squash).
